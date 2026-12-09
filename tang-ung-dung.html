@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 3 · Tầng ứng dụng – MMT ôn cuối kỳ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--paper:#fff;--ink:#1d2330;--muted:#5f6878;--line:#e3e0d8;--accent:#1f6f5c;--accent2:#b5562a;--soft:#eef3f0;--ok:#1f7a4d;--bad:#c0392b;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b;--ok:#52c98a;--bad:#ef7b6e;--warn:#e3b55a}}
+:root[data-theme=dark]{--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b;--ok:#52c98a;--bad:#ef7b6e;--warn:#e3b55a}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin:14px 0 8px;font-weight:800}
+.lead{color:var(--muted);max-width:720px;margin:0 0 26px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;padding:10px 20px}
+:root[data-theme=dark] .btn.primary{color:#0e1a16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.primary{color:#0e1a16}}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+nav.toc b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 6px 6px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;padding:6px 8px;border-radius:8px}
+nav.toc a:hover,nav.toc a.on{background:var(--soft);color:var(--accent)}
+nav.toc a.quiz{margin-top:8px;font-weight:700;color:var(--accent2);background:color-mix(in srgb,var(--accent2) 12%,transparent)}
+@media (max-width:600px){section{padding:16px 14px}.q{padding:12px}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;max-height:none}}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:18px}
+section.extra{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+section h2{font-size:22px;margin:0 0 10px;line-height:1.3}
+section h3{font-size:17px;margin:20px 0 6px;color:var(--accent)}
+section h4{font-size:15px;margin:16px 0 4px}
+section p{margin:8px 0}section ul,section ol{margin:6px 0;padding-left:22px}section li{margin:3px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre.diag{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.45;background:var(--soft);border-radius:12px;padding:14px 16px;overflow:auto;margin:10px 0}
+.tw{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.box{border-radius:14px;padding:10px 16px;margin:14px 0;border:1px solid var(--line)}
+.box p:first-child{margin-top:4px}.box p:last-child{margin-bottom:4px}
+.box.key{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.box.extra{background:color-mix(in srgb,var(--accent2) 9%,transparent);border-color:color-mix(in srgb,var(--accent2) 40%,var(--line))}
+.box.trap{background:color-mix(in srgb,var(--warn) 10%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+/* ---- hoạt họa ---- */
+.anim{margin:16px 0;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;padding:12px 14px;background:var(--bg)}
+.anim figcaption{font-weight:700;font-size:14.5px;color:var(--accent);margin-bottom:6px}
+.an-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.an-tab{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.an-tab.on{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.an-svg{width:100%;height:auto;display:block;font-family:inherit}
+.an-cap{min-height:6.4em;font-size:14px;background:var(--paper);border-radius:10px;padding:8px 12px;margin-top:8px;border:1px solid var(--line)}
+.an-ctr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.an-ctr .btn{padding:5px 12px;font-size:13px}.an-prog{font-size:12.5px;color:var(--muted);margin-left:4px}
+.an-life{stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
+.an-actor{fill:var(--soft);stroke:color-mix(in srgb,var(--accent) 45%,var(--line))}.an-at{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.an-it{opacity:0;transition:opacity .35s}.an-it.on{opacity:1}
+.an-msg{stroke:var(--ink);stroke-width:2;fill:none}.an-msg.a{stroke:var(--accent)}.an-msg.b{stroke:var(--accent2)}.an-msg.x{stroke:var(--bad)}.an-msg.dash{stroke-dasharray:6 5}
+.an-ml{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.an-ml.a{fill:var(--accent)}.an-ml.b{fill:var(--accent2)}.an-ml.x{fill:var(--bad)}
+.an-lost{font-size:20px;font-weight:800;fill:var(--bad)}
+.an-state{fill:var(--paper);stroke:var(--muted)}.an-state.ok{stroke:var(--ok);fill:color-mix(in srgb,var(--ok) 14%,var(--paper))}.an-state.bad{stroke:var(--bad);fill:color-mix(in srgb,var(--bad) 12%,var(--paper))}.an-state.b{stroke:var(--accent2)}
+.an-st{font-size:12px;font-weight:600;fill:var(--ink)}
+.an-grid{stroke:var(--line);stroke-width:1}.an-tk{font-size:11.5px;fill:var(--muted)}.an-rl{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.an-bar{fill:var(--muted)}.an-bar.dns{fill:#7c6fd6}.an-bar.tcp{fill:#3d8fd1}.an-bar.tls{fill:#c58a1d}.an-bar.req{fill:var(--accent2)}.an-bar.resp{fill:var(--accent)}.an-bar.rend{fill:color-mix(in srgb,var(--ink) 35%,transparent)}.an-bar.lost{fill:color-mix(in srgb,var(--bad) 55%,transparent)}
+.an-bl{font-size:11.5px;font-weight:600;fill:#fff;pointer-events:none}
+.an-head{stroke:var(--bad);stroke-width:2}
+.an-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:6px}.an-leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+i.an-bar.dns{background:#7c6fd6}i.an-bar.tcp{background:#3d8fd1}i.an-bar.tls{background:#c58a1d}i.an-bar.req{background:var(--accent2)}i.an-bar.resp{background:var(--accent)}i.an-bar.rend{background:color-mix(in srgb,var(--ink) 35%,transparent)}i.an-bar.lost{background:color-mix(in srgb,var(--bad) 55%,transparent)}
+.an-cw{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.an-th{fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:7 5}.an-thl{font-size:12px;font-weight:700;fill:var(--accent2)}
+.an-dot.ss{fill:var(--accent)}.an-dot.ca{fill:#3d8fd1}.an-dot.ev{fill:var(--bad)}.an-evt{font-size:12px;font-weight:700;fill:var(--bad)}
+.an-dot-l{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}.an-dot-l.ss{background:var(--accent)}.an-dot-l.ca{background:#3d8fd1}.an-dot-l.ev{background:var(--bad)}.an-th-l{display:inline-block;width:18px;border-top:2px dashed var(--accent2);margin-right:5px;vertical-align:middle}
+.an-edge{stroke:var(--line);stroke-width:3}.an-edge.tent{stroke:color-mix(in srgb,var(--accent2) 60%,transparent);stroke-dasharray:6 4}.an-edge.tree{stroke:var(--accent);stroke-width:5}
+.an-wbg{fill:var(--bg)}.an-w{font-size:12px;font-weight:700;fill:var(--muted)}
+.an-node{fill:var(--paper);stroke:var(--muted);stroke-width:2}.an-node.perm{stroke:var(--accent);stroke-width:3.5;fill:var(--soft)}.an-node.cur{fill:color-mix(in srgb,var(--accent) 30%,var(--paper))}
+.an-nl{font-size:14px;font-weight:800;fill:var(--ink)}.an-dl{font-size:13px;font-weight:700;fill:var(--muted)}.an-dl.upd{fill:var(--accent2)}
+table.an-t{margin-top:8px;font-size:13.5px}table.an-t td.hl{background:var(--soft);font-weight:700}tr.an-new{animation:anIn .5s}tr.an-pend{visibility:hidden}
+@keyframes anIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.an-pk{fill:var(--accent)}.an-pk.b{fill:var(--accent2)}.an-pkl{font-size:11px;font-weight:800;fill:#fff}.an-tag{font-size:11.5px;font-weight:700;fill:var(--accent2)}
+.an-sub{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}.an-in{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.an-bits{overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:13px}.an-br{display:flex;align-items:center;white-space:nowrap;margin:3px 0}
+.an-bl2{width:82px;flex:none;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:600;font-size:12.5px}
+.an-br i{font-style:normal;display:inline-block;width:15px;text-align:center;border-radius:3px}.an-br i.nb{background:color-mix(in srgb,var(--accent) 22%,transparent)}.an-br i.hb{background:color-mix(in srgb,var(--accent2) 20%,transparent)}
+.an-br em{font-style:normal;color:var(--muted);width:8px;text-align:center}.an-dec{margin-left:12px;font-weight:700}
+b.nb{color:var(--accent)}b.hb{color:var(--accent2)}
+/* ---- quiz ---- */
+#bai-tap{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:13px}
+.legend span{padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--bg)}
+.q .qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q .qn{font-weight:800;color:var(--accent)}.q .tp{font-size:12.5px;color:var(--muted)}
+.q .qt{font-weight:600;margin:6px 0 10px}
+.badge{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.badge.g{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.badge.b{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:720px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14.5px;line-height:1.45;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.opt .L{font-weight:700;color:var(--muted);flex:none}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt .why{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.graded .opt{cursor:default}.graded .opt .why{display:block}
+.opt.tp{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.fp{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.opt.fn{border-color:var(--warn);border-style:dashed;background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.opt.tn{opacity:.78}
+.opt .tag{font-size:11.5px;font-weight:700;margin-right:4px}
+.opt.tp .tag{color:var(--ok)}.opt.fp .tag{color:var(--bad)}.opt.fn .tag{color:var(--warn)}.opt.tn .tag{color:var(--muted)}
+.lg-tp{border-color:var(--ok)!important;color:var(--ok)}.lg-fp{border-color:var(--bad)!important;color:var(--bad)}.lg-fn{border-color:var(--warn)!important;color:var(--warn);border-style:dashed!important}.lg-tn{color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar .st{font-size:14px;color:var(--muted)}
+.bar .warn{color:var(--bad);font-weight:600}
+#ketqua{display:none;border-radius:16px;padding:16px 20px;margin:14px 0;background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+#ketqua .big{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0}
+#ketqua .big div{font-size:13px;color:var(--muted)}#ketqua .big b{display:block;font-size:28px;color:var(--ink);line-height:1.2}
+#ketqua .wl a{display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);text-decoration:none;font-size:13px;font-weight:600}
+#luu{font-size:14px;margin-top:8px}
+footer{margin-top:30px;color:var(--muted);font-size:13px}
+</style>
+<script>
+function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mmt-theme',r.dataset.theme)}catch(e){}}
+try{const t=localStorage.getItem('mmt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script></head>
+<body><div class="wrap">
+<div class="top"><span class="eyebrow">Mạng máy tính · Bài 3 · Tuần 11–12</span>
+<span><a class="btn" href="index.html">← Chọn bài</a> <button class="btn" onclick="toggleTheme()">◐ Giao diện</button></span></div>
+<h1>Bài 3. Tầng ứng dụng</h1>
+<p class="lead">Tuần 11–12. DNS (đặt tên phân cấp, phân giải, bản ghi, bảo mật và quyền riêng tư) và World Wide Web (kiến trúc, tải trang, HTTP, cache, các phiên bản HTTP, quyền riêng tư trên Web).</p>
+<div class="layout">
+<nav class="toc"><b>Lý thuyết</b><a href="#m-1">1. DNS: tổng quan và cấu trúc tên miền</a><a href="#m-2">2. Phân giải tên: đệ quy, lặp, cache</a><a href="#m-3">3. Bản ghi, vùng và mở rộng của truy vấn</a><a href="#m-4">4. Bảo mật và quyền riêng tư DNS</a><a href="#m-5">5. Web: kiến trúc và quá trình tải trang</a><a href="#m-6">6. Phía server và nội dung tĩnh, động</a><a href="#m-7">7. HTTP: request, response, method, status, header</a><a href="#m-8">8. HTTP caching và các phiên bản HTTP</a><a href="#m-9">9. Quyền riêng tư trên Web</a><a href="#m-10">10. 🔸 Đọc thêm: thư điện tử và port quen thuộc</a><a class="quiz" href="#bai-tap">✍️ Bài tập vận dụng (19 câu)</a></nav>
+<main>
+<section id="m-1"><h2>1. DNS: tổng quan và cấu trúc tên miền</h2>
+<p><b>Vì sao cần DNS:</b> IP khó nhớ; máy chủ đổi IP thì mọi người phải biết IP mới; website lớn dùng nhiều máy chủ để cân bằng tải. DNS cho phép dùng <b>tên dễ nhớ, độc lập với IP</b>.</p>
+<ul><li><b>Lịch sử:</b> ARPANET dùng file <b>hosts.txt</b>, mỗi đêm các máy tải bản mới. Khi Internet có hàng triệu máy: file quá lớn, trùng tên, quản lý tập trung bị quá tải và trễ. <b>DNS ra đời năm 1983</b>.</li><li>DNS là <b>hệ thống đặt tên phân cấp</b> và <b>cơ sở dữ liệu phân tán</b>. Chức năng chính: ánh xạ tên miền sang <b>bản ghi</b> (IP chỉ là một loại bản ghi).</li></ul>
+<p><b>Cấu trúc tên:</b> các <b>nhãn (label)</b> cách nhau bởi dấu chấm, viết từ <b>cụ thể nhất đến tổng quát nhất</b>: Root → TLD → Second-level → Subdomain.</p>
+<div class="tw"><table><thead><tr><th>Label trong <code>www.cs.uchicago.edu.</code></th><th>Thành phần</th></tr></thead><tbody><tr><td>www</td><td>Tên host / dịch vụ</td></tr><tr><td>cs</td><td>Subdomain</td></tr><tr><td>uchicago</td><td>Second-level domain (SLD)</td></tr><tr><td>edu</td><td>Top-level domain (TLD)</td></tr><tr><td>. (dấu chấm cuối)</td><td>Root</td></tr></tbody></table></div>
+<ul><li><b>Root:</b> cấp cao nhất, viết bằng dấu chấm cuối (hệ thống thường tự thêm). Chỉ <b>chỉ đường tới name server của TLD</b>, không lưu IP của mọi website. Có <b>13 định danh root server</b> (a → m.root-servers.net), mỗi cái nhân bản nhiều nơi, truy cập bằng <b>anycast</b>.</li><li><b>TLD:</b> hơn 250. <b>gTLD</b> (generic: .com, .org, .edu, .net) và <b>ccTLD</b> (quốc gia: .vn, .uk, .fr). Mỗi TLD do một <b>Registry</b> quản lý (ví dụ .com là Verisign), điều phối bởi <b>ICANN</b>.</li><li><b>SLD:</b> định danh tổ chức, thương hiệu. Người dùng mua qua <b>Registrar</b> (GoDaddy, Namecheap…).</li><li><b>Phân quyền (delegation):</b> miền cha cấp miền con; miền con lại tự tạo và giao tiếp subdomain. Quản lý phân tán, tránh xung đột tên.</li><li><b>FQDN:</b> tên đầy đủ, xác định duy nhất một nút trên cây, kết thúc bằng dấu chấm (ví dụ <code>server1.lab.cs.uchicago.edu.</code>).</li><li>Tên miền <b>không phân biệt hoa thường</b>; mỗi label <b>tối đa 63 ký tự</b>; cả tên <b>tối đa 255 ký tự</b>.</li></ul>
+</section>
+<section id="m-2"><h2>2. Phân giải tên: đệ quy, lặp, cache</h2>
+<pre class="diag">Ứng dụng → Stub resolver → Local recursive resolver ⇄ { Root, TLD, Authoritative }
+           (thư viện, gethostbyname)   (của ISP / công ty / 8.8.8.8)
+           └──── truy vấn ĐỆ QUY ────┘  └─────── truy vấn LẶP ───────┘</pre>
+<ul><li><b>Đệ quy</b> (stub → local resolver): stub hỏi rồi chờ; local resolver phải lo đến cùng, trả <b>câu trả lời cuối cùng</b> hoặc báo không có.</li><li><b>Lặp</b> (local resolver → các name server): mỗi server chỉ trả <b>một phần</b> ("tôi không biết, hãy hỏi server X"); resolver tự hỏi tiếp từng cấp.</li><li><b>Vì sao kết hợp:</b> đệ quy tiện cho bên hỏi nhưng dồn việc lên bên trả lời; root và TLD rất bận nên <b>từ chối đệ quy</b>. Local resolver nhận đệ quy vì đó là dịch vụ cho các host của nó; host chỉ cần stub đơn giản.</li><li><b>Authoritative name server:</b> chịu trách nhiệm cho một vùng; câu trả lời <b>luôn đúng</b>. Bản trong cache có thể <b>đã cũ</b>.</li><li>Truy vấn và phản hồi đi bằng <b>UDP</b> (port 53). Mất gói thì <b>stub timeout và gửi lại</b>, vài lần không được thì thử server khác (Linux mặc định timeout 5 s, attempts 2). Vì UDP không tin cậy nên chính DNS phải lo gửi lại.</li><li><b>Transaction ID 16 bit</b> chép nguyên từ truy vấn sang phản hồi để ghép đúng cặp.</li></ul>
+<p><b>Cache và TTL:</b></p>
+<ul><li><b>Mọi câu trả lời đều được cache, kể cả câu trả lời một phần.</b> Ví dụ đã tra <code>cs.uchicago.edu</code>: tra tên khác trong <code>cs.uchicago.edu</code> thì hỏi <b>thẳng authoritative của cs.uchicago.edu</b>; tra tên khác trong <code>uchicago.edu</code> thì bắt đầu từ name server của uchicago.edu. Đi từ root chỉ là <b>trường hợp xấu nhất</b>.</li><li>Cache <b>không có thẩm quyền</b>: thay đổi ở nguồn không được đẩy tới cache. Mỗi bản ghi có <b>TTL</b> quy định được cache bao lâu. TTL dài: ít truy vấn nhưng thay đổi lan chậm. TTL ngắn: cập nhật nhanh nhưng nhiều truy vấn.</li></ul>
+<pre class="diag">Ví dụ: flits.cs.vu.nl tra noise.cs.uchicago.edu (cache trống)
+1  flits → local resolver (cs.vu.nl)       : đệ quy
+2–3  local ⇄ root (a.root-servers.net)    : &quot;hỏi server của edu&quot;
+4–5  local ⇄ edu-server.net               : &quot;hỏi server của uchicago.edu&quot;
+6–7  local ⇄ ns.uchicago.edu              : &quot;hỏi server của cs.uchicago.edu&quot;
+8–9  local ⇄ ns.cs.uchicago.edu           : trả IP (authoritative)
+10 local resolver → flits                  : đệ quy, câu trả lời cuối
+Nếu tên thuộc eng.uchicago.edu (cùng vùng uchicago.edu) thì có câu trả lời ngay ở bước 7.</pre>
+<figure class="anim" data-anim="dns-resolve"><figcaption>🎬 Phân giải noise.cs.uchicago.edu: đệ quy, lặp và cache</figcaption></figure>
+</section>
+<section id="m-3"><h2>3. Bản ghi, vùng và mở rộng của truy vấn</h2>
+<p><b>Resource record</b> gồm 5 trường trên một dòng: <b>Domain name, TTL, Class, Type, Value</b>. Ví dụ <code>www.cs.uchicago.edu 120 IN CNAME hnd.cs.uchicago.edu</code>.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th>Ý nghĩa</th><th>Value</th></tr></thead><tbody><tr><td>SOA</td><td>Start of authority</td><td>Tham số chung của vùng</td></tr><tr><td>A</td><td>Địa chỉ IPv4 của host</td><td>Số 32 bit</td></tr><tr><td>AAAA</td><td>Địa chỉ IPv6 của host</td><td>Số 128 bit</td></tr><tr><td>MX</td><td>Mail exchange</td><td>Độ ưu tiên + tên máy nhận thư cho miền</td></tr><tr><td>NS</td><td>Name server</td><td>Tên server của miền này</td></tr><tr><td>CNAME</td><td>Canonical name (bí danh)</td><td>Tên miền thật</td></tr><tr><td>PTR</td><td>Pointer</td><td>Tên ứng với một IP (tra ngược)</td></tr><tr><td>SPF</td><td>Sender policy framework</td><td>Chính sách máy được gửi thư</td></tr><tr><td>SRV</td><td>Service</td><td>Host cung cấp dịch vụ</td></tr><tr><td>TXT</td><td>Text</td><td>Chuỗi ASCII mô tả</td></tr></tbody></table></div>
+<div class="box trap"><p>⚠️ <b>MX</b> số <b>nhỏ hơn được ưu tiên trước</b> (MX 1 zephyr thử trước MX 2 top). <b>CNAME</b> là bí danh trỏ tới tên khác, không chứa IP. <b>PTR</b> là IP → tên, ngược với A. <b>A</b> là IPv4, <b>AAAA</b> là IPv6.</p></div>
+<ul><li><b>Zone file:</b> tên không có dấu chấm cuối được <b>nối thêm tên vùng</b> (<code>star</code> = <code>star.cs.vu.nl.</code>). Dùng CNAME (www → star) thì <b>đổi máy chủ mà người dùng không phải đổi địa chỉ</b>. Host chỉ có bản ghi A thì <b>không nhận thư</b>.</li><li><b>Miền và vùng:</b> <b>miền</b> là một nhánh của cây tên; <b>vùng</b> là phần nhánh do một bên quản lý, <b>không tính các miền con đã giao cho bên khác</b>. Ví dụ <code>eng.uchicago.edu</code> nằm trong vùng uchicago.edu (khoa Anh văn không tự chạy name server), còn <code>cs.uchicago.edu</code> là vùng riêng.</li><li>Mỗi vùng có <b>primary</b> (đọc từ file trên đĩa) và <b>secondary</b> (sao chép từ primary, có thể đặt ngoài vùng để tăng tin cậy).</li><li><b>DNSBL:</b> tra blacklist bằng truy vấn A. Kiểm tra 127.0.0.2: <b>đảo octet</b> thành <code>2.0.0.127.pbl.spamhaus.org</code>; có trong danh sách thì trả một IP, không có thì <b>NXDOMAIN</b>.</li><li><b>EDNS Client Subnet (ECS):</b> resolver công cộng (8.8.8.8, 1.1.1.1) đưa <b>subnet của client</b> vào truy vấn để authoritative chọn bản sao gần client. Đổi lại lộ một phần địa chỉ người dùng.</li><li><b>Mã hóa 0x20:</b> resolver viết hoa thường <b>ngẫu nhiên</b> trong tên khi hỏi và chỉ nhận câu trả lời đúng kiểu chữ đó. <code>uchicago.edu</code> có 11 chữ cái → kẻ tấn công phải đoán thêm <b>2^11 = 2048</b> lần mà không phải sửa giao thức.</li></ul>
+</section>
+<section id="m-4"><h2>4. Bảo mật và quyền riêng tư DNS</h2>
+<ul><li><b>Cache poisoning:</b> ID chỉ 16 bit (65 536 khả năng), truy vấn và phản hồi không được bảo vệ. Kẻ tấn công gửi phản hồi giả <b>có ID khớp, về trước phản hồi thật</b>; resolver lưu bản ghi giả, mọi người dùng bị dẫn sai <b>tới khi TTL hết</b>.</li><li><b>DNSSEC:</b> authoritative <b>ký số</b> từng nhóm bản ghi cùng loại (RRSet). <b>RRSIG</b> là chữ ký, <b>DNSKEY</b> là khóa công khai của vùng. <b>Chuỗi tin cậy</b> root → TLD → vùng; resolver chỉ cần tin sẵn khóa root. DNSSEC giúp <b>phát hiện sửa đổi</b> nhưng <b>không mã hóa</b>, nên <b>không bảo vệ quyền riêng tư</b>.</li><li><b>QNAME minimization:</b> resolver chỉ gửi cho mỗi server <b>phần tên mà server đó cần</b> (root chỉ biết bạn hỏi <code>.edu</code>, không biết cả tên).</li><li><b>DoT / DoH:</b> DNS qua <b>TLS</b> hoặc <b>HTTPS</b> (trên TCP) để người nghe lén trên đường không đọc được truy vấn. Đổi lại ISP mất khả năng thấy DNS (khó phát hiện mã độc, kiểm soát của phụ huynh). Bên <b>vận hành resolver</b> vẫn thấy mọi truy vấn kèm IP.</li><li><b>Oblivious DNS (ODNS):</b> stub <b>mã hóa</b> truy vấn, recursive resolver chỉ chuyển tiếp (biết <b>ai hỏi</b> nhưng không biết <b>hỏi gì</b>), server ODNS giải mã và phân giải (biết <b>hỏi gì</b> nhưng không biết <b>ai hỏi</b>).</li><li>Truy vấn DNS không mã hóa làm lộ hành vi (tra webmd.com), lộ thiết bị IoT trong nhà.</li><li><b>Quản trị tên miền:</b> ai đến trước được trước, miễn không vi phạm nhãn hiệu, không gian lận. <b>Cybersquatting:</b> đăng ký tên để bán lại giá cao. Tuvalu cho thuê .tv, Anguilla thu lớn từ .ai.</li></ul>
+</section>
+<section id="m-5"><h2>5. Web: kiến trúc và quá trình tải trang</h2>
+<ul><li><b>Web ≠ Internet.</b> Internet là <b>hạ tầng mạng</b>; Web là <b>một ứng dụng</b> chạy trên Internet (tầng ứng dụng).</li><li><b>Lịch sử:</b> Tim Berners-Lee đề xuất tại <b>CERN năm 1989</b>; <b>Mosaic (1993)</b> là trình duyệt đồ họa đầu tiên; <b>W3C (1994)</b> do CERN và MIT lập để chuẩn hóa.</li><li><b>Hypertext</b> tổ chức tài liệu bằng liên kết; <b>hyperlink</b> là phần tử trỏ tới tài nguyên khác. Người dùng <b>không cần biết</b> tài liệu đích nằm trên máy nào.</li><li><b>Web page</b> là trang hiển thị; <b>web object</b> là từng tài nguyên tải về để dựng trang (HTML, CSS, JS, ảnh, font, video, quảng cáo, tracker). Một trang cần <b>nhiều object, có thể từ nhiều server khác nhau</b>, nên một URL dẫn tới hàng chục request.</li><li><b>Browser:</b> fetch (lấy object, phát hiện object con và tải tiếp) và render (diễn giải, hiển thị). Hai việc <b>xen kẽ</b>, không phải tải hết rồi mới hiển thị. Browser còn là <b>môi trường thực thi</b> ứng dụng web.</li></ul>
+<p><b>URL = scheme + host + path:</b> <code>https://fcc.gov/</code> có scheme <code>https</code> (<b>How</b> – truy cập thế nào), host <code>fcc.gov</code> (<b>Where</b> – máy nào), path <code>/</code> (<b>What</b> – tài nguyên nào). Path do <b>server tự diễn giải</b>, không nhất thiết là đường dẫn file thật.</p>
+<p><b>Click một link, chuyện gì xảy ra?</b></p>
+<ol><li>Browser lấy tên miền từ URL.</li><li>Hỏi <b>DNS</b> để có IP.</li><li>Mở <b>kết nối TCP</b> tới IP đó, <b>port 443</b> (HTTPS); làm <b>TLS handshake</b>.</li><li>Gửi <b>HTTPS request</b> xin path.</li><li>Server trả response (ví dụ index.html).</li><li>Trang tham chiếu URL khác (ảnh, font, script) → <b>lặp lại cả quy trình</b> cho từng URL.</li><li>Render và hiển thị; kết nối TCP đóng nếu một lúc không có request mới.</li></ol>
+<figure class="anim" data-anim="page-load"><figcaption>🎬 Tải một trang: DNS → TCP → TLS → HTTP, rồi lặp lại cho từng object</figcaption></figure>
+<p><b>Waterfall diagram</b> (DevTools, tab Network) cho thấy thời gian DNS, TCP, TLS, chờ, tải của từng object, số kết nối song song, có tái sử dụng kết nối không, và nút cổ chai.</p>
+</section>
+<section id="m-6"><h2>6. Phía server và nội dung tĩnh, động</h2>
+<p><b>Web server đơn giản:</b> nhận kết nối TCP → đọc request, lấy path → đọc file từ đĩa → gửi → đóng kết nối khi thích hợp. Nội dung động thì bước đọc file thay bằng <b>chạy chương trình</b> sinh nội dung.</p>
+<ul><li><b>Hạn chế:</b> disk I/O chậm và lặp lại; xử lý <b>tuần tự</b> nên một request chờ đĩa làm mọi request khác chờ theo.</li><li><b>Server-side cache:</b> giữ file hay dùng trong <b>RAM</b>; tốn RAM, CPU để quản lý nhưng giảm truy cập đĩa.</li><li><b>Multithreaded server:</b> một front-end nhận request, chia cho <b>k thread</b> xử lý, <b>dùng chung cache</b> trong không gian địa chỉ của process. Thread chờ I/O thì thread khác chạy, tăng <b>throughput</b>. Nhưng nếu <b>đĩa hoặc mạng đã là nút cổ chai</b> thì thêm thread không giúp.</li></ul>
+<div class="tw"><table><thead><tr><th></th><th>Trang tĩnh</th><th>Trang động</th></tr></thead><tbody><tr><td>Nội dung</td><td>Lưu sẵn (file)</td><td>Do chương trình sinh ra</td></tr><tr><td>Giữa các lần tải</td><td>Thường giống nhau</td><td>Khác theo thời điểm, dữ liệu, người dùng</td></tr><tr><td>Cache</td><td>Rất dễ, cache lâu, đặt ở CDN</td><td>Khó hơn</td></tr></tbody></table></div>
+<div class="box trap"><p>⚠️ <b>"Tĩnh" mô tả cách nội dung được cung cấp, không phải có tương tác hay không.</b> Video là static object nhưng vẫn phát, dừng, tua được.</p></div>
+<ul><li><b>HTML</b> mô tả <b>cấu trúc và nội dung</b> (markup language: thẻ định dạng nằm trong text, như LaTeX; Word thì không). <b>CSS</b> mô tả <b>cách trình bày</b>. Tách nội dung khỏi trình bày giúp dễ đổi giao diện, tái sử dụng, hỗ trợ nhiều màn hình. <b>HTML khác HTTP:</b> HTML là ngôn ngữ tài liệu, HTTP là giao thức trao đổi.</li><li><b>Web application</b> (mua sắm, bản đồ, email): chạy trong browser, dữ liệu ở data center; không cần cài đặt, truy cập từ máy nào cũng được (một dạng cloud computing).</li></ul>
+<div class="tw"><table><thead><tr><th></th><th>PHP</th><th>JavaScript (trong browser)</th></tr></thead><tbody><tr><td>Chạy ở</td><td><b>Server</b></td><td><b>Client</b></td></tr><tr><td>Browser nhận</td><td><b>Kết quả</b> đã xử lý (HTML), không thấy mã PHP</td><td>Mã JS và tự thực thi</td></tr><tr><td>Cần mạng</td><td>Có: gửi request, nhận HTML</td><td>Không bắt buộc với thao tác cục bộ</td></tr><tr><td>Thế mạnh</td><td>Logic và dữ liệu phía server (database, form)</td><td>Tương tác giao diện, gần như tức thì</td></tr></tbody></table></div>
+</section>
+<section id="m-7"><h2>7. HTTP: request, response, method, status, header</h2>
+<p><b>HTTP</b> là giao thức tầng ứng dụng kiểu <b>request–response</b>, chạy trên TCP (HTTP/1.x, 2) hoặc QUIC (HTTP/3). <b>HTTPS = HTTP + TLS</b>. HTTP không chỉ dùng cho browser: media player, antivirus tải cập nhật, router nhúng HTTP server, máy gọi máy (machine-to-machine).</p>
+<pre class="diag">POST /login HTTP/1.1                 ← request line: method, đích, phiên bản
+Host: example.com                    ← headers (Host là bắt buộc)
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 27
+                                     ← dòng trống
+user=anh&amp;password=bi-mat-123         ← body
+
+HTTP/1.1 302 Found                   ← status line: phiên bản, mã, mô tả
+Location: /home
+Set-Cookie: session=abc123
+                                     ← dòng trống (body rỗng)</pre>
+<p><b>Method</b> (tên <b>phân biệt hoa thường</b>: <code>GET</code> hợp lệ, <code>get</code> thì không; không phải server nào cũng hỗ trợ mọi method):</p>
+<div class="tw"><table><thead><tr><th>Method</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>GET</td><td>Lấy tài nguyên (đại đa số request)</td></tr><tr><td>HEAD</td><td>Như GET nhưng <b>chỉ trả header</b>, không có body (kiểm tra URL, kích thước, thời điểm sửa)</td></tr><tr><td>POST</td><td>Gửi dữ liệu để server xử lý (đăng nhập, đặt hàng, form). <b>Không tự bảo mật</b>, cần HTTPS</td></tr><tr><td>PUT</td><td>Ghi tài nguyên lên server (ngược với GET)</td></tr><tr><td>DELETE</td><td>Xóa tài nguyên</td></tr><tr><td>TRACE</td><td>Server gửi lại đúng request nhận được (debug)</td></tr><tr><td>CONNECT</td><td>Kết nối qua proxy, tạo đường hầm</td></tr><tr><td>OPTIONS</td><td>Hỏi method và header nào dùng được</td></tr><tr><td>PATCH</td><td>Sửa một phần tài nguyên</td></tr></tbody></table></div>
+<p><b>Status code</b> (chữ số đầu là nhóm):</p>
+<div class="tw"><table><thead><tr><th>Nhóm</th><th>Ý nghĩa</th><th>Mã quan trọng</th></tr></thead><tbody><tr><td>1xx</td><td>Thông tin (ít dùng)</td><td>100 = server đồng ý xử lý request</td></tr><tr><td>2xx</td><td>Thành công</td><td>200 OK; 204 = không có nội dung</td></tr><tr><td>3xx</td><td>Chuyển hướng, client cần bước bổ sung</td><td>301 = đã chuyển địa chỉ; <b>304 = bản cache vẫn dùng được</b></td></tr><tr><td>4xx</td><td>Lỗi phía <b>client</b> (request, quyền)</td><td>403 = bị cấm; 404 = không tìm thấy</td></tr><tr><td>5xx</td><td>Lỗi phía <b>server</b></td><td>500 = lỗi nội bộ; 503 = tạm thời không khả dụng</td></tr></tbody></table></div>
+<p><b>Header</b> (giống tham số của lời gọi hàm):</p>
+<ul><li><b>Request:</b> <code>User-Agent</code> (trình duyệt, nền tảng), <code>Accept</code> / <code>Accept-Charset</code> / <code>Accept-Encoding</code> / <code>Accept-Language</code>, <b><code>Host</code> (bắt buộc)</b>, <code>Authorization</code>, <code>Referer</code> (trang đã dẫn tới đây), <code>Cookie</code>, <code>If-Modified-Since</code>, <code>If-None-Match</code>.</li><li><b>Response:</b> <code>Content-Type</code> (MIME), <code>Content-Length/Encoding/Language/Range</code>, <code>Last-Modified</code>, <code>Expires</code>, <code>Location</code> (chuyển hướng), <code>Set-Cookie</code>, <code>Accept-Ranges</code>, <code>Server</code>.</li><li><b>Hai chiều:</b> <code>Date</code>, <code>Range</code>, <code>ETag</code>, <code>Cache-Control</code>, <code>Upgrade</code>.</li></ul>
+<div class="box key"><p>🔑 <b>Host bắt buộc</b> vì một IP có thể chứa <b>nhiều website</b> (virtual hosting); server cần biết bạn muốn site nào.</p></div>
+</section>
+<section id="m-8"><h2>8. HTTP caching và các phiên bản HTTP</h2>
+<p><b>Vấn đề của cache:</b> cùng một URL nhưng nội dung có thể đã đổi (trang tin tức) hoặc giữ nguyên lâu (trang lịch sử). Chỉ dựa vào URL không biết bản cache còn mới không.</p>
+<div class="tw"><table><thead><tr><th>Trường hợp</th><th>Browser làm gì</th><th>Kết quả</th></tr></thead><tbody><tr><td>1. Bản cache còn <b>fresh</b> (<code>Cache-Control: max-age</code>, <code>Expires</code>)</td><td><b>Không liên lạc server</b></td><td>Dùng cache ngay</td></tr><tr><td>2. Có bản cache nhưng không chắc → <b>conditional GET</b></td><td>Gửi <code>If-Modified-Since</code> (theo <code>Last-Modified</code>) hoặc <code>If-None-Match</code> (theo <code>ETag</code>)</td><td>Còn hợp lệ: <b>304 Not Modified</b>, không tải lại body</td></tr><tr><td>3. Không có bản hợp lệ</td><td>GET bình thường</td><td><b>200 OK</b> kèm nội dung mới, cập nhật cache</td></tr></tbody></table></div>
+<figure class="anim" data-anim="http-cache"><figcaption>🎬 Ba trường hợp của HTTP caching</figcaption></figure>
+<div class="box trap"><p>⚠️ <b>Server-side cache</b> (RAM của server, đỡ đọc đĩa) khác <b>HTTP cache của browser</b> (đỡ truyền qua mạng).</p></div>
+<p><b>Các phiên bản:</b></p>
+<div class="tw"><table><thead><tr><th>Phiên bản</th><th>Kết nối</th><th>Vấn đề còn lại</th></tr></thead><tbody><tr><td>HTTP/1.0</td><td><b>Mỗi request một kết nối TCP</b> rồi đóng</td><td>Tốn bắt tay, mỗi kết nối lại chịu slow start</td></tr><tr><td>HTTP/1.1</td><td><b>Persistent connection</b> (tái sử dụng), có pipelining</td><td>Pipelining phải trả <b>đúng thứ tự</b> → <b>head-of-line blocking</b> ở tầng HTTP; mở nhiều kết nối song song thì tốn và tranh nhau</td></tr><tr><td>HTTP/2 (RFC 7540, 2015, từ SPDY)</td><td><b>Multiplexing</b> nhiều stream trên <b>một</b> TCP, <b>binary frame</b>, <b>nén header</b>, <b>server push</b></td><td>Mất một segment TCP thì mọi stream phải chờ → <b>HOL blocking ở tầng TCP</b></td></tr><tr><td>HTTP/3</td><td>Chạy trên <b>QUIC trên UDP</b></td><td>QUIC: TLS 1.3 tích hợp, tin cậy, multiplexing, <b>flow control theo từng stream</b>, congestion control chạy ở user space. <b>Chỉ dùng với HTTPS</b></td></tr></tbody></table></div>
+<div class="box key"><p>🔑 <b>Persistent</b> = dùng lại một kết nối cho nhiều request. <b>Pipelining</b> = gửi nhiều request không chờ, nhưng response phải theo thứ tự. <b>Multiplexing</b> = xen kẽ frame của nhiều stream, response không cần theo thứ tự. HTTP/2 vẫn giữ <b>ngữ nghĩa</b> của HTTP/1.1 (method, header, URL), chỉ đổi <b>cách mã hóa và trao đổi</b>.</p></div>
+<figure class="anim" data-anim="http-versions"><figcaption>🎬 HTTP/1.0 → 1.1 → 2 → 3: kết nối và head-of-line blocking</figcaption></figure>
+</section>
+<section id="m-9"><h2>9. Quyền riêng tư trên Web</h2>
+<ul><li><b>Cookie:</b> dữ liệu nhỏ server yêu cầu browser lưu. Server trả <code>Set-Cookie</code> → browser lưu → các request sau phù hợp gửi lại bằng header <code>Cookie</code>. Dùng cho đăng nhập, phiên làm việc, giỏ hàng, tùy chọn.</li><li><b>First-party cookie:</b> do chính site bạn vào đặt. <b>Third-party cookie:</b> do bên có tài nguyên nhúng trong trang (mạng quảng cáo, analytics) đặt, theo dõi được qua nhiều site.</li><li><b>Same-origin policy:</b> cookie domain nào đặt thì chỉ domain đó đọc. Nhưng <b>không ngăn được cross-site tracking</b>, vì tracker X được nhúng ở cả site A và B nên chính X đọc lại <b>cookie của X</b> ở cả hai nơi, kèm <code>Referer</code> cho biết bạn đang ở site nào.</li><li><b>Super cookie:</b> định danh người dùng không xóa được như cookie thường, ví dụ mã hóa trong <b>HSTS</b>, hoặc <b>ISP chèn header</b> vào traffic không mã hóa (Verizon UIDH, bị FCC phạt năm 2016). Đây là một lý do cho "HTTPS everywhere".</li><li><b>Third-party tracker</b> nhúng trong quảng cáo, nút chia sẻ, analytics; vẫn theo dõi khi bạn <b>không có tài khoản hoặc đã logout</b>. Kỹ thuật nâng cao: <b>session replay</b>, lạm dụng <b>auto-fill</b>. Trang tin tức có nhiều tracker nhất.</li><li><b>Cross-device tracking:</b> nối hoạt động của một người trên nhiều thiết bị. <b>Deterministic:</b> dựa vào định danh rõ (cùng tài khoản). <b>Probabilistic:</b> suy luận từ IP, thời gian, thói quen (do NAT, cùng IP chưa chắc cùng người, nhưng gộp nhiều tín hiệu thì độ tin cậy cao). Mặt tốt: xem tiếp phim trên máy khác, chống gian lận.</li><li><b>Fingerprinting:</b> nhận diện thiết bị <b>kể cả khi chặn cookie</b>, dựa trên cấu hình browser, font, cách render. <b>Canvas fingerprinting:</b> vẽ một hình bằng canvas, mỗi máy cho pixel hơi khác. Biến thể: danh sách font, <b>Battery Status API</b>.</li><li><b>Cookie syncing:</b> các tracker trao đổi và nối định danh của cùng một người, gộp dữ liệu thành hồ sơ rất đầy đủ.</li></ul>
+<figure class="anim" data-anim="tracking"><figcaption>🎬 Cross-site tracking bằng cookie bên thứ ba</figcaption></figure>
+<div class="box key"><p>🔑 Xóa cookie <b>không</b> đủ để hết bị theo dõi: còn fingerprinting, super cookie, cookie syncing, theo dõi theo IP và đăng nhập.</p></div>
+</section>
+<section id="m-10" class="extra"><h2>10. 🔸 Đọc thêm: thư điện tử và port quen thuộc</h2>
+<div class="box extra"><p>🔸 Ngoài slide tuần 11–12 (giáo trình mục 7.2). Hay gặp trong câu hỏi tổng hợp "giao thức nào, port nào".</p></div>
+<ul><li><b>Kiến trúc thư:</b> <b>user agent</b> (chương trình đọc, soạn thư) và <b>message transfer agent</b> (mail server). Gửi thư: user agent → mail server của người gửi → mail server của người nhận bằng <b>SMTP</b> (TCP <b>25</b>, gửi từ máy người dùng thường qua <b>587</b>). Tìm mail server của miền nhận bằng bản ghi <b>MX</b> trong DNS.</li><li><b>Lấy thư về:</b> <b>POP3</b> (TCP 110, thường tải về rồi xóa trên server) hoặc <b>IMAP</b> (TCP 143, thư nằm trên server, đồng bộ nhiều thiết bị). Webmail dùng HTTP(S).</li><li>SMTP ban đầu chỉ cho <b>văn bản ASCII 7 bit</b>; <b>MIME</b> thêm kiểu nội dung (<code>Content-Type</code>), mã hóa base64 cho ảnh, file đính kèm, tiếng Việt.</li><li><b>Port quen thuộc:</b></li></ul>
+<div class="tw"><table><thead><tr><th>Dịch vụ</th><th>Port</th><th>Giao thức vận chuyển</th></tr></thead><tbody><tr><td>HTTP</td><td>80</td><td>TCP</td></tr><tr><td>HTTPS</td><td>443</td><td>TCP (HTTP/3: UDP qua QUIC)</td></tr><tr><td>DNS</td><td>53</td><td>UDP (TCP khi phản hồi lớn, chuyển vùng)</td></tr><tr><td>DoT</td><td>853</td><td>TCP</td></tr><tr><td>SMTP</td><td>25 (587 khi gửi từ client)</td><td>TCP</td></tr><tr><td>POP3 / IMAP</td><td>110 / 143</td><td>TCP</td></tr><tr><td>SSH</td><td>22</td><td>TCP</td></tr><tr><td>DHCP</td><td>67 (server), 68 (client)</td><td>UDP</td></tr></tbody></table></div>
+<ul><li><b>CDN (Content Delivery Network):</b> đặt bản sao nội dung tĩnh ở nhiều nơi gần người dùng; DNS (kèm ECS) trả về IP của node gần nhất.</li></ul>
+</section>
+<section id="bai-tap"><h2>✍️ Bài tập vận dụng</h2>
+<p>19 câu, mỗi câu có <b>8 lựa chọn</b> và <b>có thể đúng từ 1 đến 6 lựa chọn</b>. Đề không cho biết số đáp án đúng. Nhiều lựa chọn được viết để gây nhầm, nên đọc kỹ từng chữ. Thứ tự lựa chọn được xáo lại mỗi lần làm.</p>
+<p>Bấm <b>Nộp bài</b> ở thanh dưới cùng để chấm. Một câu chỉ tính <b>đúng hoàn toàn</b> khi chọn đủ mọi đáp án đúng và không chọn nhầm. <b>Điểm từng phần</b> của câu là số lựa chọn xử lý đúng trên 8 (chọn cái đúng, bỏ cái sai). Kết quả tự ghi vào <code>PROGRESS.md</code> khi mở trang qua <code>python serve.py</code>.</p>
+<div class="legend"><span class="lg-tp">✔ chọn đúng</span><span class="lg-fp">✘ chọn nhầm</span><span class="lg-fn">! bỏ sót</span><span class="lg-tn">· bỏ qua đúng</span></div>
+<div id="ketqua"></div>
+<div id="quiz"></div>
+</section>
+</main></div>
+<footer>Ôn tập cuối kỳ · Mạng máy tính · Nguồn: slide tuần Tuần 11–12; mục 🔸 là đọc thêm ngoài slide.</footer>
+</div>
+<div class="bar"><div class="in"><span class="st" id="st"></span><span><button class="btn" id="redo" hidden>↻ Làm lại</button> <button class="btn primary" id="nop">Nộp bài</button></span></div></div>
+<script>
+/* Hoạt họa minh họa lý thuyết. Mỗi <div class="anim" data-anim="id"> được dựng từ ANIM[id]. */
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const E=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const H=(t,a={},p,html)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(html!==undefined)e.innerHTML=html;if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=E("text",Object.assign({x,y},a),p);t.textContent=s;return t};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+
+/* ---------- khung chung: tab kịch bản + nút điều khiển + chú thích ---------- */
+function shell(el,cfg,build){
+  el.innerHTML="";
+  const tabs=H("div",{class:"an-tabs"},el);
+  const stage=H("div",{class:"an-stage"},el);
+  const cap=H("div",{class:"an-cap"},el);
+  const ctr=H("div",{class:"an-ctr"},el);
+  const bPlay=H("button",{class:"btn"},ctr,"▶ Chạy"),bStep=H("button",{class:"btn"},ctr,"⏭ Bước tiếp"),bReset=H("button",{class:"btn"},ctr,"↺ Làm lại");
+  const prog=H("span",{class:"an-prog"},ctr);
+  let cur=null,si=0,run=0,busy=false;
+  function load(i){si=i;run++;[...tabs.children].forEach((b,k)=>b.classList.toggle("on",k===i));stage.innerHTML="";cur=build(stage,cfg.scen?cfg.scen[i]:cfg,cap);upd()}
+  function upd(){prog.textContent=cur.total?`${cur.k}/${cur.total}`:"";bPlay.textContent=cur.k>=cur.total?"▶ Chạy lại":"▶ Chạy"}
+  async function play(){const id=++run;if(cur.k>=cur.total)load(si),run=id;bPlay.disabled=true;
+    while(busy)await sleep(50);
+    while(run===id&&cur.k<cur.total){busy=true;try{await cur.next()}finally{busy=false}upd();await sleep(cur.delay||1100)}bPlay.disabled=false;upd()}
+  bPlay.onclick=()=>play();
+  bStep.onclick=async()=>{if(busy)return;run++;bPlay.disabled=false;if(cur.k<cur.total){busy=true;try{await cur.next()}finally{busy=false}upd()}};
+  bReset.onclick=()=>load(si);
+  if(cfg.scen&&cfg.scen.length>1)cfg.scen.forEach((s,i)=>{const b=H("button",{class:"an-tab"},tabs,fmt(s.name));b.onclick=()=>load(i)});else tabs.remove();
+  // giữ khung cố định: đo chiều cao lớn nhất của mọi kịch bản trước khi chạy
+  let mh=0;(cfg.scen||[cfg]).forEach(sc=>{stage.innerHTML="";build(stage,sc,cap);mh=Math.max(mh,stage.offsetHeight)});
+  if(mh)stage.style.minHeight=mh+"px";
+  load(0);
+  if(!mh)requestAnimationFrame(()=>{let m=0;(cfg.scen||[cfg]).forEach((sc,i)=>{stage.innerHTML="";build(stage,sc,cap);m=Math.max(m,stage.offsetHeight)});stage.style.minHeight=m+"px";load(si)});
+}
+
+/* ---------- 1. sơ đồ trao đổi thông điệp (sequence diagram) ---------- */
+function seq(stage,sc,cap){
+  const n=sc.actors.length,W=760,x0=70,dx=n>1?(W-2*x0)/(n-1):0,X=i=>x0+i*dx,gap=sc.gap||44;
+  const steps=sc.steps,Hh=90+steps.length*gap;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  const defs=E("defs",{},svg);
+  for(const [id,c] of [["ah","var(--ink)"],["ahA","var(--accent)"],["ahB","var(--accent2)"],["ahX","var(--bad)"]]){const m=E("marker",{id:id+uid,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);E("path",{d:"M0,0L10,5L0,10z",fill:c},m)}
+  sc.actors.forEach((a,i)=>{E("line",{x1:X(i),y1:44,x2:X(i),y2:Hh-6,class:"an-life"},svg);
+    const bw=Math.min(124,n>1?dx-8:124);E("rect",{x:X(i)-bw/2,y:8,width:bw,height:32,rx:9,class:"an-actor"},svg);txt(svg,X(i),29,a,{class:"an-at","text-anchor":"middle"})});
+  const idx=name=>sc.actors.indexOf(name);
+  const items=steps.map((s,i)=>{
+    const y=66+i*gap,g=E("g",{class:"an-it"},svg);
+    if(s.at!==undefined){const w=Math.max(60,s.l.length*7.4+18),x=Math.min(W-w/2-4,Math.max(w/2+4,X(idx(s.at))));
+      E("rect",{x:x-w/2,y:y-4,width:w,height:24,rx:12,class:"an-state "+(s.c||"")},g);txt(g,x,y+12,s.l,{"text-anchor":"middle",class:"an-st"});return {g,s}}
+    const f=X(idx(s.f)),t=X(idx(s.t)),y2=y+(s.flat?0:24),col=s.c==="b"?"B":s.c==="x"?"X":s.c==="a"?"A":"";
+    const ex=s.lost?f+(t-f)*0.55:t-(t>f?2:-2),ey=s.lost?y+(y2-y)*0.55:y2;
+    const ln=E("line",{x1:f,y1:y,x2:ex,y2:ey,class:"an-msg "+(s.c||"")+(s.dash?" dash":""),"marker-end":s.lost?"":`url(#ah${col}${uid})`},g);
+    if(s.lost){const k=E("text",{x:ex,y:ey+6,"text-anchor":"middle",class:"an-lost"},g);k.textContent="✕"}
+    const mx=(f+(s.lost?ex:t))/2;txt(g,mx,(y+(s.lost?ey:y2))/2-6,s.l,{"text-anchor":"middle",class:"an-ml "+(s.c||"")});
+    const L=Math.hypot(ex-f,ey-y);if(!s.dash){ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L}
+    return {g,s,ln}});
+  const ctl={k:0,total:items.length,delay:sc.delay,async next(){const it=items[ctl.k++];it.g.classList.add("on");
+    if(it.ln&&!it.s.dash){it.ln.getBoundingClientRect();it.ln.style.transition="stroke-dashoffset .6s ease";it.ln.style.strokeDashoffset=0}
+    cap.innerHTML=`<b>Bước ${ctl.k}.</b> ${fmt(it.s.n||it.s.l)}`;await sleep(350)}};
+  cap.innerHTML=fmt(sc.intro||"Bấm ▶ Chạy để xem từng bước, hoặc ⏭ để đi từng bước một.");
+  return ctl;
+}
+
+/* ---------- 2. biểu đồ thời gian (gantt) ---------- */
+function gantt(stage,sc,cap){
+  const W=760,L=150,R=20,rh=30,rows=sc.rows,Hh=40+rows.length*rh,T=sc.T,sx=(W-L-R)/T;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  rows.forEach((r,i)=>{txt(svg,L-10,30+i*rh+15,r,{"text-anchor":"end",class:"an-rl"});E("line",{x1:L,y1:30+i*rh+rh,x2:W-R,y2:30+i*rh+rh,class:"an-grid"},svg)});
+  for(let t=0;t<=T;t+=sc.tick||1){E("line",{x1:L+t*sx,y1:24,x2:L+t*sx,y2:Hh-6,class:"an-grid"},svg);txt(svg,L+t*sx,18,t+(sc.unit||""),{"text-anchor":"middle",class:"an-tk"})}
+  const bars=sc.bars.map(b=>{const g=E("g",{},svg),y=30+b.r*rh+5;
+    const r=E("rect",{x:L+b.s*sx,y,width:0,height:rh-10,rx:5,class:"an-bar "+b.c},g);
+    const t=txt(g,L+b.s*sx+5,y+14,b.l||"",{class:"an-bl",opacity:0});return {b,r,t}});
+  const head=E("line",{x1:L,y1:24,x2:L,y2:Hh-6,class:"an-head"},svg);
+  const ctl={k:0,total:1,delay:200,async next(){const t0=performance.now(),dur=sc.ms||4200;
+    await new Promise(res=>{const f=now=>{const t=Math.min(T,(now-t0)/dur*T);head.setAttribute("x1",L+t*sx);head.setAttribute("x2",L+t*sx);
+      bars.forEach(o=>{const w=Math.max(0,Math.min(o.b.d,t-o.b.s));o.r.setAttribute("width",w*sx);o.t.setAttribute("opacity",w>=o.b.d*0.6?1:0)});
+      if(t<T)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});ctl.k=1;cap.innerHTML=fmt(sc.done||sc.intro)}};
+  cap.innerHTML=fmt(sc.intro);
+  if(sc.legend){const lg=H("div",{class:"an-leg"},stage);sc.legend.forEach(([c,l])=>H("span",{},lg,`<i class="an-bar ${c}"></i>${l}`))}
+  return ctl;
+}
+
+/* ---------- 3. cửa sổ tắc nghẽn TCP ---------- */
+function cwnd(stage,sc,cap){
+  const W=760,Hh=340,L=50,B=290,R=20,top=20,N=sc.N,maxY=sc.maxY,sx=(W-L-R)/N,sy=(B-top)/maxY,P=(i,v)=>[L+i*sx,B-v*sy];
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  for(let v=0;v<=maxY;v+=4){E("line",{x1:L,y1:B-v*sy,x2:W-R,y2:B-v*sy,class:"an-grid"},svg);txt(svg,L-8,B-v*sy+4,v,{"text-anchor":"end",class:"an-tk"})}
+  for(let i=0;i<=N;i+=2)txt(svg,L+i*sx,B+18,i,{"text-anchor":"middle",class:"an-tk"});
+  txt(svg,W-R,B+34,"RTT →",{"text-anchor":"end",class:"an-tk"});txt(svg,L,top-6,"cwnd (MSS)",{class:"an-tk"});
+  // mô phỏng
+  let c=1,th=sc.th0;const pts=[{i:0,c,th,ph:"ss"}];
+  for(let i=1;i<=N;i++){const prev=pts[i-1];let ev=null;
+    if(sc.lossAt.includes(i)){th=Math.max(2,Math.floor(prev.c/2));c=sc.mode==="tahoe"?1:th;ev=sc.mode==="tahoe"?"timeout":"3 ACK trùng"}
+    else if(prev.c<th)c=Math.min(prev.c*2,th);else c=prev.c+1;
+    pts.push({i,c,th,ph:c<th?"ss":"ca",ev})}
+  const thl=E("polyline",{class:"an-th",points:""},svg),thTxt=txt(svg,0,0,"",{class:"an-thl"});
+  const pl=E("polyline",{class:"an-cw",points:""},svg),dots=E("g",{},svg);
+  const ctl={k:0,total:N,delay:sc.delay||650,async next(){ctl.k++;const sl=pts.slice(0,ctl.k+1);
+    pl.setAttribute("points",sl.map(p=>P(p.i,p.c).join(",")).join(" "));
+    thl.setAttribute("points",sl.map(p=>`${P(p.i,0)[0]},${B-p.th*sy}`).join(" "));
+    const last=sl[sl.length-1];const tx=P(last.i,0)[0];thTxt.setAttribute("x",tx>W-150?tx-6:tx+4);thTxt.setAttribute("text-anchor",tx>W-150?"end":"start");thTxt.setAttribute("y",B-last.th*sy-6);thTxt.textContent=`ssthresh = ${last.th}`;
+    const d=E("circle",{cx:P(last.i,last.c)[0],cy:P(last.i,last.c)[1],r:4.5,class:last.ev?"an-dot ev":"an-dot "+last.ph},dots);
+    if(last.ev)txt(dots,P(last.i,last.c)[0]+8,P(last.i,last.c)[1]+20,"⚡ "+last.ev,{class:"an-evt"});
+    const prev=sl[sl.length-2];
+    cap.innerHTML=last.ev?(sc.mode==="tahoe"?`<b>RTT ${last.i}: timeout!</b> ssthresh = cwnd/2 = ${last.th}, <b>cwnd về 1</b> và slow start lại từ đầu.`:`<b>RTT ${last.i}: nhận 3 ACK trùng.</b> Fast retransmit gói mất; ssthresh = cwnd/2 = ${last.th}, <b>cwnd = ssthresh = ${last.c}</b> rồi tăng cộng tiếp (fast recovery).`)
+      :last.ph==="ss"||prev.c*2===last.c?`<b>RTT ${last.i}: slow start</b>, cwnd ${prev.c} → <b>${last.c}</b> (gấp đôi mỗi RTT, tăng theo 2^n) cho tới khi chạm ssthresh = ${last.th}.`
+      :`<b>RTT ${last.i}: congestion avoidance (AIMD)</b>, cwnd ${prev.c} → <b>${last.c}</b> (cộng thêm 1 MSS mỗi RTT).`;
+  }};
+  cap.innerHTML=fmt(sc.intro);
+  const lg=H("div",{class:"an-leg"},stage);lg.innerHTML=`<span><i class="an-dot-l ss"></i>slow start</span><span><i class="an-dot-l ca"></i>congestion avoidance</span><span><i class="an-dot-l ev"></i>mất gói</span><span><i class="an-th-l"></i>ssthresh</span>`;
+  return ctl;
+}
+
+/* ---------- 4. Dijkstra ---------- */
+function dijkstra(stage,sc,cap){
+  const W=760,Hh=310,svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  const N=sc.nodes,ids=Object.keys(N),adj={};ids.forEach(i=>adj[i]=[]);
+  const eEl={};sc.edges.forEach(([a,b,w])=>{adj[a].push([b,w]);adj[b].push([a,w]);
+    const l=E("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:"an-edge"},svg);eEl[a+b]=eEl[b+a]=l;
+    const mx=(N[a][0]+N[b][0])/2,my=(N[a][1]+N[b][1])/2;E("circle",{cx:mx,cy:my,r:11,class:"an-wbg"},svg);txt(svg,mx,my+4,w,{"text-anchor":"middle",class:"an-w"})});
+  const nEl={},lab={};ids.forEach(i=>{const g=E("g",{},svg);nEl[i]=E("circle",{cx:N[i][0],cy:N[i][1],r:20,class:"an-node"},g);
+    txt(g,N[i][0],N[i][1]+5,i,{"text-anchor":"middle",class:"an-nl"});lab[i]=txt(g,N[i][0],N[i][1]>(sc.mid||150)?N[i][1]+40:N[i][1]-27,"",{"text-anchor":"middle",class:"an-dl"})});
+  const tbl=H("div",{class:"tw"},stage);
+  // chạy trước để có các bước
+  const d={},pv={},perm=new Set(),steps=[];ids.forEach(i=>d[i]=Infinity);d[sc.src]=0;
+  while(perm.size<ids.length){let u=null;ids.forEach(i=>{if(!perm.has(i)&&(u===null||d[i]<d[u]))u=i});perm.add(u);const upd=[];
+    adj[u].forEach(([v,w])=>{if(!perm.has(v)&&d[u]+w<d[v]){d[v]=d[u]+w;pv[v]=u;upd.push(v)}});
+    steps.push({u,d:{...d},pv:{...pv},perm:new Set(perm),upd})}
+  const show=s=>{ids.forEach(i=>{nEl[i].setAttribute("class","an-node"+(s&&s.perm.has(i)?" perm":"")+(s&&s.u===i?" cur":""));
+      const v=s?s.d[i]:(i===sc.src?0:Infinity);lab[i].textContent=v===Infinity?"∞":v+(s&&s.pv[i]?`(${s.pv[i]})`:"");lab[i].setAttribute("class","an-dl"+(s&&s.upd.includes(i)?" upd":""))});
+    Object.values(eEl).forEach(l=>l.setAttribute("class","an-edge"));
+    if(s)ids.forEach(i=>{if(s.pv[i]&&s.perm.has(i))eEl[i+s.pv[i]].setAttribute("class","an-edge tree");else if(s.pv[i])eEl[i+s.pv[i]].setAttribute("class","an-edge tent")});
+    const k0=ctl.k;tbl.innerHTML=`<table class="an-t"><tr><th>Bước</th><th>Chốt</th>${ids.filter(i=>i!==sc.src).map(i=>`<th>${i}</th>`).join("")}</tr>${steps.map((r,k)=>`<tr class="${k<k0?"":"an-pend"}"><td>${k+1}</td><td><b>${r.u}</b></td>${ids.filter(i=>i!==sc.src).map(i=>{const prm=steps.slice(0,k).some(x=>x.u===i);return `<td class="${r.u===i?"hl":""}">${prm?"✓":r.d[i]===Infinity?"∞":r.d[i]+"("+r.pv[i]+")"}</td>`}).join("")}</tr>`).join("")}</table>`};
+  const ctl={k:0,total:steps.length,delay:1500,async next(){const s=steps[ctl.k++];show(s);
+    cap.innerHTML=`<b>Bước ${ctl.k}:</b> chốt <b>${s.u}</b> (khoảng cách nhỏ nhất trong các nút tạm thời = ${s.d[s.u]}).`+(s.upd.length?` Cập nhật hàng xóm: ${s.upd.map(v=>`${v} = ${s.d[v]} qua ${s.u}`).join(", ")}.`:" Không hàng xóm nào được cải thiện.")+(ctl.k===steps.length?" <b>Xong:</b> các cạnh đậm tạo thành cây đường đi ngắn nhất từ "+sc.src+".":"")}};
+  show(null);cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 5. gói tin chạy trên mạng (datagram / mạch ảo) ---------- */
+function net(stage,sc,cap){
+  const W=760,Hh=260,svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage),N=sc.nodes;
+  sc.edges.forEach(([a,b])=>E("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:"an-edge"},svg));
+  Object.keys(N).forEach(i=>{const h=i.startsWith("H");E(h?"rect":"circle",h?{x:N[i][0]-22,y:N[i][1]-16,width:44,height:32,rx:7,class:"an-node perm"}:{cx:N[i][0],cy:N[i][1],r:18,class:"an-node"},svg);txt(svg,N[i][0],N[i][1]+5,i,{"text-anchor":"middle",class:"an-nl"})});
+  const pk=E("g",{},svg);
+  const ctl={k:0,total:sc.flows.length,delay:300,async next(){const f=sc.flows[ctl.k++];cap.innerHTML=fmt(f.n);
+    const g=E("g",{},pk),c=E("circle",{r:11,class:"an-pk "+(f.c||"")},g),t=txt(g,0,4,f.l,{"text-anchor":"middle",class:"an-pkl"});
+    const path=f.p.map(i=>N[i]);for(let s=0;s<path.length-1;s++){const [a,b]=[path[s],path[s+1]],t0=performance.now();
+      await new Promise(res=>{const fr=now=>{const u=Math.min(1,(now-t0)/520),x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;c.setAttribute("cx",x);c.setAttribute("cy",y);t.setAttribute("x",x);t.setAttribute("y",y+4);u<1?requestAnimationFrame(fr):res()};requestAnimationFrame(fr)});
+      if(f.tags&&f.tags[s])txt(pk,(a[0]+b[0])/2,(a[1]+b[1])/2-14,f.tags[s],{"text-anchor":"middle",class:"an-tag"})}
+    g.setAttribute("opacity",.35)}};
+  cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 6. bảng hiện từng dòng ---------- */
+function steps(stage,sc,cap){
+  const tw=H("div",{class:"tw"},stage),t=H("table",{class:"an-t"},tw);
+  t.innerHTML=`<tr>${sc.cols.map(c=>`<th>${fmt(c)}</th>`).join("")}</tr>`;
+  const trs=sc.rows.map(r=>H("tr",{class:"an-pend"},t,r.cells.map(c=>`<td>${fmt(c)}</td>`).join("")));
+  const ctl={k:0,total:sc.rows.length,delay:1300,async next(){const r=sc.rows[ctl.k];trs[ctl.k++].className="an-new";cap.innerHTML=fmt(r.n)}};
+  cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 7. máy tính chia mạng con (tương tác) ---------- */
+function subnet(el){
+  el.innerHTML=`<div class="an-sub"><label>Địa chỉ IP <input class="an-in" value="172.16.45.200" size="16"></label><label>Prefix / <input class="an-in" type="number" min="0" max="32" value="20" style="width:64px"></label></div><div class="an-bits"></div><div class="tw"><table class="an-t an-res"></table></div><div class="an-cap">Gõ địa chỉ và độ dài prefix khác để thử. Phần <b class="nb">mạng</b> giữ nguyên, phần <b class="hb">host</b> bằng 0 cho địa chỉ mạng và bằng 1 cho broadcast.</div>`;
+  const [ip,pf]=el.querySelectorAll("input"),bits=el.querySelector(".an-bits"),res=el.querySelector(".an-res");
+  const toN=s=>{const a=s.trim().split(".").map(Number);if(a.length!==4||a.some(x=>!(x>=0&&x<=255)||!Number.isInteger(x)))return null;return ((a[0]<<24)>>>0)+(a[1]<<16)+(a[2]<<8)+a[3]};
+  const toS=n=>[24,16,8,0].map(s=>(n>>>s)&255).join(".");
+  const row=(n,p,lbl,force)=>{let h=`<div class="an-br"><span class="an-bl2">${lbl}</span>`;for(let i=31;i>=0;i--){const b=force===undefined||31-i<p?(n>>>i)&1:force;h+=`<i class="${31-i<p?"nb":"hb"}">${b}</i>${i%8===0&&i?'<em>.</em>':""}`}return h+`<span class="an-dec">${toS(force===undefined?n:(force?(n|(~(p?(0xFFFFFFFF<<(32-p))>>>0:0))>>>0):(n&(p?(0xFFFFFFFF<<(32-p))>>>0:0))>>>0))}</span></div>`};
+  function upd(){const n=toN(ip.value),p=+pf.value;if(n===null||!(p>=0&&p<=32)){bits.innerHTML="<i>Địa chỉ hoặc prefix không hợp lệ.</i>";res.innerHTML="";return}
+    const m=p?(0xFFFFFFFF<<(32-p))>>>0:0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,cnt=2**(32-p);
+    bits.innerHTML=row(n,p,"IP")+row(m,32,"Mask")+row(n,p,"Mạng",0)+row(n,p,"Broadcast",1);
+    const o=24-8*Math.floor((p-1)/8);const blk=p%8?256-((m>>>(24-8*Math.floor(p/8)))&255):null;
+    res.innerHTML=`<tr><th>Mask</th><td>${toS(m)}</td><th>Số địa chỉ</th><td>2^${32-p} = ${cnt.toLocaleString("vi-VN")}</td></tr><tr><th>Địa chỉ mạng</th><td>${toS(net)}/${p}</td><th>Host dùng được</th><td>${p>=31?"(đặc biệt /31, /32)":(cnt-2).toLocaleString("vi-VN")}</td></tr><tr><th>Broadcast</th><td>${toS(bc)}</td><th>Dải host</th><td>${p>=31?"–":toS(net+1)+" → "+toS(bc-1)}</td></tr>`+(blk?`<tr><th>Nhẩm nhanh</th><td colspan="3">octet thứ ${Math.floor(p/8)+1} của mask = ${256-blk} → block = 256 − ${256-blk} = <b>${blk}</b></td></tr>`:"")}
+  ip.oninput=pf.oninput=upd;upd();
+}
+
+let uid=0;
+window.ANIM_INIT=function(DEF){document.querySelectorAll(".anim[data-anim]").forEach(el=>{uid++;const id=el.dataset.anim,cfg=DEF[id];const box=H("div",{class:"an-body"},el);
+  if(!cfg){box.textContent="(thiếu hoạt họa "+id+")";return}
+  if(cfg.type==="subnet")return subnet(box);
+  shell(box,cfg,{seq,gantt,cwnd,dijkstra,net,steps}[cfg.type])})};
+})();
+
+/* Dữ liệu các hoạt họa. type: seq | gantt | cwnd | dijkstra | net | steps | subnet */
+const ANIMS={
+/* ======================= TẦNG MẠNG ======================= */
+"datagram-vc":{type:"net",scen:[
+ {name:"Mạng datagram",intro:"Mỗi gói mang **địa chỉ đích đầy đủ** và được định tuyến **độc lập**. Bấm ▶ để gửi 4 gói từ H1 tới H2.",
+  nodes:{H1:[50,130],A:[170,130],B:[310,50],C:[310,210],D:[460,50],E:[460,210],F:[600,130],H2:[715,130]},
+  edges:[["H1","A"],["A","B"],["A","C"],["B","D"],["C","E"],["D","F"],["E","F"],["B","E"],["F","H2"]],
+  flows:[{l:"1",p:["H1","A","B","D","F","H2"],n:"Gói 1: A tra bảng **đích H2 → B**, đi qua B, D, F."},
+   {l:"2",p:["H1","A","B","D","F","H2"],n:"Gói 2 đi cùng đường vì bảng của A chưa đổi."},
+   {l:"3",p:["H1","A","B","D","F","H2"],n:"Gói 3 cũng vậy."},
+   {l:"4",c:"b",p:["H1","A","C","E","F","H2"],n:"Trước gói 4, thuật toán định tuyến cập nhật bảng của A thành **H2 → C**. Gói 4 đi đường khác, có thể đến **sai thứ tự**. Router không lưu gì về \"kết nối\"."}]},
+ {name:"Mạng mạch ảo",intro:"Trước khi gửi, lập **mạch ảo** H1 → A → C → E → F → H2. Mỗi gói chỉ mang **số VC ngắn**, router tra (cổng vào, VC vào) → (cổng ra, VC ra).",
+  nodes:{H1:[50,130],A:[170,130],B:[310,50],C:[310,210],D:[460,50],E:[460,210],F:[600,130],H2:[715,130]},
+  edges:[["H1","A"],["A","B"],["A","C"],["B","D"],["C","E"],["D","F"],["E","F"],["B","E"],["F","H2"]],
+  flows:[{l:"⚙",c:"b",p:["H1","A","C","E","F","H2"],tags:["VC 1","VC 1","VC 2","VC 2","VC 1"],n:"Pha **thiết lập**: mỗi router ghi một mục cho mạch này. Nhãn chỉ có nghĩa trên từng link nên có thể **đổi nhãn** (C đổi VC 1 thành VC 2 vì link C–E đã có mạch khác dùng VC 1)."},
+   {l:"1",p:["H1","A","C","E","F","H2"],n:"Gói 1 đi đúng đường đã lập."},
+   {l:"2",p:["H1","A","C","E","F","H2"],n:"Gói 2 cũng vậy: mọi gói đi cùng một đường nên **đến đúng thứ tự**."},
+   {l:"3",p:["H1","A","C","E","F","H2"],n:"Nếu router C hỏng, **mọi mạch ảo qua C bị hủy** và phải lập lại. Mạng datagram chỉ mất các gói đang nằm ở C."}]}]},
+
+"dijkstra":{type:"dijkstra",src:"A",intro:"Đồ thị trong ví dụ. Nhãn trên mỗi nút là **khoảng cách (nút trước)**; nút viền đậm là đã **chốt**. Bấm ▶ để chạy Dijkstra từ A.",
+ nodes:{A:[90,150],B:[280,60],C:[480,60],D:[280,240],E:[480,240],F:[670,150]},
+ edges:[["A","B",2],["A","C",5],["A","D",1],["B","C",3],["B","D",2],["C","D",3],["C","E",1],["C","F",5],["D","E",1],["E","F",2]]},
+
+"count-inf":{type:"steps",intro:"Chuỗi A–B–C–D–E, mỗi cạnh trễ 1. Bảng là khoảng cách tới **A** mà B, C, D, E đang giữ. Bấm ▶ rồi xem chuyện gì xảy ra khi A sập.",
+ cols:["Lần trao đổi","B","C","D","E"],rows:[
+ {cells:["Ban đầu (A sống)","1","2","3","4"],n:"Mọi router đã hội tụ: khoảng cách tới A là 1, 2, 3, 4."},
+ {cells:["A sập","**?**","2","3","4"],n:"B không còn nghe A. Nhưng C đang quảng bá \"tôi tới A mất 2\", nên B nghĩ đi qua C được."},
+ {cells:["Sau lần 1","**3**","2","3","4"],n:"B chọn 2 + 1 = 3 qua C. B **không biết** đường của C lại đi qua chính B!"},
+ {cells:["Sau lần 2","3","**4**","3","4"],n:"C thấy hai hàng xóm B, D đều báo 3, nên chọn 3 + 1 = 4."},
+ {cells:["Sau lần 3","**5**","4","**5**","4"],n:"B và D thấy C báo 4 nên lên 5."},
+ {cells:["Sau lần 4","5","**6**","5","**6**"],n:"Tin xấu lan rất chậm: mỗi lần trao đổi chỉ tăng thêm 1."},
+ {cells:["…","∞","∞","∞","∞"],n:"Cứ thế tới khi chạm giá trị \"vô cùng\" quy ước. Đó là **count-to-infinity**. Link state không bị vì mọi router thấy toàn bộ topo."}]},
+
+"subnet":{type:"subnet"},
+
+"fragment":{type:"gantt",rows:["Gói gốc","Mảnh 1","Mảnh 2","Mảnh 3"],T:4000,tick:500,unit:"",ms:3500,
+ intro:"Gói 4000 byte (20 header + 3980 dữ liệu) đi qua link MTU 1500. Trục ngang là **vị trí byte trong phần dữ liệu**. Mỗi mảnh mang tối đa 1480 byte (bội của 8).",
+ done:"Offset ghi theo **đơn vị 8 byte**: 0, 1480/8 = **185**, 2960/8 = **370**. MF = 1 ở mảnh 1 và 2, MF = 0 ở mảnh cuối. Ba mảnh có **cùng Identification** và được ghép ở **máy đích**.",
+ bars:[{r:0,s:0,d:3980,c:"req",l:"3980 B dữ liệu"},{r:1,s:0,d:1480,c:"tcp",l:"offset 0 · MF=1"},{r:2,s:1480,d:1480,c:"tls",l:"offset 185 · MF=1"},{r:3,s:2960,d:1020,c:"resp",l:"offset 370 · MF=0"}]},
+
+"arp":{type:"seq",scen:[
+ {name:"Cùng mạng",actors:["H1 (192.168.1.10)","Switch","H2 (192.168.1.20)"],intro:"H1 muốn gửi gói IP tới H2 cùng subnet, ARP cache rỗng.",
+  steps:[{f:"H1 (192.168.1.10)",t:"Switch",l:"ARP Request (broadcast)",c:"b",n:"H1 hỏi \"**Ai có 192.168.1.20?**\". MAC đích ff:ff:ff:ff:ff:ff vì chưa biết ai giữ IP này."},
+   {f:"Switch",t:"H2 (192.168.1.20)",l:"flood tới mọi cổng",c:"b",n:"Switch flood khung broadcast ra mọi cổng; mọi máy trong LAN đều nhận."},
+   {f:"H2 (192.168.1.20)",t:"H1 (192.168.1.10)",l:"ARP Reply (unicast): MAC = 22:22…",c:"a",n:"Chỉ H2 trả lời, gửi **unicast** về H1 kèm MAC của mình."},
+   {at:"H1 (192.168.1.10)",l:"lưu ARP cache",n:"H1 lưu ánh xạ 192.168.1.20 ↔ 22:22… vào cache (có thời hạn)."},
+   {f:"H1 (192.168.1.10)",t:"H2 (192.168.1.20)",l:"Khung: MAC đích 22:22…, IP đích .20",n:"Giờ H1 đóng khung Ethernet với MAC đích của H2 và gửi gói IP."}]},
+ {name:"Khác mạng",actors:["H1","Router (gateway)","Máy đích 8.8.8.8"],intro:"H1 (192.168.1.10/24) gửi tới 8.8.8.8, nằm ngoài subnet.",
+  steps:[{at:"H1",l:"8.8.8.8 khác subnet",n:"H1 AND địa chỉ đích với mask: khác NetID, nên phải gửi qua **default gateway** 192.168.1.1."},
+   {f:"H1",t:"Router (gateway)",l:"ARP: ai có 192.168.1.1?",c:"b",n:"ARP hỏi **MAC của gateway**, không hỏi MAC của 8.8.8.8 (ARP chỉ dùng trong LAN)."},
+   {f:"Router (gateway)",t:"H1",l:"ARP Reply: MAC router",c:"a",n:"Router trả MAC của cổng LAN."},
+   {f:"H1",t:"Router (gateway)",l:"MAC đích = router, IP đích = 8.8.8.8",n:"🔑 **IP đích là máy đích, nhưng MAC đích ở hop đầu là router.**"},
+   {f:"Router (gateway)",t:"Máy đích 8.8.8.8",l:"khung mới: MAC đổi, IP giữ nguyên",n:"Router bỏ khung cũ, đóng khung mới cho link tiếp theo. MAC đổi ở **mỗi hop**, IP nguồn và đích **giữ nguyên**."}]}]},
+
+"dhcp":{type:"seq",actors:["Máy mới (chưa có IP)","DHCP server"],intro:"Máy vừa cắm mạng, chưa có IP. Bốn bước **DORA**.",
+ steps:[{f:"Máy mới (chưa có IP)",t:"DHCP server",l:"DISCOVER (broadcast, IP nguồn 0.0.0.0)",c:"b",n:"**Discover**: máy chưa có IP nên dùng 0.0.0.0 làm nguồn, gửi broadcast 255.255.255.255."},
+  {f:"DHCP server",t:"Máy mới (chưa có IP)",l:"OFFER: 192.168.1.57, lease 24h",c:"a",n:"**Offer**: server đề nghị một IP kèm mask, gateway, DNS, thời hạn lease."},
+  {f:"Máy mới (chưa có IP)",t:"DHCP server",l:"REQUEST: xin 192.168.1.57",c:"b",n:"**Request**: máy chọn offer (có thể nhận nhiều offer từ nhiều server) và xin chính thức."},
+  {f:"DHCP server",t:"Máy mới (chưa có IP)",l:"ACK: đồng ý",c:"a",n:"**ACK**: server xác nhận. Máy dùng IP này tới khi hết lease, trước đó phải **gia hạn**."}]},
+
+"traceroute":{type:"seq",actors:["Máy nguồn","R1","R2","Đích"],intro:"traceroute gửi gói với TTL tăng dần. Mỗi router giảm TTL đi 1; về 0 thì bỏ gói và báo **ICMP Time Exceeded**.",
+ steps:[{f:"Máy nguồn",t:"R1",l:"TTL = 1",n:"Gói đầu có TTL = 1."},{f:"R1",t:"Máy nguồn",l:"ICMP Time Exceeded",c:"b",n:"R1 giảm TTL về 0, bỏ gói, gửi Time Exceeded. Máy nguồn biết **hop 1 = R1** và RTT tới đó."},
+  {f:"Máy nguồn",t:"R2",l:"TTL = 2 (qua R1)",n:"Gói thứ hai TTL = 2: qua R1 còn 1, tới R2 thì về 0."},{f:"R2",t:"Máy nguồn",l:"ICMP Time Exceeded",c:"b",n:"Biết **hop 2 = R2**."},
+  {f:"Máy nguồn",t:"Đích",l:"TTL = 3",n:"TTL = 3 đủ để tới đích."},{f:"Đích",t:"Máy nguồn",l:"trả lời (Echo Reply / Port Unreachable)",c:"a",n:"Đích trả lời, traceroute dừng. Đã lần ra toàn bộ đường đi."}]},
+
+/* ======================= TẦNG VẬN CHUYỂN ======================= */
+"socket":{type:"seq",actors:["Client","Server"],intro:"Thứ tự lời gọi Berkeley socket cho một kết nối TCP.",
+ steps:[{at:"Server",l:"SOCKET → BIND(:8080)",n:"Server tạo socket và gắn địa chỉ cục bộ, port 8080."},{at:"Server",l:"LISTEN",n:"LISTEN chỉ báo sẵn sàng và tạo hàng đợi, **không chặn**."},
+  {at:"Server",l:"ACCEPT (chặn chờ)",c:"b",n:"ACCEPT mới **chặn chờ** tới khi có kết nối đến."},{at:"Client",l:"SOCKET",n:"Client tạo socket; thường **không cần BIND**, hệ điều hành tự gán port tạm."},
+  {f:"Client",t:"Server",l:"CONNECT (bắt tay 3 bước)",c:"a",n:"CONNECT chủ động thiết lập kết nối. ACCEPT ở server trả về một socket mới cho kết nối này."},
+  {f:"Client",t:"Server",l:"SEND \"report.pdf\"",n:"Hai bên SEND / RECEIVE."},{f:"Server",t:"Client",l:"SEND nội dung file",n:"Server đọc file và gửi."},
+  {f:"Client",t:"Server",l:"CLOSE",c:"b",n:"Đóng kết nối. Server quay lại ACCEPT chờ client khác."}]},
+
+"handshake-cases":{type:"seq",scen:[
+ {name:"(a) Bình thường",actors:["Host 1 (A)","Host 2 (B)"],intro:"Bắt tay ba bước tổng quát (chưa phải TCP).",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR (seq = x)",c:"a",n:"A gửi CONNECTION REQUEST với số thứ tự x."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B xác nhận x và **đề xuất số y của riêng nó**."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"DATA (seq = x, ack = y)",c:"a",n:"A xác nhận y, chứng tỏ A đã nhận được phản hồi **hiện tại** của B."},{at:"Host 2 (B)",l:"✔ thiết lập",c:"ok",n:"B thấy ack = y đúng với số nó vừa chọn: kết nối được thiết lập."}]},
+ {name:"(b) CR cũ xuất hiện",actors:["Host 1 (A)","Host 2 (B)"],intro:"Một CONNECTION REQUEST cũ (từ kết nối đã kết thúc) bỗng đến B.",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR cũ (seq = x)",c:"x",dash:true,n:"CR cũ bị kẹt trong mạng, giờ mới tới B. B không thể tự biết nó cũ."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B vẫn phản hồi bình thường và đề xuất y."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"REJECT (ack = y)",c:"x",n:"A **không hề** yêu cầu kết nối nào, nên từ chối."},{at:"Host 2 (B)",l:"✘ không thiết lập",c:"bad",n:"B biết mình bị lừa bởi gói cũ và hủy. Không có giao dịch trùng."}]},
+ {name:"(c) CR cũ và ACK cũ",actors:["Host 1 (A)","Host 2 (B)"],intro:"Cả CR cũ lẫn một ACK cũ đều xuất hiện.",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR cũ (seq = x)",c:"x",dash:true,n:"CR cũ tới B."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B đề xuất số **mới** y."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"DATA cũ (seq = x, ack = z)",c:"x",dash:true,n:"Một DATA/ACK cũ đến, nhưng nó xác nhận **z**, không phải y."},
+   {at:"Host 2 (B)",l:"✘ z ≠ y: bỏ",c:"bad",n:"🔑 Thông điệp cũ **không thể biết trước** số y mới do B chọn. B phát hiện và không thiết lập."}]}]},
+
+"release":{type:"seq",scen:[
+ {name:"(a) Bình thường",actors:["Host 1","Host 2"],intro:"Giải phóng kết nối bằng DR và timer.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR + bật timer",c:"b",n:"Host 1 gửi Disconnection Request và bật timer."},{f:"Host 2",t:"Host 1",l:"DR + bật timer",c:"b",n:"Host 2 gửi DR phản hồi và bật timer."},
+   {f:"Host 1",t:"Host 2",l:"ACK",c:"a",n:"Host 1 gửi ACK rồi **giải phóng**."},{at:"Host 2",l:"giải phóng",c:"ok",n:"Host 2 nhận ACK và giải phóng."}]},
+ {name:"(b) Mất ACK cuối",actors:["Host 1","Host 2"],intro:"ACK cuối bị mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR",c:"b",n:"Host 1 gửi DR."},{f:"Host 2",t:"Host 1",l:"DR + bật timer",c:"b",n:"Host 2 trả DR, bật timer."},
+   {f:"Host 1",t:"Host 2",l:"ACK",c:"a",lost:true,n:"Host 1 gửi ACK và giải phóng, nhưng ACK **bị mất**."},{at:"Host 2",l:"⏱ timeout → tự giải phóng",c:"ok",n:"Timer của Host 2 hết hạn nên nó **tự giải phóng**."}]},
+ {name:"(c) Mất DR phản hồi",actors:["Host 1","Host 2"],intro:"DR phản hồi của Host 2 bị mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR + bật timer",c:"b",n:"Host 1 gửi DR."},{f:"Host 2",t:"Host 1",l:"DR",c:"b",lost:true,n:"DR phản hồi **bị mất**. Host 1 chưa thể hoàn tất."},
+   {at:"Host 1",l:"⏱ timeout → gửi lại DR",n:"Timer của **Host 1** hết hạn nên Host 1 gửi lại DR."},{f:"Host 1",t:"Host 2",l:"DR (gửi lại)",c:"b",n:"Lần này..."},
+   {f:"Host 2",t:"Host 1",l:"DR",c:"b",n:"...DR phản hồi tới nơi."},{f:"Host 1",t:"Host 2",l:"ACK",c:"a",n:"Hoàn tất như trường hợp bình thường."}]},
+ {name:"(d) Kết nối nửa mở",actors:["Host 1","Host 2"],intro:"Mọi DR gửi lại đều mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR",c:"b",lost:true,n:"DR mất."},{f:"Host 1",t:"Host 2",l:"DR (lần 2)",c:"b",lost:true,n:"Gửi lại, lại mất."},{f:"Host 1",t:"Host 2",l:"DR (lần N)",c:"b",lost:true,n:"Sau N lần..."},
+   {at:"Host 1",l:"bỏ cuộc, giải phóng",c:"ok",n:"Host 1 bỏ cuộc và giải phóng."},{at:"Host 2",l:"vẫn tưởng còn kết nối",c:"bad",n:"Host 2 không biết gì: **half-open connection**. Cách chữa: tự ngắt nếu lâu không nhận segment nào."}]}]},
+
+"cum-ack":{type:"seq",scen:[
+ {name:"ACK tích lũy",actors:["Bên gửi","Bên nhận"],gap:40,intro:"4 segment 100 byte, bắt đầu SEQ = 1000. Segment thứ 2 bị mất.",
+  steps:[{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1000 (1000–1099)",c:"a",n:"Segment 1 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100",c:"b",n:"ACK là **byte tiếp theo mong đợi** = 1100, không phải 1099."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1100 (1100–1199)",c:"a",lost:true,n:"Segment 2 **bị mất**."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1200",c:"a",n:"Segment 3 tới, nhưng còn thiếu 1100–1199."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100 (trùng)",c:"b",n:"ACK **không vượt qua chỗ mất**: vẫn 1100."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1300",c:"a",n:"Segment 4 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100 (trùng)",c:"b",n:"Vẫn 1100. Bên gửi chỉ biết 1100 bị thiếu, **không biết** 1200–1399 đã tới."},
+   {f:"Bên gửi",t:"Bên nhận",l:"gửi lại SEQ 1100",c:"a",n:"Truyền lại segment 2."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1400",c:"b",n:"Giờ đã đủ 1000–1399 liên tục nên ACK nhảy lên **1400**."}]},
+ {name:"Có SACK",actors:["Bên gửi","Bên nhận"],gap:40,intro:"Cùng tình huống nhưng hai bên thương lượng dùng option **SACK**.",
+  steps:[{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1000",c:"a",n:"Segment 1 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100",c:"b",n:"ACK = 1100."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1100",c:"a",lost:true,n:"Segment 2 mất."},{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1200",c:"a",n:"Segment 3 tới."},
+   {f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100, SACK [1200,1300)",c:"b",n:"ACK tích lũy vẫn 1100, nhưng SACK báo thêm **đã có 1200–1299**."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1300",c:"a",n:"Segment 4 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100, SACK [1200,1400)",c:"b",n:"Bên gửi biết chính xác chỉ thiếu 1100–1199."},
+   {f:"Bên gửi",t:"Bên nhận",l:"chỉ gửi lại SEQ 1100",c:"a",n:"**Truyền lại có chọn lọc**, không gửi lại 1200–1399, tiết kiệm băng thông."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1400",c:"b",n:"Xong."}]}]},
+
+"rpc":{type:"seq",actors:["Client","Client stub","Server stub","Server"],intro:"Gọi `ip = get_IP_address(\"www.google.com\")` như hàm cục bộ, nhưng thực ra chạy ở máy khác.",
+ steps:[{f:"Client",t:"Client stub",l:"gọi hàm như thường",flat:true,n:"Client gọi client stub, giống gọi một hàm cục bộ."},
+  {at:"Client stub",l:"marshaling",c:"b",n:"Stub **đóng gói tham số** thành thông điệp (marshaling)."},
+  {f:"Client stub",t:"Server stub",l:"thông điệp qua mạng (UDP/TCP)",c:"a",n:"Hệ điều hành gửi thông điệp qua mạng. Trên UDP, RPC tự lo **timeout, gửi lại, request ID**."},
+  {at:"Server stub",l:"unmarshaling",c:"b",n:"Server stub **giải đóng gói** tham số."},
+  {f:"Server stub",t:"Server",l:"gọi thủ tục thật",flat:true,n:"Server stub gọi thủ tục thật trên server."},
+  {f:"Server",t:"Server stub",l:"kết quả",flat:true,n:"Thủ tục trả kết quả."},{f:"Server stub",t:"Client stub",l:"thông điệp kết quả",c:"a",n:"Kết quả được đóng gói và gửi ngược lại."},
+  {f:"Client stub",t:"Client",l:"return ip",flat:true,n:"Client nhận kết quả như một lời gọi hàm bình thường. Lưu ý: **con trỏ, biến toàn cục** không truyền được theo cách này."}]},
+
+"tcp-handshake":{type:"seq",actors:["Client","Server"],intro:"Bắt tay ba bước của TCP. Client chọn ISN = 1000, server chọn ISN = 5000.",
+ steps:[{at:"Server",l:"LISTEN",n:"Server đã LISTEN và ACCEPT, chờ kết nối."},{at:"Client",l:"CLOSED → SYN_SENT",n:"Client gọi CONNECT."},
+  {f:"Client",t:"Server",l:"SYN, seq = 1000",c:"a",n:"**SYN = 1, ACK = 0**: yêu cầu kết nối. seq = ISN của client."},
+  {at:"Server",l:"SYN_RCVD",c:"b",n:"Server ghi nhận yêu cầu (đây là chỗ SYN flood khai thác: giữ trạng thái nửa vời)."},
+  {f:"Server",t:"Client",l:"SYN+ACK, seq = 5000, ack = 1001",c:"b",n:"**SYN = 1, ACK = 1**: chấp nhận. ack = 1000 + 1 vì **SYN tiêu thụ 1 số thứ tự**. Server cũng gửi ISN riêng 5000."},
+  {at:"Client",l:"ESTABLISHED",c:"ok",n:"Client nhận SYN+ACK hợp lệ."},
+  {f:"Client",t:"Server",l:"ACK, seq = 1001, ack = 5001",c:"a",n:"Client xác nhận SYN của server: ack = 5000 + 1. Gói này có thể **kèm dữ liệu** luôn."},
+  {at:"Server",l:"ESTABLISHED",c:"ok",n:"Kết nối thiết lập. Byte dữ liệu đầu tiên của client có số **1001**."},
+  {f:"Client",t:"Server",l:"DATA seq = 1001 (100 byte)",c:"a",n:"Client gửi 100 byte: 1001–1100."},{f:"Server",t:"Client",l:"ACK = 1101",c:"b",n:"Server báo đã nhận tới 1100, mong byte **1101**."}]},
+
+"tcp-close":{type:"seq",actors:["Client","Server"],intro:"Đóng kết nối TCP: mỗi chiều đóng riêng bằng FIN (half-close).",
+ steps:[{f:"Client",t:"Server",l:"FIN, seq = u",c:"b",n:"Client hết dữ liệu để gửi: gửi **FIN**. Client sang FIN_WAIT_1."},
+  {f:"Server",t:"Client",l:"ACK, ack = u+1",c:"a",n:"Server xác nhận (FIN cũng **tiêu thụ 1 số thứ tự**). Client sang FIN_WAIT_2, server sang CLOSE_WAIT."},
+  {f:"Server",t:"Client",l:"DATA (vẫn gửi tiếp được)",n:"🔑 **Half-close**: chiều client → server đã đóng, nhưng server **vẫn gửi** dữ liệu còn lại cho client."},
+  {f:"Server",t:"Client",l:"FIN, seq = v",c:"b",n:"Server gửi xong thì gửi FIN của mình, sang LAST_ACK."},
+  {f:"Client",t:"Server",l:"ACK, ack = v+1",c:"a",n:"Client xác nhận, sang **TIME_WAIT**."},
+  {at:"Client",l:"TIME_WAIT (chờ 2×MSL)",n:"Chờ đủ lâu để gói cũ biến mất và kịp gửi lại ACK nếu ACK cuối bị mất."},{at:"Server",l:"CLOSED",c:"ok",n:"Server đóng. Tổng cộng **4 segment**; nếu server gộp ACK + FIN thì còn 3."}]},
+
+"cwnd":{type:"cwnd",scen:[
+ {name:"Timeout (Tahoe)",mode:"tahoe",N:20,maxY:24,th0:16,lossAt:[9],intro:"cwnd bắt đầu 1 MSS, ssthresh = 16. Mất gói (timeout) xảy ra ở RTT 9. Bấm ▶."},
+ {name:"3 ACK trùng (Reno)",mode:"reno",N:20,maxY:24,th0:16,lossAt:[9,16],intro:"Cùng điều kiện, nhưng mất gói được phát hiện qua **3 ACK trùng** ở RTT 9 và RTT 16. Bấm ▶."}]},
+
+/* ======================= TẦNG ỨNG DỤNG ======================= */
+"dns-resolve":{type:"seq",scen:[
+ {name:"Cache trống",actors:["flits (stub)","Local resolver","Root","edu server","uchicago NS","cs.uchicago NS"],gap:38,delay:950,
+  intro:"Máy flits.cs.vu.nl tra **noise.cs.uchicago.edu**, cache của local resolver trống.",
+  steps:[{f:"flits (stub)",t:"Local resolver",l:"1. noise.cs.uchicago.edu?",c:"a",n:"**Đệ quy**: stub hỏi rồi chờ câu trả lời cuối cùng."},
+   {f:"Local resolver",t:"Root",l:"2. hỏi",c:"b",n:"Từ đây là **truy vấn lặp**: local resolver tự đi hỏi từng cấp."},{f:"Root",t:"Local resolver",l:"3. hỏi edu",n:"Root chỉ chỉ đường: \"hỏi server của .edu\"."},
+   {f:"Local resolver",t:"edu server",l:"4. hỏi",c:"b",n:"Hỏi server của TLD edu."},{f:"edu server",t:"Local resolver",l:"5. hỏi uchicago",n:"\"Hỏi name server của uchicago.edu\"."},
+   {f:"Local resolver",t:"uchicago NS",l:"6. hỏi",c:"b",n:"Hỏi name server của uchicago.edu."},{f:"uchicago NS",t:"Local resolver",l:"7. hỏi cs",n:"cs.uchicago.edu là **vùng riêng** nên phải hỏi tiếp. (Nếu là eng.uchicago.edu thì có đáp án ngay ở bước này.)"},
+   {f:"Local resolver",t:"cs.uchicago NS",l:"8. hỏi",c:"b",n:"Hỏi authoritative server của cs.uchicago.edu."},{f:"cs.uchicago NS",t:"Local resolver",l:"9. A = IP của noise",c:"a",n:"Câu trả lời **có thẩm quyền**."},
+   {f:"Local resolver",t:"flits (stub)",l:"10. IP của noise",c:"a",n:"Trả về cho stub. **Mọi câu trả lời ở các bước trên đều được cache** (theo TTL)."}]},
+ {name:"Đã có cache",actors:["flits (stub)","Local resolver","Root","edu server","uchicago NS","cs.uchicago NS"],gap:38,
+  intro:"Một lúc sau, máy khác ở cs.vu.nl tra **robot.cs.uchicago.edu**. Local resolver đã cache NS của cs.uchicago.edu.",
+  steps:[{f:"flits (stub)",t:"Local resolver",l:"robot.cs.uchicago.edu?",c:"a",n:"Stub hỏi như cũ."},
+   {at:"Local resolver",l:"cache: NS của cs.uchicago.edu",c:"ok",n:"Đã có NS của vùng cs.uchicago.edu trong cache (câu trả lời một phần cũng được cache)."},
+   {f:"Local resolver",t:"cs.uchicago NS",l:"hỏi thẳng",c:"b",n:"Bỏ qua root, edu, uchicago: **hỏi thẳng bước 8**."},{f:"cs.uchicago NS",t:"Local resolver",l:"A = IP của robot",c:"a",n:"Trả lời."},
+   {f:"Local resolver",t:"flits (stub)",l:"IP của robot",c:"a",n:"Chỉ 4 thông điệp thay vì 10. Root và TLD đỡ tải. Đi từ root chỉ là trường hợp xấu nhất."}]}]},
+
+"page-load":{type:"gantt",rows:["DNS","TCP","TLS","HTTP: index.html","ảnh logo.png","script (server khác)","Render"],T:10,unit:"",tick:1,ms:5000,
+ intro:"Click `https://fcc.gov/` lần đầu. Trục ngang là thời gian (đơn vị tương đối). Bấm ▶.",
+ done:"Thứ tự: **DNS → TCP (port 443) → TLS → HTTP request/response**. HTML tham chiếu thêm object nên browser **lặp lại quy trình** (object ở server khác cần DNS + TCP + TLS riêng). Fetch và render **xen kẽ**: trang bắt đầu hiện trước khi tải xong mọi thứ.",
+ legend:[["dns","DNS"],["tcp","TCP"],["tls","TLS"],["req","request / chờ"],["resp","tải nội dung"],["rend","render"]],
+ bars:[{r:0,s:0,d:1,c:"dns",l:"tra IP"},{r:1,s:1,d:1,c:"tcp",l:"SYN…"},{r:2,s:2,d:1.4,c:"tls",l:"bắt tay"},{r:3,s:3.4,d:0.8,c:"req",l:"GET /"},{r:3,s:4.2,d:1,c:"resp",l:"HTML"},
+  {r:4,s:5.2,d:0.6,c:"req",l:"GET"},{r:4,s:5.8,d:1.6,c:"resp",l:"tải ảnh"},{r:5,s:5.2,d:0.7,c:"dns"},{r:5,s:5.9,d:0.7,c:"tcp"},{r:5,s:6.6,d:1,c:"tls"},{r:5,s:7.6,d:0.6,c:"req"},{r:5,s:8.2,d:1,c:"resp",l:"JS"},
+  {r:6,s:4.6,d:5.4,c:"rend",l:"render dần (xen kẽ với tải)"}]},
+
+"http-cache":{type:"seq",scen:[
+ {name:"1. Bản cache còn fresh",actors:["Browser","Cache của browser","Server"],intro:"logo.png đã có trong cache, nhận lúc trước với `Cache-Control: max-age=3600`.",
+  steps:[{f:"Browser",t:"Cache của browser",l:"cần logo.png",flat:true,n:"Trang cần logo.png."},{at:"Cache của browser",l:"còn hạn (max-age)",c:"ok",n:"Bản cache chưa quá 3600 giây nên vẫn **fresh**."},
+   {f:"Cache của browser",t:"Browser",l:"dùng ngay",flat:true,c:"a",n:"**Không liên lạc server.** Nhanh nhất."}]},
+ {name:"2. Conditional GET → 304",actors:["Browser","Cache của browser","Server"],intro:"Bản cache đã hết hạn, nhưng có thể nội dung chưa đổi. Bản cũ có `ETag: \"v7\"`.",
+  steps:[{at:"Cache của browser",l:"hết hạn, không chắc còn đúng",c:"bad",n:"Không biết còn hợp lệ không."},
+   {f:"Browser",t:"Server",l:"GET logo.png, If-None-Match: \"v7\"",c:"a",n:"Hỏi có điều kiện (cũng có thể dùng If-Modified-Since với Last-Modified)."},
+   {f:"Server",t:"Browser",l:"304 Not Modified (không có body)",c:"b",n:"Chưa đổi: server trả **304, không gửi lại nội dung**."},{at:"Browser",l:"dùng bản cache, gia hạn",c:"ok",n:"Tiết kiệm băng thông, chỉ tốn một vòng hỏi đáp."}]},
+ {name:"3. Đã đổi → 200",actors:["Browser","Cache của browser","Server"],intro:"Logo vừa được thiết kế lại, ETag mới là \"v8\".",
+  steps:[{f:"Browser",t:"Server",l:"GET logo.png, If-None-Match: \"v7\"",c:"a",n:"Hỏi có điều kiện như trên."},
+   {f:"Server",t:"Browser",l:"200 OK, ETag \"v8\" + nội dung mới",c:"b",n:"ETag khác nên server trả **200 kèm nội dung mới**."},{f:"Browser",t:"Cache của browser",l:"cập nhật cache",flat:true,n:"Browser lưu bản mới vào cache."}]}]},
+
+"http-versions":{type:"gantt",scen:[
+ {name:"HTTP/1.0",rows:["Kết nối 1","Kết nối 2","Kết nối 3"],T:12,tick:1,ms:5000,intro:"Tải 3 object. HTTP/1.0: **mỗi request một kết nối TCP**, mở rồi đóng.",
+  done:"Mỗi object tốn thêm một lần bắt tay TCP và lại bắt đầu **slow start** từ đầu. Tổng ≈ 12 đơn vị.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"],["lost","mất gói / chờ"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:1,c:"req",l:"GET 1"},{r:0,s:2,d:2,c:"resp",l:"obj 1"},{r:1,s:4,d:1,c:"tcp",l:"TCP"},{r:1,s:5,d:1,c:"req",l:"GET 2"},{r:1,s:6,d:2,c:"resp",l:"obj 2"},{r:2,s:8,d:1,c:"tcp",l:"TCP"},{r:2,s:9,d:1,c:"req",l:"GET 3"},{r:2,s:10,d:2,c:"resp",l:"obj 3"}]},
+ {name:"HTTP/1.1 persistent",rows:["Kết nối 1"],T:12,tick:1,ms:5000,intro:"HTTP/1.1: **một kết nối TCP dùng lại** cho nhiều request (persistent connection).",
+  done:"Chỉ bắt tay một lần, không lặp lại slow start. Nhưng các request vẫn **lần lượt**: request sau chờ response trước. Tổng ≈ 10 đơn vị.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:1,c:"req",l:"GET 1"},{r:0,s:2,d:2,c:"resp",l:"obj 1"},{r:0,s:4,d:1,c:"req",l:"GET 2"},{r:0,s:5,d:2,c:"resp",l:"obj 2"},{r:0,s:7,d:1,c:"req",l:"GET 3"},{r:0,s:8,d:2,c:"resp",l:"obj 3"}]},
+ {name:"1.1 pipelining (HOL)",rows:["Gửi request","Nhận response"],T:12,tick:1,ms:5000,intro:"Pipelining: gửi liền 3 request không chờ. Nhưng response **phải đúng thứ tự**, và obj 1 xử lý rất chậm.",
+  done:"obj 2 và obj 3 đã sẵn sàng nhưng phải **chờ obj 1**: **head-of-line blocking ở tầng HTTP**.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"],["lost","bị chặn chờ"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:0.6,c:"req",l:"1"},{r:0,s:1.6,d:0.6,c:"req",l:"2"},{r:0,s:2.2,d:0.6,c:"req",l:"3"},{r:1,s:2,d:5,c:"resp",l:"obj 1 (chậm)"},{r:1,s:7,d:1,c:"resp",l:"obj 2"},{r:1,s:8,d:1,c:"resp",l:"obj 3"},{r:0,s:3,d:4,c:"lost",l:"2, 3 sẵn sàng nhưng chờ"}]},
+ {name:"HTTP/2 multiplexing",rows:["Stream 1","Stream 3","Stream 5","TCP (một luồng byte)"],T:12,tick:1,ms:5000,intro:"HTTP/2: nhiều **stream** trên **một** kết nối TCP, các **binary frame** xen kẽ nhau. Ở giây 4 một segment TCP bị mất.",
+  done:"Frame xen kẽ nên obj 2, 3 không phải chờ obj 1 chậm. Nhưng khi **một segment TCP mất** (giây 4–6), TCP giữ lại mọi byte phía sau cho tới khi truyền lại xong: **mọi stream đều đứng** (HOL ở tầng TCP).",
+  legend:[["tcp","bắt tay"],["resp","frame dữ liệu"],["lost","mất gói, mọi stream chờ"]],
+  bars:[{r:3,s:0,d:1.4,c:"tcp",l:"TCP+TLS"},{r:0,s:1.4,d:2.6,c:"resp",l:"obj 1"},{r:1,s:1.6,d:2.4,c:"resp",l:"obj 2"},{r:2,s:1.8,d:2.2,c:"resp",l:"obj 3"},{r:3,s:4,d:2,c:"lost",l:"mất 1 segment"},{r:0,s:4,d:2,c:"lost"},{r:1,s:4,d:2,c:"lost"},{r:2,s:4,d:2,c:"lost"},{r:0,s:6,d:3,c:"resp",l:"obj 1"},{r:1,s:6,d:1.5,c:"resp",l:"obj 2"},{r:2,s:6,d:1,c:"resp",l:"obj 3"}]},
+ {name:"HTTP/3 (QUIC/UDP)",rows:["Stream 1","Stream 3","Stream 5","QUIC trên UDP"],T:12,tick:1,ms:5000,intro:"HTTP/3 chạy trên **QUIC trên UDP**. Cùng tình huống mất gói, nhưng gói mất chỉ thuộc **stream 1**.",
+  done:"QUIC làm tin cậy và flow control **theo từng stream**, nên chỉ stream 1 chờ truyền lại; stream 3 và 5 chạy tiếp. Bắt tay QUIC tích hợp TLS 1.3 nên cũng nhanh hơn.",
+  legend:[["tls","bắt tay QUIC + TLS 1.3"],["resp","frame dữ liệu"],["lost","chỉ stream bị mất gói chờ"]],
+  bars:[{r:3,s:0,d:1,c:"tls",l:"QUIC+TLS"},{r:0,s:1,d:3,c:"resp",l:"obj 1"},{r:1,s:1.2,d:2.8,c:"resp",l:"obj 2"},{r:2,s:1.4,d:2.6,c:"resp",l:"obj 3"},{r:0,s:4,d:2,c:"lost",l:"chờ gửi lại"},{r:1,s:4,d:2,c:"resp",l:"obj 2"},{r:2,s:4,d:1.5,c:"resp",l:"obj 3 xong"},{r:0,s:6,d:3,c:"resp",l:"obj 1"}]}]},
+
+"tracking":{type:"seq",actors:["Browser","site-a.vn","site-b.vn","Tracker X (ads)"],intro:"site-a.vn và site-b.vn cùng nhúng script quảng cáo của X. Bạn chưa từng đăng nhập ở X.",
+ steps:[{f:"Browser",t:"site-a.vn",l:"GET trang A",c:"a",n:"Bạn vào site A."},{f:"site-a.vn",t:"Browser",l:"HTML có <script src=X>",n:"Trang A nhúng tài nguyên của X."},
+  {f:"Browser",t:"Tracker X (ads)",l:"GET ads.js (Referer: site-a.vn)",c:"a",n:"Browser tự tải script từ X; header **Referer** cho X biết bạn đang ở A."},
+  {f:"Tracker X (ads)",t:"Browser",l:"Set-Cookie: uid=777",c:"b",n:"X đặt cookie định danh. Đây là **cookie bên thứ ba** (khác domain với trang bạn đang xem)."},
+  {f:"Browser",t:"site-b.vn",l:"GET trang B",c:"a",n:"Hôm sau bạn vào site B."},{f:"site-b.vn",t:"Browser",l:"HTML có <script src=X>",n:"B cũng nhúng X."},
+  {f:"Browser",t:"Tracker X (ads)",l:"Cookie: uid=777 (Referer: site-b.vn)",c:"a",n:"Browser gửi lại **cookie của chính X** cho X. Same-origin policy **cho phép** việc này."},
+  {at:"Tracker X (ads)",l:"uid 777 đã vào A và B",c:"bad",n:"X nối được hai lượt truy cập thành hồ sơ của **cùng một người**. Đó là **cross-site tracking**."}]},
+};
+
+try{ANIM_INIT(ANIMS)}catch(e){console.error(e)}
+</script>
+<script>
+const SLUG="tang-ung-dung",LESSON="Bài 3 · Tầng ứng dụng",QUIZ=[{"id": "U-01", "topic": "DNS: vì sao và lịch sử", "q": "Những phát biểu nào ĐÚNG về sự ra đời của DNS?", "o": [{"t": "ARPANET ban đầu dùng file hosts.txt, các máy tải bản mới mỗi đêm", "ok": true, "why": "Hoạt động được khi mạng chỉ có vài trăm máy."}, {"t": "hosts.txt gặp vấn đề file quá lớn, trùng tên và quản lý tập trung quá tải", "ok": true, "why": "Khi Internet có hàng triệu máy."}, {"t": "DNS ra đời năm 1993 cùng với trình duyệt Mosaic", "ok": false, "why": "DNS ra đời năm 1983; Mosaic là năm 1993."}, {"t": "DNS là hệ thống đặt tên phân cấp và cơ sở dữ liệu phân tán", "ok": true, "why": "Định nghĩa trong slide."}, {"t": "Chức năng duy nhất của DNS là ánh xạ tên miền sang IPv4", "ok": false, "why": "DNS ánh xạ tên sang bản ghi; IPv4 (A) chỉ là một loại."}, {"t": "DNS giúp đổi IP máy chủ mà người dùng vẫn dùng tên cũ", "ok": true, "why": "Tên độc lập với IP."}, {"t": "DNS lưu toàn bộ dữ liệu trên 13 root server", "ok": false, "why": "Dữ liệu phân tán trên các authoritative server; root chỉ chỉ đường tới TLD."}, {"t": "Dùng DNS thì không thể cân bằng tải trên nhiều máy chủ", "ok": false, "why": "Một tên có thể trả về nhiều IP để chia tải."}]}, {"id": "U-02", "topic": "Cấu trúc tên miền", "q": "Xét tên `mail.fit.hus.edu.vn.`. Những phát biểu nào ĐÚNG?", "o": [{"t": "`vn` là ccTLD", "ok": true, "why": "Tên miền cấp cao theo mã quốc gia."}, {"t": "`edu` là TLD của tên này", "ok": false, "why": "Bẫy: TLD là nhãn cuối (trước root) là `vn`; `edu` ở đây là SLD."}, {"t": "Dấu chấm cuối cùng đại diện cho root", "ok": true, "why": "Tên có dấu chấm cuối là FQDN."}, {"t": "Tên được viết từ phần cụ thể nhất (bên trái) đến tổng quát nhất (bên phải)", "ok": true, "why": "`mail` cụ thể nhất, root tổng quát nhất."}, {"t": "`MAIL.FIT.HUS.EDU.VN.` là một tên miền khác vì DNS phân biệt hoa thường", "ok": false, "why": "Tên miền không phân biệt hoa thường."}, {"t": "Mỗi nhãn dài tối đa 63 ký tự, cả tên tối đa 255 ký tự", "ok": true, "why": "Giới hạn trong slide."}, {"t": "`.com` là ccTLD do Verisign quản lý", "ok": false, "why": "`.com` là gTLD; Verisign là registry của nó."}, {"t": "Registrar là tổ chức điều phối toàn bộ hệ thống tên miền Internet", "ok": false, "why": "Đó là ICANN; registrar chỉ bán tên miền cho người dùng."}]}, {"id": "U-03", "topic": "Đệ quy và lặp", "q": "Những phát biểu nào ĐÚNG về quá trình phân giải tên?", "o": [{"t": "Truy vấn từ stub resolver tới local resolver là truy vấn đệ quy", "ok": true, "why": "Stub hỏi rồi chờ câu trả lời cuối cùng."}, {"t": "Truy vấn từ local resolver tới root, TLD, authoritative là truy vấn lặp", "ok": true, "why": "Mỗi server chỉ chỉ đường xuống cấp dưới."}, {"t": "Root server nhận truy vấn đệ quy và tự đi hỏi các TLD giúp resolver", "ok": false, "why": "Root quá bận nên từ chối đệ quy."}, {"t": "Stub resolver là phần thư viện mà ứng dụng gọi, ví dụ qua gethostbyname", "ok": true, "why": "Stub chỉ làm phần đơn giản."}, {"t": "Stub resolver phải tự hỏi lần lượt root, TLD và authoritative", "ok": false, "why": "Đó là việc của local recursive resolver."}, {"t": "Transaction ID 16 bit giúp ghép đúng phản hồi với truy vấn", "ok": true, "why": "ID được chép nguyên sang phản hồi."}, {"t": "Truy vấn lặp là khi local resolver hỏi lại cùng một server nhiều lần cho tới khi có kết quả", "ok": false, "why": "Lặp là hỏi lần lượt từng server khác nhau theo chỉ dẫn."}, {"t": "Truy vấn DNS truyền thống đi bằng TCP vì cần tin cậy", "ok": false, "why": "DNS truyền thống dùng UDP, tự timeout và gửi lại."}]}, {"id": "U-04", "topic": "Cache và TTL", "q": "Local resolver của cs.vu.nl vừa tra xong `cs.uchicago.edu`, mọi kết quả đã được cache. Những phát biểu nào ĐÚNG?", "o": [{"t": "Máy khác ở cs.vu.nl tra lại `cs.uchicago.edu` sẽ có kết quả ngay từ cache", "ok": true, "why": "Trong thời hạn TTL."}, {"t": "Tra `noise.cs.uchicago.edu` thì resolver hỏi thẳng authoritative server của cs.uchicago.edu", "ok": true, "why": "Đã cache NS của vùng này."}, {"t": "Tra một tên khác trong `uchicago.edu` thì resolver bắt đầu từ name server của uchicago.edu", "ok": true, "why": "Không cần hỏi lại root và edu."}, {"t": "Tra `noise.cs.uchicago.edu` vẫn phải bắt đầu lại từ root vì là tên khác", "ok": false, "why": "Câu trả lời một phần cũng được cache; đi từ root chỉ là trường hợp xấu nhất."}, {"t": "Câu trả lời trong cache có thẩm quyền như câu trả lời của authoritative server", "ok": false, "why": "Cache không có thẩm quyền, có thể đã cũ."}, {"t": "TTL ngắn giúp thay đổi lan nhanh nhưng làm tăng số truy vấn", "ok": true, "why": "Đánh đổi khi chọn TTL."}, {"t": "Khi authoritative server đổi bản ghi, nó gửi thông báo cho mọi cache đang giữ bản ghi cũ", "ok": false, "why": "Không có cơ chế đẩy; cache giữ bản cũ tới khi hết TTL."}, {"t": "Chỉ câu trả lời cuối cùng (bản ghi A) mới được cache, câu trả lời một phần thì không", "ok": false, "why": "Mọi câu trả lời đều được cache."}]}, {"id": "U-05", "topic": "Bản ghi DNS", "q": "Những phát biểu nào ĐÚNG về resource record?", "o": [{"t": "Bản ghi AAAA chứa địa chỉ IPv6 128 bit", "ok": true, "why": "A là IPv4, AAAA là IPv6."}, {"t": "Bản ghi A chứa địa chỉ IPv6", "ok": false, "why": "A chứa IPv4 32 bit."}, {"t": "Với `MX 1 zephyr` và `MX 2 top`, thư được thử gửi tới zephyr trước", "ok": true, "why": "Số ưu tiên nhỏ hơn được thử trước."}, {"t": "Với `MX 1 zephyr` và `MX 2 top`, top được ưu tiên vì số lớn hơn", "ok": false, "why": "Bẫy: số nhỏ ưu tiên cao."}, {"t": "CNAME là bí danh trỏ tới một tên miền khác", "ok": true, "why": "Ví dụ www → star; đổi máy chủ mà người dùng không phải đổi địa chỉ."}, {"t": "Một resource record có 5 trường: domain name, TTL, class, type, value", "ok": true, "why": "Ví dụ `www.cs.uchicago.edu 120 IN CNAME hnd.cs.uchicago.edu`."}, {"t": "PTR ánh xạ tên miền sang địa chỉ IP", "ok": false, "why": "PTR làm ngược lại: IP sang tên."}, {"t": "NS là bản ghi chứa địa chỉ IP của mail server", "ok": false, "why": "NS chứa tên name server của miền; mail server nằm ở MX."}]}, {"id": "U-06", "topic": "Miền, vùng, root server", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "Vùng (zone) là phần của cây tên do một bên quản lý, không tính các miền con đã giao cho bên khác", "ok": true, "why": "Định nghĩa trong slide."}, {"t": "Miền và vùng luôn trùng nhau", "ok": false, "why": "cs.uchicago.edu là miền con của uchicago.edu nhưng là vùng riêng."}, {"t": "eng.uchicago.edu có thể nằm trong vùng uchicago.edu nếu khoa Anh văn không tự chạy name server", "ok": true, "why": "Ví dụ trong slide."}, {"t": "Secondary name server sao chép dữ liệu từ primary và có thể đặt ngoài vùng để tăng độ tin cậy", "ok": true, "why": "Primary đọc dữ liệu từ file trên đĩa."}, {"t": "Có đúng 13 máy root server vật lý trên toàn thế giới", "ok": false, "why": "Có 13 định danh, mỗi cái được nhân bản ở nhiều nơi."}, {"t": "Các bản sao root server được truy cập bằng anycast", "ok": true, "why": "Gói tới bản sao gần nhất."}, {"t": "Root server lưu địa chỉ IP của mọi website trên Internet", "ok": false, "why": "Root chỉ chỉ dẫn tới name server của TLD."}, {"t": "Trong zone file, tên `star` (không có dấu chấm cuối) được hiểu là `star.` thuộc root", "ok": false, "why": "Tên không có dấu chấm cuối được nối thêm tên vùng."}]}, {"id": "U-07", "topic": "Bảo mật DNS", "q": "Những phát biểu nào ĐÚNG về bảo mật DNS?", "o": [{"t": "Cache poisoning khai thác việc ID chỉ có 16 bit và phản hồi không được bảo vệ", "ok": true, "why": "Kẻ tấn công đoán ID và gửi phản hồi giả về trước."}, {"t": "Bản ghi bị đầu độc ảnh hưởng mọi người dùng resolver đó cho tới khi TTL hết", "ok": true, "why": "Resolver lưu bản ghi giả vào cache."}, {"t": "Mã hóa 0x20 với tên có 11 chữ cái làm kẻ tấn công phải đoán thêm 2^11 = 2048 khả năng", "ok": true, "why": "Mỗi chữ cái có 2 cách viết."}, {"t": "Mã hóa 0x20 tăng transaction ID lên 32 bit", "ok": false, "why": "Không sửa giao thức; chỉ tận dụng việc tên không phân biệt hoa thường nhưng được chép nguyên."}, {"t": "DNSSEC dùng chữ ký số (RRSIG) và khóa công khai (DNSKEY) để phát hiện bản ghi bị sửa", "ok": true, "why": "Chuỗi tin cậy bắt đầu từ khóa của root."}, {"t": "DNSSEC mã hóa truy vấn nên người nghe lén không đọc được tên bạn tra", "ok": false, "why": "DNSSEC không mã hóa, không bảo vệ quyền riêng tư."}, {"t": "Với DNSSEC, resolver phải tin sẵn khóa công khai của mọi vùng trên Internet", "ok": false, "why": "Chỉ cần tin sẵn khóa của root; khóa vùng con được vùng cha xác nhận."}, {"t": "DNS chuyển dần sang TCP chủ yếu để truy vấn nhanh hơn UDP", "ok": false, "why": "TCP chậm hơn vì bắt tay; lý do là bảo mật và chạy được TLS/HTTPS."}]}, {"id": "U-08", "topic": "Quyền riêng tư DNS", "q": "Những phát biểu nào ĐÚNG về quyền riêng tư khi dùng DNS?", "o": [{"t": "QNAME minimization làm root chỉ biết phần tên nó cần (ví dụ .edu), không biết cả tên bạn tra", "ok": true, "why": "Tối thiểu hóa dữ liệu."}, {"t": "DoT và DoH ngăn người nghe lén trên đường truyền đọc truy vấn", "ok": true, "why": "Truy vấn đi trong kênh TLS hoặc HTTPS."}, {"t": "Dùng DoH thì không ai biết bạn tra tên gì, kể cả bên vận hành resolver", "ok": false, "why": "Bên vận hành resolver vẫn thấy truy vấn kèm IP."}, {"t": "Với Oblivious DNS, resolver trung gian biết ai hỏi nhưng không biết hỏi gì", "ok": true, "why": "Truy vấn được mã hóa, chỉ server ODNS giải mã."}, {"t": "Với Oblivious DNS, server ODNS biết cả ai hỏi lẫn hỏi gì", "ok": false, "why": "Server ODNS không biết IP người hỏi, trừ khi thông đồng."}, {"t": "ECS giúp chọn bản sao gần client nhưng làm lộ một phần địa chỉ của người dùng", "ok": true, "why": "Đánh đổi giữa chính xác và riêng tư."}, {"t": "ECS gửi toàn bộ địa chỉ IP của client tới authoritative server", "ok": false, "why": "ECS chỉ gửi subnet (ví dụ /24)."}, {"t": "Khi người dùng bật DoH, ISP dễ phát hiện máy nhiễm mã độc hơn", "ok": false, "why": "Ngược lại: ISP mất khả năng thấy DNS của thuê bao."}]}, {"id": "U-09", "topic": "DNSBL", "q": "Mail server muốn kiểm tra IP 198.51.100.23 có trong blacklist `zen.example.org` không. Những phát biểu nào ĐÚNG?", "o": [{"t": "Tên cần tra là `23.100.51.198.zen.example.org`", "ok": true, "why": "Đảo thứ tự các octet rồi ghép trước tên vùng."}, {"t": "Tên cần tra là `198.51.100.23.zen.example.org`", "ok": false, "why": "Bẫy: phải đảo thứ tự octet."}, {"t": "Truy vấn được gửi là truy vấn bản ghi A", "ok": true, "why": "Theo slide."}, {"t": "Nếu IP không có trong danh sách, phản hồi là NXDOMAIN", "ok": true, "why": "\"No such domain\"."}, {"t": "Nếu IP có trong danh sách, phản hồi là NXDOMAIN", "ok": false, "why": "Có trong danh sách thì trả về một địa chỉ IP."}, {"t": "Địa chỉ trả về có thể mã hóa thêm thông tin, ví dụ mục đó lấy từ nguồn nào", "ok": true, "why": "Không phải IP để kết nối."}, {"t": "DNSBL cần một giao thức riêng khác DNS để tra cứu", "ok": false, "why": "Ưu điểm là tận dụng hạ tầng DNS sẵn có, có cache."}, {"t": "DNSBL dùng để tra tên miền ứng với một IP như bản ghi PTR", "ok": false, "why": "DNSBL tra xem IP có bị đưa vào danh sách chặn không."}]}, {"id": "U-10", "topic": "Kiến trúc Web", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "Web là một ứng dụng chạy trên Internet, còn Internet là hạ tầng mạng", "ok": true, "why": "Web ≠ Internet."}, {"t": "Web và Internet là hai tên gọi của cùng một thứ", "ok": false, "why": "Bẫy phổ biến."}, {"t": "Mở một URL có thể khiến browser gửi hàng chục request tới nhiều server khác nhau", "ok": true, "why": "Trang gồm nhiều web object (ảnh, font, script, tracker)."}, {"t": "Fetching và rendering có thể diễn ra xen kẽ", "ok": true, "why": "Văn bản hiện ra trong khi ảnh chưa tải xong."}, {"t": "Browser phải tải xong mọi object rồi mới bắt đầu hiển thị", "ok": false, "why": "Không cần."}, {"t": "Trong URL `https://fcc.gov/`, scheme trả lời câu hỏi How, host trả lời Where, path trả lời What", "ok": true, "why": "Scheme + host + path."}, {"t": "Path trong URL luôn là đường dẫn thật tới một file trên đĩa của server", "ok": false, "why": "Server tự diễn giải path, ví dụ /products/123."}, {"t": "Web do W3C phát minh năm 1994 tại MIT", "ok": false, "why": "Tim Berners-Lee đề xuất năm 1989 tại CERN; W3C lập năm 1994."}]}, {"id": "U-11", "topic": "Quá trình tải trang", "q": "Người dùng click `https://example.com/` lần đầu (chưa có cache). Những phát biểu nào ĐÚNG về thứ tự các bước?", "o": [{"t": "Hỏi DNS lấy IP diễn ra trước khi mở kết nối TCP", "ok": true, "why": "Phải có IP mới kết nối được."}, {"t": "Kết nối TCP tới port 443 rồi bắt tay TLS trước khi gửi HTTP request", "ok": true, "why": "HTTPS = HTTP trên TLS."}, {"t": "Browser gửi HTTP request trước, sau đó mới thiết lập TLS", "ok": false, "why": "TLS phải xong trước để bảo vệ request."}, {"t": "Kết nối mặc định tới port 80 vì scheme là https", "ok": false, "why": "https dùng 443; 80 là http."}, {"t": "Sau khi nhận HTML, browser lặp lại quy trình cho từng URL được tham chiếu trong trang", "ok": true, "why": "Ảnh, CSS, script từ các server khác."}, {"t": "Waterfall diagram trong DevTools cho thấy thời gian DNS, TCP, TLS và tải của từng object", "ok": true, "why": "Giúp tìm nút cổ chai."}, {"t": "Mỗi object luôn cần một truy vấn DNS mới, kể cả khi cùng server", "ok": false, "why": "Kết quả DNS được cache và kết nối có thể tái sử dụng."}, {"t": "Browser gửi tên miền tới web server để server tự tra IP", "ok": false, "why": "Browser tự phân giải tên qua DNS trước khi kết nối."}]}, {"id": "U-12", "topic": "Server, nội dung tĩnh và động", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "Multithreaded server tăng throughput vì khi một thread chờ I/O, thread khác vẫn dùng CPU", "ok": true, "why": "Các thread dùng chung cache."}, {"t": "Thêm thread luôn tăng hiệu năng, kể cả khi đĩa đã là nút cổ chai", "ok": false, "why": "Nếu đĩa hoặc mạng đã bão hòa thì thêm thread không giúp."}, {"t": "Server-side cache giữ file hay dùng trong RAM để giảm đọc đĩa", "ok": true, "why": "Đánh đổi bằng RAM và CPU quản lý cache."}, {"t": "Video có thể là static object dù người dùng phát, dừng, tua được", "ok": true, "why": "\"Tĩnh\" nói về cách cung cấp, không phải tương tác."}, {"t": "Static object không bao giờ có tương tác với người dùng", "ok": false, "why": "Bẫy: static mô tả cách nội dung được cung cấp."}, {"t": "Mã PHP chạy trên server; browser chỉ nhận kết quả đã xử lý", "ok": true, "why": "Browser không thấy mã PHP."}, {"t": "JavaScript chạy trên server và trả HTML về cho browser", "ok": false, "why": "JavaScript (trong browser) chạy phía client."}, {"t": "HTML là giao thức trao đổi tài nguyên giữa browser và server", "ok": false, "why": "HTML là ngôn ngữ đánh dấu; HTTP mới là giao thức."}]}, {"id": "U-13", "topic": "HTTP method", "q": "Những phát biểu nào ĐÚNG về HTTP method?", "o": [{"t": "HEAD giống GET nhưng chỉ trả header, không có body", "ok": true, "why": "Dùng kiểm tra URL, kích thước, thời điểm sửa."}, {"t": "Tên method phân biệt hoa thường: `GET` hợp lệ còn `get` thì không", "ok": true, "why": "Theo slide."}, {"t": "POST tự mã hóa dữ liệu gửi lên nên an toàn hơn GET", "ok": false, "why": "POST không tự bảo mật; cần HTTPS."}, {"t": "PUT dùng để ghi tài nguyên lên server, thường kèm header xác thực", "ok": true, "why": "Ngược với GET."}, {"t": "OPTIONS hỏi server những method và header nào dùng được với tài nguyên", "ok": true, "why": "Không lấy nội dung."}, {"t": "TRACE dùng để theo dõi người dùng qua nhiều site", "ok": false, "why": "TRACE yêu cầu server gửi lại đúng request đã nhận, dùng để debug."}, {"t": "Mọi web server bắt buộc hỗ trợ đầy đủ mọi method", "ok": false, "why": "Không phải server nào cũng hỗ trợ mọi method."}, {"t": "CONNECT dùng để thiết lập kết nối TCP tới web server ở lần truy cập đầu tiên", "ok": false, "why": "CONNECT dùng để kết nối qua proxy, tạo đường hầm."}]}, {"id": "U-14", "topic": "Status code và header", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "404 thuộc nhóm lỗi phía client", "ok": true, "why": "4xx: vấn đề với request hoặc quyền truy cập."}, {"t": "503 là lỗi phía client vì client gửi quá nhiều request", "ok": false, "why": "5xx là lỗi phía server; 503 = tạm thời không khả dụng."}, {"t": "301 báo tài nguyên đã chuyển địa chỉ; client đọc URL mới trong header Location", "ok": true, "why": "3xx: client cần bước bổ sung."}, {"t": "304 Not Modified là một lỗi vì server không gửi nội dung", "ok": false, "why": "304 nghĩa là bản cache vẫn dùng được, không phải lỗi."}, {"t": "Header Host là bắt buộc trong request", "ok": true, "why": "Một IP có thể chứa nhiều website."}, {"t": "Referer cho biết URL của trang đã dẫn tới request hiện tại", "ok": true, "why": "Tracker dùng nó để biết bạn đang ở site nào."}, {"t": "Set-Cookie là header browser gửi lên để trả lại cookie", "ok": false, "why": "Browser gửi Cookie; server gửi Set-Cookie."}, {"t": "Content-Type là request header cho biết loại trình duyệt", "ok": false, "why": "Content-Type là kiểu MIME của nội dung; trình duyệt là User-Agent."}]}, {"id": "U-15", "topic": "HTTP caching", "q": "Browser có bản cache của `logo.png` kèm `ETag: \"v7\"`. Những phát biểu nào ĐÚNG?", "o": [{"t": "Nếu bản cache còn fresh theo Cache-Control max-age, browser dùng luôn mà không liên lạc server", "ok": true, "why": "Trường hợp 1."}, {"t": "Khi không chắc bản cache còn hợp lệ, browser gửi conditional GET với `If-None-Match: \"v7\"`", "ok": true, "why": "Dựa trên ETag."}, {"t": "Nếu logo chưa đổi, server trả 304 và không gửi lại nội dung", "ok": true, "why": "Browser dùng bản cache."}, {"t": "Nếu logo chưa đổi, server trả 200 OK kèm toàn bộ nội dung để chắc chắn", "ok": false, "why": "200 kèm nội dung là khi bản cache không còn hợp lệ."}, {"t": "If-Modified-Since đi cùng giá trị Last-Modified là một cách conditional GET khác", "ok": true, "why": "Dựa trên thời điểm sửa đổi."}, {"t": "Conditional GET luôn tải lại toàn bộ nội dung, chỉ khác ở header", "ok": false, "why": "Nếu còn hợp lệ thì chỉ nhận 304 không có body."}, {"t": "HTTP cache của browser và server-side cache là một cơ chế", "ok": false, "why": "Server-side cache giảm đọc đĩa; browser cache giảm truyền qua mạng."}, {"t": "Chỉ cần so URL là biết bản cache còn mới hay không", "ok": false, "why": "Cùng URL nhưng nội dung có thể đã đổi."}]}, {"id": "U-16", "topic": "Các phiên bản HTTP", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "HTTP/1.0 điển hình mở một kết nối TCP cho mỗi request rồi đóng", "ok": true, "why": "Tốn bắt tay và slow start cho mỗi object."}, {"t": "HTTP/1.1 dùng persistent connection để tái sử dụng một kết nối cho nhiều request", "ok": true, "why": "Giảm overhead và tránh slow start lặp lại."}, {"t": "Pipelining của HTTP/1.1 cho phép response trả về theo thứ tự bất kỳ", "ok": false, "why": "Phải đúng thứ tự, nên có head-of-line blocking."}, {"t": "HTTP/2 multiplexing cho phép frame của nhiều stream xen kẽ trên một kết nối TCP", "ok": true, "why": "Response không cần theo thứ tự request."}, {"t": "HTTP/2 loại bỏ hoàn toàn head-of-line blocking", "ok": false, "why": "Vẫn còn HOL ở tầng TCP: mất một segment làm mọi stream chờ."}, {"t": "HTTP/3 chạy trên QUIC, mà QUIC chạy trên UDP", "ok": true, "why": "Mỗi stream có flow control riêng, mất gói một stream không chặn stream khác."}, {"t": "HTTP/3 vẫn chạy trên TCP nhưng thêm mã hóa TLS 1.3", "ok": false, "why": "Bẫy: HTTP/3 không dùng TCP."}, {"t": "HTTP/2 thay đổi toàn bộ method, header và URL của HTTP/1.1", "ok": false, "why": "HTTP/2 giữ ngữ nghĩa, chỉ đổi cách mã hóa (binary frame, nén header)."}]}, {"id": "U-17", "topic": "Cookie và same-origin", "q": "Site A và site B cùng nhúng script quảng cáo của X. Những phát biểu nào ĐÚNG?", "o": [{"t": "X có thể đặt cookie định danh khi bạn vào site A", "ok": true, "why": "Cookie bên thứ ba."}, {"t": "Khi vào site B, browser gửi lại cookie của X cho X, kèm Referer cho biết bạn đang ở B", "ok": true, "why": "X nối được hai lượt truy cập."}, {"t": "Same-origin policy ngăn X theo dõi bạn qua A và B", "ok": false, "why": "X chỉ đọc cookie của chính X, đúng luật same-origin, nên vẫn theo dõi được."}, {"t": "Cookie do site A đặt cho chính nó là first-party cookie", "ok": true, "why": "Phục vụ đăng nhập, giỏ hàng."}, {"t": "Site B đọc được cookie mà site A đã đặt", "ok": false, "why": "Same-origin: domain nào đặt thì chỉ domain đó đọc."}, {"t": "Cơ chế cookie: server gửi Set-Cookie, browser lưu, request sau gửi lại bằng header Cookie", "ok": true, "why": "Giữ trạng thái trên giao thức không trạng thái."}, {"t": "Bạn không có tài khoản ở X nên X không thể theo dõi bạn", "ok": false, "why": "Tracker theo dõi kể cả khi không có tài khoản hoặc đã logout."}, {"t": "Cookie bên thứ ba là cookie do người dùng tự tạo trên máy", "ok": false, "why": "Do bên có tài nguyên nhúng trong trang đặt ra."}]}, {"id": "U-18", "topic": "Tracking nâng cao", "q": "Người dùng đã xóa mọi cookie và chặn cookie bên thứ ba. Những cách nào VẪN có thể dùng để nhận diện hoặc theo dõi họ?", "o": [{"t": "Canvas fingerprinting", "ok": true, "why": "Pixel vẽ ra khác nhau theo máy, không cần cookie."}, {"t": "Super cookie lưu trong HSTS", "ok": true, "why": "Không bị xóa khi xóa cookie."}, {"t": "Header định danh do ISP chèn vào traffic HTTP không mã hóa", "ok": true, "why": "Ví dụ Verizon UIDH."}, {"t": "Đăng nhập cùng tài khoản trên nhiều thiết bị (deterministic tracking)", "ok": true, "why": "Định danh rõ ràng."}, {"t": "Same-origin policy", "ok": false, "why": "Đây là cơ chế bảo vệ, không phải cách theo dõi."}, {"t": "Suy luận từ IP, thời gian và thói quen hoạt động (probabilistic tracking)", "ok": true, "why": "Gộp nhiều tín hiệu cho độ tin cậy cao."}, {"t": "HTTPS everywhere", "ok": false, "why": "HTTPS chống ISP chèn định danh; nó là biện pháp bảo vệ."}, {"t": "QNAME minimization", "ok": false, "why": "Đây là biện pháp bảo vệ quyền riêng tư DNS."}]}, {"id": "U-19", "topic": "🔸 Thư điện tử và port (đọc thêm)", "q": "Những phát biểu nào ĐÚNG? (phần đọc thêm ngoài slide)", "o": [{"t": "SMTP chuyển thư giữa các mail server qua TCP port 25", "ok": true, "why": "Gửi từ client thường dùng 587."}, {"t": "POP3 dùng để gửi thư từ máy người dùng lên mail server", "ok": false, "why": "POP3 (và IMAP) dùng để lấy thư về."}, {"t": "Mail server của miền nhận được tìm qua bản ghi MX trong DNS", "ok": true, "why": "Kết nối DNS và email."}, {"t": "IMAP giữ thư trên server nên đồng bộ được nhiều thiết bị", "ok": true, "why": "POP3 thường tải về rồi xóa."}, {"t": "MIME cho phép thư chứa file đính kèm, ảnh và ký tự ngoài ASCII", "ok": true, "why": "SMTP gốc chỉ cho văn bản ASCII 7 bit."}, {"t": "DNS luôn dùng TCP port 53, không bao giờ dùng UDP", "ok": false, "why": "DNS chủ yếu dùng UDP 53."}, {"t": "HTTPS mặc định dùng port 80", "ok": false, "why": "HTTPS dùng 443; HTTP dùng 80."}, {"t": "DHCP chạy trên TCP port 67 và 68", "ok": false, "why": "DHCP dùng UDP."}]}];
+const KEY="mmt-final-"+SLUG,L="ABCDEFGH";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let S;
+function fresh(){return{ord:QUIZ.map(q=>shuffle(q.o.length)),sel:QUIZ.map(()=>[]),graded:false,start:Date.now()}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY));if(!S||!S.ord||S.ord.length!==QUIZ.length||S.ord.some((o,i)=>o.length!==QUIZ[i].o.length))S=fresh()}catch(e){S=fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function grade(i){const q=QUIZ[i],sel=new Set(S.sel[i]);let sc=0;const st=q.o.map((o,j)=>{const s=sel.has(j);if(s===o.ok)sc++;return o.ok?(s?"tp":"fn"):(s?"fp":"tn")});return{sc,ok:sc===8,st}}
+const TAG={tp:"✔ chọn đúng",fp:"✘ chọn nhầm",fn:"! bỏ sót",tn:"· bỏ qua đúng"};
+function render(){
+  const box=$("quiz");
+  box.innerHTML=QUIZ.map((q,i)=>{
+    const g=S.graded?grade(i):null;
+    const opts=S.ord[i].map((j,k)=>{const o=q.o[j],on=S.sel[i].includes(j);
+      return `<label class="opt ${on?"sel":""} ${g?g.st[j]:""}"><input type="checkbox" data-i="${i}" data-j="${j}" ${on?"checked":""} ${S.graded?"disabled":""}><span class="L">${L[k]}.</span><span>${fmt(o.t)}<span class="why">${g?`<span class="tag">${TAG[g.st[j]]}</span>`:""}${fmt(o.why)}</span></span></label>`}).join("");
+    const badge=g?(g.ok?`<span class="badge g">Đúng hoàn toàn · 8/8</span>`:`<span class="badge b">Sai · ${g.sc}/8 lựa chọn</span>`):"";
+    return `<div class="q" id="cau-${i+1}"><div class="qh"><span><span class="qn">Câu ${i+1}</span> <span class="tp">· ${esc(q.id)} · ${esc(q.topic)}</span></span>${badge}</div><div class="qt">${fmt(q.q)}</div><div class="opts ${S.graded?"graded":""}">${opts}</div></div>`}).join("");
+  box.classList.toggle("graded",S.graded);
+  status();
+}
+function status(msg){
+  const done=S.sel.filter(s=>s.length).length;
+  $("st").innerHTML=msg||(S.graded?`Đã nộp. Bấm “Làm lại” để làm lượt mới (lựa chọn được xáo lại).`:`Đã trả lời ${done}/${QUIZ.length} câu`);
+  $("nop").hidden=S.graded;$("redo").hidden=!S.graded;
+}
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||S.graded)return;
+  const i=+t.dataset.i,j=+t.dataset.j,a=S.sel[i];
+  if(t.checked){if(!a.includes(j))a.push(j)}else S.sel[i]=a.filter(x=>x!==j);
+  t.closest(".opt").classList.toggle("sel",t.checked);armed=false;save();status()});
+let armed=false;
+$("nop").onclick=()=>{
+  const empty=S.sel.map((s,i)=>s.length?0:i+1).filter(Boolean);
+  if(empty.length&&!armed){armed=true;status(`<span class="warn">Còn ${empty.length} câu chưa chọn (${empty.join(", ")}). Bấm Nộp bài lần nữa nếu vẫn muốn nộp.</span>`);return}
+  submit()};
+$("redo").onclick=()=>{S=fresh();save();$("ketqua").style.display="none";render();$("bai-tap").scrollIntoView()};
+function payload(){
+  return{lesson:LESSON,slug:SLUG,n:QUIZ.length,answered:S.sel.filter(s=>s.length).length,minutes:Math.max(1,Math.round((Date.now()-S.start)/60000)),
+    questions:QUIZ.map((q,i)=>{const g=grade(i),sel=new Set(S.sel[i]);
+      return{i:i+1,id:q.id,topic:q.topic,q:q.q,ok:g.ok,score:g.sc,status:g.ok?"dung":(sel.size?"sai":"bo-trong"),
+        correct:q.o.filter(o=>o.ok).map(o=>o.t),
+        chosen:q.o.filter((o,j)=>sel.has(j)).map(o=>o.t),
+        picked_wrong:q.o.filter((o,j)=>sel.has(j)&&!o.ok).map(o=>[o.t,o.why]),
+        missed:q.o.filter((o,j)=>!sel.has(j)&&o.ok).map(o=>[o.t,o.why])}})}
+}
+function toMd(p,at){
+  const w=p.questions.filter(q=>!q.ok),r=p.questions.filter(q=>q.ok),pct=100*p.questions.reduce((a,q)=>a+q.score,0)/(8*p.questions.length);
+  let s=`### ${at} · ${p.lesson}\n\n- **Đúng hoàn toàn:** ${r.length}/${p.questions.length} câu\n- **Điểm từng phần:** ${pct.toFixed(1)}% (${(pct/10).toFixed(1)}/10) · thời gian làm: ${p.minutes} phút\n\n#### ❌ Câu sai (${w.length})\n\n`;
+  for(const q of w){s+=`**${q.id} · ${q.topic}** · ${q.status==="bo-trong"?"bỏ trống":"sai"} · ${q.score}/8\n\n> ${q.q}\n\n`;
+    q.picked_wrong.forEach(([t,y])=>s+=`- ❗ Chọn nhầm: *${t}*. ${y}\n`);q.missed.forEach(([t,y])=>s+=`- ⚠️ Bỏ sót: *${t}*. ${y}\n`);s+="\n"}
+  s+=`#### ✅ Câu đúng (${r.length}): ${r.map(q=>q.id).join(", ")||"(không)"}\n`;return s}
+function download(p){const d=new Date(),pad=x=>String(x).padStart(2,"0"),at=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const b=new Blob([toMd(p,at)],{type:"text/markdown;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=`ket-qua-${SLUG}-${at.replace(/[: ]/g,"-")}.md`;document.body.appendChild(a);a.click();a.remove()}
+async function submit(){
+  S.graded=true;save();render();
+  const p=payload(),n=QUIZ.length,full=p.questions.filter(q=>q.ok).length,pct=100*p.questions.reduce((a,q)=>a+q.score,0)/(8*n);
+  const wrong=p.questions.filter(q=>!q.ok);
+  const k=$("ketqua");k.style.display="block";
+  k.innerHTML=`<b>Kết quả lần này</b><div class="big"><div><b>${full}/${n}</b>câu đúng hoàn toàn</div><div><b>${pct.toFixed(1)}%</b>điểm từng phần</div><div><b>${(pct/10).toFixed(1)}</b>thang 10</div><div><b>${p.minutes}′</b>thời gian</div></div>`+
+    (wrong.length?`<div class="wl">Câu sai: ${wrong.map(q=>`<a href="#cau-${q.i}">${q.i} (${q.score}/8)</a>`).join("")}</div>`:`<div>Không sai câu nào. 🎉</div>`)+`<div id="luu">Đang ghi kết quả…</div>`;
+  k.scrollIntoView({block:"start"});
+  try{const h=JSON.parse(localStorage.getItem("mmt-final-hist")||"[]");h.push({slug:SLUG,at:Date.now(),full,n,pct:+pct.toFixed(1),trial:p.minutes<3||p.answered<n/2});localStorage.setItem("mmt-final-hist",JSON.stringify(h.slice(-300)))}catch(e){}
+  let ok=false;
+  if(location.protocol.startsWith("http")){try{const r=await fetch("/api/nop-bai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});const j=await r.json();ok=j.ok;if(ok)$("luu").innerHTML=`✔ Đã ghi vào <code>PROGRESS.md</code> lúc ${esc(j.at)}${j.trial?" (tính là <b>lần thử</b> vì nộp dưới 3 phút hoặc trả lời dưới một nửa số câu, không vào thống kê)":""}.`}catch(e){}}
+  if(!ok){download(p);$("luu").innerHTML=`⚠️ Không kết nối được <code>serve.py</code> nên chưa ghi được vào <code>PROGRESS.md</code>. Trang đã tải về một file kết quả .md để bạn chép vào. Lần sau hãy chạy <code>python serve.py</code> trong thư mục bài và mở trang qua <code>localhost</code>.`}
+}
+// mục lục: tô mục đang đọc
+const links=[...document.querySelectorAll("nav.toc a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+load();render();
+if(S.graded){$("ketqua").style.display="none"}
+</script>
+</body></html>

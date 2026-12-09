@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 1 · Tầng mạng – MMT ôn cuối kỳ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--paper:#fff;--ink:#1d2330;--muted:#5f6878;--line:#e3e0d8;--accent:#1f6f5c;--accent2:#b5562a;--soft:#eef3f0;--ok:#1f7a4d;--bad:#c0392b;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b;--ok:#52c98a;--bad:#ef7b6e;--warn:#e3b55a}}
+:root[data-theme=dark]{--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b;--ok:#52c98a;--bad:#ef7b6e;--warn:#e3b55a}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin:14px 0 8px;font-weight:800}
+.lead{color:var(--muted);max-width:720px;margin:0 0 26px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;padding:10px 20px}
+:root[data-theme=dark] .btn.primary{color:#0e1a16}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.primary{color:#0e1a16}}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+nav.toc b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 6px 6px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;padding:6px 8px;border-radius:8px}
+nav.toc a:hover,nav.toc a.on{background:var(--soft);color:var(--accent)}
+nav.toc a.quiz{margin-top:8px;font-weight:700;color:var(--accent2);background:color-mix(in srgb,var(--accent2) 12%,transparent)}
+@media (max-width:600px){section{padding:16px 14px}.q{padding:12px}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;max-height:none}}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:18px}
+section.extra{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+section h2{font-size:22px;margin:0 0 10px;line-height:1.3}
+section h3{font-size:17px;margin:20px 0 6px;color:var(--accent)}
+section h4{font-size:15px;margin:16px 0 4px}
+section p{margin:8px 0}section ul,section ol{margin:6px 0;padding-left:22px}section li{margin:3px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre.diag{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.45;background:var(--soft);border-radius:12px;padding:14px 16px;overflow:auto;margin:10px 0}
+.tw{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.box{border-radius:14px;padding:10px 16px;margin:14px 0;border:1px solid var(--line)}
+.box p:first-child{margin-top:4px}.box p:last-child{margin-bottom:4px}
+.box.key{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.box.extra{background:color-mix(in srgb,var(--accent2) 9%,transparent);border-color:color-mix(in srgb,var(--accent2) 40%,var(--line))}
+.box.trap{background:color-mix(in srgb,var(--warn) 10%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+/* ---- hoạt họa ---- */
+.anim{margin:16px 0;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:16px;padding:12px 14px;background:var(--bg)}
+.anim figcaption{font-weight:700;font-size:14.5px;color:var(--accent);margin-bottom:6px}
+.an-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.an-tab{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
+.an-tab.on{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.an-svg{width:100%;height:auto;display:block;font-family:inherit}
+.an-cap{min-height:6.4em;font-size:14px;background:var(--paper);border-radius:10px;padding:8px 12px;margin-top:8px;border:1px solid var(--line)}
+.an-ctr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.an-ctr .btn{padding:5px 12px;font-size:13px}.an-prog{font-size:12.5px;color:var(--muted);margin-left:4px}
+.an-life{stroke:var(--line);stroke-width:2;stroke-dasharray:4 4}
+.an-actor{fill:var(--soft);stroke:color-mix(in srgb,var(--accent) 45%,var(--line))}.an-at{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.an-it{opacity:0;transition:opacity .35s}.an-it.on{opacity:1}
+.an-msg{stroke:var(--ink);stroke-width:2;fill:none}.an-msg.a{stroke:var(--accent)}.an-msg.b{stroke:var(--accent2)}.an-msg.x{stroke:var(--bad)}.an-msg.dash{stroke-dasharray:6 5}
+.an-ml{font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.an-ml.a{fill:var(--accent)}.an-ml.b{fill:var(--accent2)}.an-ml.x{fill:var(--bad)}
+.an-lost{font-size:20px;font-weight:800;fill:var(--bad)}
+.an-state{fill:var(--paper);stroke:var(--muted)}.an-state.ok{stroke:var(--ok);fill:color-mix(in srgb,var(--ok) 14%,var(--paper))}.an-state.bad{stroke:var(--bad);fill:color-mix(in srgb,var(--bad) 12%,var(--paper))}.an-state.b{stroke:var(--accent2)}
+.an-st{font-size:12px;font-weight:600;fill:var(--ink)}
+.an-grid{stroke:var(--line);stroke-width:1}.an-tk{font-size:11.5px;fill:var(--muted)}.an-rl{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.an-bar{fill:var(--muted)}.an-bar.dns{fill:#7c6fd6}.an-bar.tcp{fill:#3d8fd1}.an-bar.tls{fill:#c58a1d}.an-bar.req{fill:var(--accent2)}.an-bar.resp{fill:var(--accent)}.an-bar.rend{fill:color-mix(in srgb,var(--ink) 35%,transparent)}.an-bar.lost{fill:color-mix(in srgb,var(--bad) 55%,transparent)}
+.an-bl{font-size:11.5px;font-weight:600;fill:#fff;pointer-events:none}
+.an-head{stroke:var(--bad);stroke-width:2}
+.an-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:6px}.an-leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+i.an-bar.dns{background:#7c6fd6}i.an-bar.tcp{background:#3d8fd1}i.an-bar.tls{background:#c58a1d}i.an-bar.req{background:var(--accent2)}i.an-bar.resp{background:var(--accent)}i.an-bar.rend{background:color-mix(in srgb,var(--ink) 35%,transparent)}i.an-bar.lost{background:color-mix(in srgb,var(--bad) 55%,transparent)}
+.an-cw{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.an-th{fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:7 5}.an-thl{font-size:12px;font-weight:700;fill:var(--accent2)}
+.an-dot.ss{fill:var(--accent)}.an-dot.ca{fill:#3d8fd1}.an-dot.ev{fill:var(--bad)}.an-evt{font-size:12px;font-weight:700;fill:var(--bad)}
+.an-dot-l{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}.an-dot-l.ss{background:var(--accent)}.an-dot-l.ca{background:#3d8fd1}.an-dot-l.ev{background:var(--bad)}.an-th-l{display:inline-block;width:18px;border-top:2px dashed var(--accent2);margin-right:5px;vertical-align:middle}
+.an-edge{stroke:var(--line);stroke-width:3}.an-edge.tent{stroke:color-mix(in srgb,var(--accent2) 60%,transparent);stroke-dasharray:6 4}.an-edge.tree{stroke:var(--accent);stroke-width:5}
+.an-wbg{fill:var(--bg)}.an-w{font-size:12px;font-weight:700;fill:var(--muted)}
+.an-node{fill:var(--paper);stroke:var(--muted);stroke-width:2}.an-node.perm{stroke:var(--accent);stroke-width:3.5;fill:var(--soft)}.an-node.cur{fill:color-mix(in srgb,var(--accent) 30%,var(--paper))}
+.an-nl{font-size:14px;font-weight:800;fill:var(--ink)}.an-dl{font-size:13px;font-weight:700;fill:var(--muted)}.an-dl.upd{fill:var(--accent2)}
+table.an-t{margin-top:8px;font-size:13.5px}table.an-t td.hl{background:var(--soft);font-weight:700}tr.an-new{animation:anIn .5s}tr.an-pend{visibility:hidden}
+@keyframes anIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.an-pk{fill:var(--accent)}.an-pk.b{fill:var(--accent2)}.an-pkl{font-size:11px;font-weight:800;fill:#fff}.an-tag{font-size:11.5px;font-weight:700;fill:var(--accent2)}
+.an-sub{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}.an-in{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.an-bits{overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:13px}.an-br{display:flex;align-items:center;white-space:nowrap;margin:3px 0}
+.an-bl2{width:82px;flex:none;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:600;font-size:12.5px}
+.an-br i{font-style:normal;display:inline-block;width:15px;text-align:center;border-radius:3px}.an-br i.nb{background:color-mix(in srgb,var(--accent) 22%,transparent)}.an-br i.hb{background:color-mix(in srgb,var(--accent2) 20%,transparent)}
+.an-br em{font-style:normal;color:var(--muted);width:8px;text-align:center}.an-dec{margin-left:12px;font-weight:700}
+b.nb{color:var(--accent)}b.hb{color:var(--accent2)}
+/* ---- quiz ---- */
+#bai-tap{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;font-size:13px}
+.legend span{padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0;background:var(--bg)}
+.q .qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q .qn{font-weight:800;color:var(--accent)}.q .tp{font-size:12.5px;color:var(--muted)}
+.q .qt{font-weight:600;margin:6px 0 10px}
+.badge{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.badge.g{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.badge.b{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:720px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14.5px;line-height:1.45;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.opt .L{font-weight:700;color:var(--muted);flex:none}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt .why{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.graded .opt{cursor:default}.graded .opt .why{display:block}
+.opt.tp{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.fp{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.opt.fn{border-color:var(--warn);border-style:dashed;background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.opt.tn{opacity:.78}
+.opt .tag{font-size:11.5px;font-weight:700;margin-right:4px}
+.opt.tp .tag{color:var(--ok)}.opt.fp .tag{color:var(--bad)}.opt.fn .tag{color:var(--warn)}.opt.tn .tag{color:var(--muted)}
+.lg-tp{border-color:var(--ok)!important;color:var(--ok)}.lg-fp{border-color:var(--bad)!important;color:var(--bad)}.lg-fn{border-color:var(--warn)!important;color:var(--warn);border-style:dashed!important}.lg-tn{color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar .st{font-size:14px;color:var(--muted)}
+.bar .warn{color:var(--bad);font-weight:600}
+#ketqua{display:none;border-radius:16px;padding:16px 20px;margin:14px 0;background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+#ketqua .big{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0}
+#ketqua .big div{font-size:13px;color:var(--muted)}#ketqua .big b{display:block;font-size:28px;color:var(--ink);line-height:1.2}
+#ketqua .wl a{display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);text-decoration:none;font-size:13px;font-weight:600}
+#luu{font-size:14px;margin-top:8px}
+footer{margin-top:30px;color:var(--muted);font-size:13px}
+</style>
+<script>
+function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mmt-theme',r.dataset.theme)}catch(e){}}
+try{const t=localStorage.getItem('mmt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script></head>
+<body><div class="wrap">
+<div class="top"><span class="eyebrow">Mạng máy tính · Bài 1 · Tuần 6–7</span>
+<span><a class="btn" href="index.html">← Chọn bài</a> <button class="btn" onclick="toggleTheme()">◐ Giao diện</button></span></div>
+<h1>Bài 1. Tầng mạng</h1>
+<p class="lead">Tuần 6–7. Đưa gói tin từ máy nguồn tới máy đích qua nhiều router: dịch vụ datagram và mạch ảo, thuật toán định tuyến, IPv4 (CIDR, chia mạng con, NAT), IPv6, ICMP, ARP, DHCP và các dạng bài tính.</p>
+<div class="layout">
+<nav class="toc"><b>Lý thuyết</b><a href="#m-1">1. Nhiệm vụ tầng mạng</a><a href="#m-2">2. Datagram và mạch ảo</a><a href="#m-3">3. Thuật toán định tuyến</a><a href="#m-4">4. Liên mạng và IPv4 header</a><a href="#m-5">5. Địa chỉ IPv4, CIDR và chia mạng con</a><a href="#m-6">6. Địa chỉ đặc biệt, NAT và IPv6</a><a href="#m-7">7. ICMP, ARP, DHCP</a><a href="#m-8">8. 🔸 Đọc thêm: OSPF, BGP và chuyển đổi sang IPv6</a><a class="quiz" href="#bai-tap">✍️ Bài tập vận dụng (18 câu)</a></nav>
+<main>
+<section id="m-1"><h2>1. Nhiệm vụ tầng mạng</h2>
+<ul><li>Tầng liên kết đưa một khung qua <b>một link hoặc một LAN</b>. Tầng mạng đưa gói từ máy ở <b>mạng này tới máy ở mạng khác</b>, có thể qua hàng chục router. Đây là <b>tầng thấp nhất lo truyền end-to-end</b>.</li><li><b>Chức năng:</b><ul><li>Nắm topo và tính đường đi (<b>định tuyến</b>).</li><li>Tránh quá tải một số đường trong khi chỗ khác rảnh (<b>quản lý lưu lượng, QoS</b>).</li><li>Kết nối các mạng vận hành độc lập (<b>liên mạng</b>, hệ tự trị AS).</li></ul></li><li><b>Dịch vụ cho tầng vận chuyển (3 mục tiêu):</b> độc lập với công nghệ router; che giấu số lượng, loại, topo của router; <b>đánh địa chỉ thống nhất</b> trên LAN, WAN, xuyên nhiều mạng.</li><li><b>Thiết bị:</b> router (tầng 3, chuyển tiếp theo <b>IP</b>) và switch (tầng 2, chuyển tiếp theo <b>MAC</b>).</li><li><b>Xu hướng:</b> từ cấu hình thủ công sang SDN và phần cứng lập trình được.</li></ul>
+<div class="box key"><p>🔑 <b>Forwarding ≠ Routing.</b> <i>Forwarding:</i> gói đến thì tra bảng, chọn đường ra (việc của từng gói, rất nhanh). <i>Routing:</i> thuật toán tính ra và cập nhật bảng (chạy nền).</p></div>
+</section>
+<section id="m-2"><h2>2. Datagram và mạch ảo</h2>
+<p><b>Hai triết lý:</b></p>
+<ul><li><b>Cộng đồng Internet chọn không kết nối:</b> router chỉ chuyển gói; kiểm soát lỗi, luồng do máy đầu cuối làm, vì mạng bản chất không tin cậy.</li><li><b>Công ty điện thoại chọn hướng kết nối:</b> QoS là quan trọng nhất, nhất là với thoại và video.</li><li><b>End-to-end argument</b> (Saltzer, Reed, Clark, 1981): một chức năng chỉ có thể làm đúng và đầy đủ ở hai đầu cuối. Đổi mới ở biên mạng dễ hơn ở lõi.</li></ul>
+<p><b>Mạng datagram:</b> mỗi gói định tuyến <b>độc lập</b>, mang địa chỉ đích đầy đủ. Bảng router dạng <b>đích → đường ra</b>. Bảng thay đổi theo thời gian nên gói sau có thể đi đường khác gói trước (và đến sai thứ tự).</p>
+<p><b>Mạng mạch ảo (VC):</b> lập đường <b>trước khi gửi</b>; gói chỉ mang <b>số VC ngắn</b>. Bảng router dạng <b>(cổng vào, VC vào) → (cổng ra, VC ra)</b>. Nhãn VC chỉ có nghĩa <b>cục bộ trên từng link</b>, khi trùng thì router <b>đổi nhãn</b>.</p>
+<div class="tw"><table><thead><tr><th></th><th>Datagram</th><th>Mạch ảo</th></tr></thead><tbody><tr><td>Thiết lập</td><td>Không cần</td><td>Bắt buộc</td></tr><tr><td>Địa chỉ trong gói</td><td>Đầy đủ nguồn và đích</td><td>Số VC ngắn</td></tr><tr><td>Trạng thái ở router</td><td>Không lưu theo kết nối</td><td>Mỗi VC một mục</td></tr><tr><td>Định tuyến</td><td>Từng gói độc lập</td><td>Chọn khi lập VC, mọi gói đi theo</td></tr><tr><td>Router hỏng</td><td>Chỉ mất gói đang ở router đó</td><td>Mọi VC qua router đó bị hủy</td></tr><tr><td>QoS, kiểm soát tắc nghẽn</td><td>Khó</td><td>Dễ nếu cấp trước tài nguyên</td></tr></tbody></table></div>
+<figure class="anim" data-anim="datagram-vc"><figcaption>🎬 Datagram và mạch ảo: các gói đi đường nào?</figcaption></figure>
+<div class="box trap"><p>⚠️ <b>Dễ nhầm:</b> VC là <i>hướng kết nối</i> nhưng <b>không</b> có nghĩa là tin cậy; nó chỉ cố định đường đi. Datagram không cần thiết lập nhưng gói <b>có thể đến sai thứ tự</b>.</p></div>
+<p><b>Đánh đổi:</b> VC tốn pha thiết lập nhưng tra bảng nhanh; datagram có địa chỉ toàn cục nên header dài. Giao dịch ngắn hợp datagram, nhu cầu dài hạn hợp VC. <b>Internet chọn datagram</b> cho lõi vì linh hoạt và bền.</p>
+</section>
+<section id="m-3"><h2>3. Thuật toán định tuyến</h2>
+<p><b>Yêu cầu:</b> đúng, đơn giản, bền vững, ổn định (hội tụ), công bằng, hiệu quả (công bằng và hiệu quả có thể mâu thuẫn).</p>
+<ul><li><b>Tĩnh (non-adaptive):</b> tính trước offline, không phản ứng sự cố. <b>Động (adaptive):</b> đổi tuyến theo topo và lưu lượng.</li><li><b>Nguyên lý tối ưu (Bellman):</b> nếu J nằm trên đường tối ưu từ I đến K thì đoạn J→K cũng tối ưu. Tập đường tối ưu từ mọi nguồn tới một đích tạo thành <b>sink tree</b> (không có vòng, có thể không duy nhất).</li><li><b>Flooding:</b> gửi bản sao ra mọi link trừ link vào. Luôn tìm được đường (kể cả đường ngắn nhất) nhưng sinh rất nhiều bản sao. Hạn chế bằng <b>hop count</b> giảm dần hoặc <b>đánh số gói</b> để bỏ bản đã thấy.</li></ul>
+<h3>Dijkstra (cần biết toàn bộ topo)</h3>
+<ol><li>Nguồn = 0, các nút khác = ∞, tất cả là nhãn <b>tạm thời</b>.</li><li>Chọn nút tạm thời có khoảng cách nhỏ nhất, chuyển thành <b>cố định</b>.</li><li>Cập nhật hàng xóm v của nút u vừa chốt: nếu d(u) + w(u,v) &lt; d(v) thì d(v) ← d(u) + w, ghi prev(v) = u.</li><li>Lặp đến khi chốt hết. Truy vết prev để ra đường. Độ phức tạp O(n²), trọng số không âm.</li></ol>
+<pre class="diag">Ví dụ: A–B 2, A–C 5, A–D 1, B–C 3, B–D 2, C–D 3, C–E 1, C–F 5, D–E 1, E–F 2 (nguồn A)
+Bước  Chốt   B      C      D      E      F
+ 1     A    2(A)   5(A)   1(A)    ∞      ∞
+ 2     D    2(A)   4(D)    ✓     2(D)    ∞
+ 3     B     ✓     4(D)    ✓     2(D)    ∞
+ 4     E     ✓     3(E)    ✓      ✓     4(E)
+ 5     C     ✓      ✓      ✓      ✓     4(E)
+Kết quả: A→F = 4 (A–D–E–F), A→C = 3 (A–D–E–C)</pre>
+<figure class="anim" data-anim="dijkstra"><figcaption>🎬 Chạy Dijkstra từng bước trên đồ thị ví dụ</figcaption></figure>
+<h3>Distance Vector (Bellman–Ford phân tán)</h3>
+<ul><li>Router <b>chỉ trao đổi với hàng xóm</b>: biết trễ tới hàng xóm và vector khoảng cách hàng xóm gửi.</li><li><b>D_J(X) = min trên mọi hàng xóm N của [ d(J,N) + D_N(X) ]</b>, đường ra là hàng xóm đạt min. Bỏ qua bảng cũ của chính J.</li><li><b>Count-to-infinity:</b> tin tốt lan nhanh, tin xấu lan chậm, vì router không biết đường hàng xóm quảng bá có đi qua chính nó không. Split horizon giảm nhưng không triệt để.</li><li>Dùng trong ARPANET đến 1979 (RIP là đại diện), sau thay bằng link state.</li></ul>
+<pre class="diag">J có hàng xóm A, I, H, K với trễ 8, 10, 12, 6. Các vector báo tới G: A 18, I 31, H 6, K 31
+D_J(G) = min(8+18, 10+31, 12+6, 6+31) = min(26, 41, 18, 37) = 18 qua H</pre>
+<figure class="anim" data-anim="count-inf"><figcaption>🎬 Count-to-infinity: tin xấu lan chậm khi A sập</figcaption></figure>
+<h3>Link state</h3>
+<ol><li>Gửi <b>HELLO</b> tìm hàng xóm. 2. Đo cost tới từng hàng xóm. 3. Tạo gói link-state. 4. <b>Flooding</b> gói này tới <b>mọi router</b>. 5. Mỗi router có toàn bộ topo, tự chạy <b>Dijkstra</b>.</li></ol>
+<p>Thực tế: <b>OSPF, IS-IS</b>. Ưu: hội tụ nhanh, không bị count-to-infinity. Nhược: tốn bộ nhớ, phát tán phức tạp, có thể lặp tạm thời khi các router giữ topo khác nhau, một router khai sai làm hỏng cả mạng.</p>
+<div class="box key"><p>🔑 <b>Distance Vector:</b> kể cho <b>hàng xóm</b> nghe về <b>cả thế giới</b>. <b>Link State:</b> kể cho <b>cả thế giới</b> nghe về <b>hàng xóm</b>.</p></div>
+<h3>Khái niệm liên quan</h3>
+<ul><li><b>Định tuyến phân cấp:</b> chia router thành vùng; mỗi vùng khác chỉ là một mục. 2 cấp, k vùng × m router: số mục = m + (k − 1). Ví dụ 720 router = 24 vùng × 30 → 30 + 23 = <b>53 mục</b> (phẳng là 720). Đổi lại, đường có thể không ngắn nhất toàn cục.</li><li><b>Unicast / Broadcast / Multicast / Anycast.</b> Broadcast tốt dùng <b>reverse path forwarding</b> (nhận gói từ link mà chính mình dùng để đi về nguồn thì chuyển tiếp, ngược lại bỏ) hoặc spanning tree. Multicast: nhóm dày dùng <b>pruning</b>, nhóm thưa dùng <b>core-based tree</b>. Anycast: tới thành viên gần nhất (DNS root, CDN).</li><li><b>Tắc nghẽn:</b> nâng cấp hạ tầng, traffic-aware routing, admission control, traffic throttling, load shedding.</li><li><b>QoS:</b> bốn thông số bandwidth, delay, <b>jitter</b>, loss. <b>IntServ</b> (theo từng flow, RSVP): đảm bảo nhưng khó mở rộng. <b>DiffServ</b> (theo lớp, đánh dấu trong IP header): dễ mở rộng.</li></ul>
+</section>
+<section id="m-4"><h2>4. Liên mạng và IPv4 header</h2>
+<ul><li>Nối các mạng khác nhau bằng <b>tầng chung là IP</b>: khung tầng 2 thay đổi theo từng link, còn <b>IP nguồn và đích giữ nguyên</b> suốt đường (trừ khi qua NAT).</li><li><b>Tunneling:</b> gói được <b>bọc</b> trong gói khác để đi qua mạng khác loại (IPv6 trong IPv4).</li><li><b>Phân mảnh:</b> mỗi mạng có MTU riêng. <i>Trong suốt:</i> ghép ở router đầu ra. <i>Không trong suốt:</i> ghép ở <b>máy đích</b>, IP dùng cách này. <b>Path MTU Discovery</b> dùng bit DF để tránh phân mảnh.</li></ul>
+<div class="tw"><table><thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Version / IHL</td><td>4 / độ dài header theo <b>từ 32 bit</b> (5–15 → 20–60 byte)</td></tr><tr><td>Differentiated Services</td><td>6 bit lớp dịch vụ + 2 bit ECN</td></tr><tr><td>Total length</td><td>Cả gói (header + dữ liệu), tối đa 65 535 byte</td></tr><tr><td>Identification</td><td>Các mảnh cùng gói có cùng giá trị</td></tr><tr><td>DF / MF</td><td>Don't Fragment / More Fragments (MF = 1 ở mọi mảnh trừ mảnh cuối)</td></tr><tr><td>Fragment offset</td><td>Vị trí mảnh tính theo <b>bội 8 byte</b></td></tr><tr><td>TTL</td><td>Giảm 1 mỗi hop, về 0 thì bỏ gói và gửi ICMP Time Exceeded</td></tr><tr><td>Protocol</td><td>Giao thức tầng trên (6 = TCP, 17 = UDP, 1 = ICMP)</td></tr><tr><td>Header checksum</td><td>Chỉ phủ <b>header</b>, <b>tính lại ở mỗi hop</b> vì TTL đổi</td></tr><tr><td>Source / Destination</td><td>32 bit mỗi địa chỉ</td></tr></tbody></table></div>
+<pre class="diag">Phân mảnh: gói 4000 B (20 B header + 3980 B dữ liệu) qua link MTU 1500
+Dữ liệu mỗi mảnh tối đa: 1500 − 20 = 1480 B (1480 chia hết cho 8 ✓)
+Mảnh 1: 1480 B, offset 0,   MF=1
+Mảnh 2: 1480 B, offset 185, MF=1   (1480/8 = 185)
+Mảnh 3: 1020 B, offset 370, MF=0</pre>
+<figure class="anim" data-anim="fragment"><figcaption>🎬 Phân mảnh gói 4000 byte qua link MTU 1500</figcaption></figure>
+</section>
+<section id="m-5"><h2>5. Địa chỉ IPv4, CIDR và chia mạng con</h2>
+<ul><li>32 bit, 4 octet thập phân. IP là địa chỉ của <b>giao diện</b>, không phải của máy (router có nhiều IP). Địa chỉ <b>phân cấp</b>: phần mạng (prefix) + phần host.</li><li><b>CIDR:</b> <code>địa chỉ/độ dài prefix</code>. <b>Mask:</b> bit mạng = 1. <b>NetID = IP AND mask.</b> Cùng NetID thì gửi trực tiếp; khác thì gửi tới default gateway.</li><li>Số địa chỉ = <b>2^(32−p)</b>; số host dùng được = 2^(32−p) − 2 (trừ địa chỉ mạng và broadcast).</li></ul>
+<div class="tw"><table><thead><tr><th>Số bit 1 trong octet</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>Giá trị octet mask</td><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td><td>254</td><td>255</td></tr></tbody></table></div>
+<p><b>Cách nhẩm địa chỉ mạng và broadcast:</b> ở octet "chưa trọn" của mask, <b>block = 256 − octet mask</b>. Network = bội lớn nhất của block ≤ octet của IP; broadcast = network + block − 1, các octet sau = 255.</p>
+<pre class="diag">172.16.45.200/20 → mask 255.255.240.0 → block 16 ở octet 3 → 45 ∈ [32, 47]
+Mạng 172.16.32.0, broadcast 172.16.47.255, host .32.1 → .47.254, 4094 host</pre>
+<figure class="anim" data-anim="subnet"><figcaption>🎬 Máy tính địa chỉ mạng, broadcast (gõ thử địa chỉ của bạn)</figcaption></figure>
+<p><b>Chia mạng con:</b> mượn s bit host → 2^s mạng con, prefix mới /(p+s). Đổi cách chia nội bộ <b>không cần báo ICANN</b>, bên ngoài vẫn thấy một mạng. Địa chỉ đầu khối phải có <b>mọi bit host = 0</b> (octet là bội của block). Ví dụ 128.208.80.0/19 <b>không hợp lệ</b> vì 80 không chia hết cho 32.</p>
+<p><b>VLSM:</b> sắp nhu cầu giảm dần, mỗi nhu cầu h chọn p nhỏ nhất sao cho 2^(32−p) − 2 ≥ h, cấp lần lượt. Ví dụ 192.168.10.0/24 cho 100, 50, 25, 2 host → .0/25, .128/26, .192/27, .224/30.</p>
+<p><b>Tổng hợp tuyến (route aggregation):</b> viết octet thay đổi ra nhị phân, lấy <b>phần đầu chung dài nhất</b>. Ví dụ 200.1.8.0/24 … 200.1.11.0/24 → 8–11 = 000010xx → <b>200.1.8.0/22</b>.</p>
+<p><b>Longest prefix match:</b> nhiều mục cùng khớp thì chọn <b>prefix dài nhất</b>; không khớp mục nào thì dùng default route 0.0.0.0/0.</p>
+<p><b>Classful (cũ):</b> A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), D 224–239 multicast, E 240–255 dự trữ. Bị thay bằng CIDR vì khối cố định gây lãng phí.</p>
+</section>
+<section id="m-6"><h2>6. Địa chỉ đặc biệt, NAT và IPv6</h2>
+<div class="tw"><table><thead><tr><th>Địa chỉ</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td><td><b>Private</b>, không định tuyến trên Internet</td></tr><tr><td>127.0.0.0/8</td><td>Loopback (127.0.0.1), không ra đường truyền</td></tr><tr><td>0.0.0.0</td><td>"Host này" (dùng khi chưa có IP, ví dụ DHCP Discover)</td></tr><tr><td>255.255.255.255</td><td>Broadcast mạng cục bộ</td></tr><tr><td>Mọi bit host = 1</td><td>Broadcast của subnet</td></tr></tbody></table></div>
+<div class="box trap"><p>⚠️ <b>172.16.0.0/12</b> kéo đến <b>172.31.255.255</b>, nên 172.20.1.1 là private còn 172.32.0.1 thì <b>không</b>. 192.169.x.x cũng <b>không</b> phải private.</p></div>
+<p><b>NAT:</b> nhiều máy IP riêng chia một IP công cộng. Gói đi ra: đổi (IP riêng, port) → (IP công cộng, port mới), lưu ánh xạ; gói về tra bảng để chuyển vào đúng máy. Hạn chế: phá nguyên tắc mỗi máy một IP toàn cục, khó kết nối từ ngoài vào, router phải giữ trạng thái và <b>đọc port tầng vận chuyển</b> (vi phạm phân tầng).</p>
+<p><b>IPv6:</b> 128 bit, <b>header cố định 40 byte</b> (Version, Traffic Class, Flow Label, Payload Length, Next Header, Hop Limit, nguồn, đích).</p>
+<div class="tw"><table><thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead><tbody><tr><td>Địa chỉ</td><td>32 bit</td><td>128 bit</td></tr><tr><td>Header</td><td>20–60 byte</td><td>40 byte cố định</td></tr><tr><td>Header checksum</td><td>Có</td><td><b>Không</b></td></tr><tr><td>Phân mảnh ở router</td><td>Có thể</td><td><b>Không</b> (chỉ nguồn)</td></tr><tr><td>Tùy chọn</td><td>Options</td><td>Extension headers (Next Header)</td></tr><tr><td>Giới hạn hop</td><td>TTL</td><td>Hop Limit</td></tr></tbody></table></div>
+<p><b>Viết gọn IPv6:</b> bỏ số 0 đầu mỗi nhóm; thay <b>một</b> chuỗi nhóm toàn 0 bằng <code>::</code> (chỉ <b>một lần</b>). Ví dụ <code>8000:0000:0000:0000:0123:4567:89AB:CDEF</code> → <code>8000::123:4567:89AB:CDEF</code>.</p>
+</section>
+<section id="m-7"><h2>7. ICMP, ARP, DHCP</h2>
+<div class="tw"><table><thead><tr><th></th><th>Tên đầy đủ</th><th>Mục tiêu</th></tr></thead><tbody><tr><td><b>ICMP</b></td><td>Internet Control Message Protocol</td><td>Báo lỗi và thông tin điều khiển khi xử lý gói IP (nằm trong gói IP)</td></tr><tr><td><b>ARP</b></td><td>Address Resolution Protocol</td><td>Ánh xạ <b>IPv4 → MAC</b> trong mạng cục bộ</td></tr><tr><td><b>DHCP</b></td><td>Dynamic Host Configuration Protocol</td><td>Tự cấp IP, mask, gateway, DNS cho máy</td></tr></tbody></table></div>
+<ul><li><b>ICMP:</b> Destination Unreachable, <b>Time Exceeded</b> (TTL = 0), Parameter Problem, Redirect, <b>Echo / Echo Reply</b> (ping). <b>Traceroute</b> gửi TTL = 1, 2, 3…; router nơi TTL hết hạn trả Time Exceeded, lộ ra từng hop.</li><li><b>ARP:</b> ARP Request gửi <b>broadcast</b>, ARP Reply gửi <b>unicast</b> chứa MAC. Đích khác mạng thì ARP hỏi <b>MAC của default gateway</b>. ARP cache có thời hạn; gratuitous ARP tự quảng bá để cập nhật cache và phát hiện trùng IP; proxy ARP là router trả lời thay.</li><li><b>DHCP:</b> <b>DORA</b>: Discover → Offer → Request → ACK. Địa chỉ được cấp theo <b>lease</b> (có hạn, phải gia hạn).</li></ul>
+<div class="box key"><p>🔑 Gửi gói sang mạng khác: <b>IP đích = máy đích</b>, nhưng <b>MAC đích ở hop đầu = MAC của router</b>. Qua mỗi router, MAC đổi, IP giữ nguyên.</p></div>
+<figure class="anim" data-anim="arp"><figcaption>🎬 ARP: tìm MAC trong cùng mạng và khi gửi ra mạng khác</figcaption></figure>
+<figure class="anim" data-anim="dhcp"><figcaption>🎬 DHCP: bốn bước DORA</figcaption></figure>
+<figure class="anim" data-anim="traceroute"><figcaption>🎬 traceroute dùng TTL và ICMP Time Exceeded</figcaption></figure>
+</section>
+<section id="m-8" class="extra"><h2>8. 🔸 Đọc thêm: OSPF, BGP và chuyển đổi sang IPv6</h2>
+<div class="box extra"><p>🔸 Phần này ngoài slide, để hiểu bức tranh lớn. Không phải trọng tâm đề.</p></div>
+<ul><li><b>Hệ tự trị (AS):</b> mạng do một tổ chức quản lý. Bên trong AS dùng giao thức <b>intra-domain</b> (OSPF, IS-IS, RIP), tối ưu theo cost. Giữa các AS dùng <b>BGP</b> (inter-domain), chọn đường theo <b>chính sách</b> (ai trả tiền cho ai) hơn là ngắn nhất.</li><li><b>OSPF:</b> link state; chia AS thành <b>area</b> với backbone area 0 (định tuyến phân cấp); gói Hello, LSA được flood trong area.</li><li><b>BGP:</b> là giao thức <b>path vector</b>: quảng bá cả danh sách AS trên đường đi, nên router thấy AS của mình trong đường là loại bỏ, tránh được count-to-infinity. BGP chạy trên <b>TCP port 179</b>.</li><li><b>Chuyển đổi IPv4 → IPv6:</b> <i>dual stack</i> (chạy song song), <i>tunneling</i> (IPv6 trong IPv4), <i>dịch địa chỉ</i> (NAT64).</li><li><b>ICMPv6 + Neighbor Discovery</b> thay vai trò ARP trong IPv6 (dùng multicast thay broadcast).</li></ul>
+</section>
+<section id="bai-tap"><h2>✍️ Bài tập vận dụng</h2>
+<p>18 câu, mỗi câu có <b>8 lựa chọn</b> và <b>có thể đúng từ 1 đến 6 lựa chọn</b>. Đề không cho biết số đáp án đúng. Nhiều lựa chọn được viết để gây nhầm, nên đọc kỹ từng chữ. Thứ tự lựa chọn được xáo lại mỗi lần làm.</p>
+<p>Bấm <b>Nộp bài</b> ở thanh dưới cùng để chấm. Một câu chỉ tính <b>đúng hoàn toàn</b> khi chọn đủ mọi đáp án đúng và không chọn nhầm. <b>Điểm từng phần</b> của câu là số lựa chọn xử lý đúng trên 8 (chọn cái đúng, bỏ cái sai). Kết quả tự ghi vào <code>PROGRESS.md</code> khi mở trang qua <code>python serve.py</code>.</p>
+<div class="legend"><span class="lg-tp">✔ chọn đúng</span><span class="lg-fp">✘ chọn nhầm</span><span class="lg-fn">! bỏ sót</span><span class="lg-tn">· bỏ qua đúng</span></div>
+<div id="ketqua"></div>
+<div id="quiz"></div>
+</section>
+</main></div>
+<footer>Ôn tập cuối kỳ · Mạng máy tính · Nguồn: slide tuần Tuần 6–7; mục 🔸 là đọc thêm ngoài slide.</footer>
+</div>
+<div class="bar"><div class="in"><span class="st" id="st"></span><span><button class="btn" id="redo" hidden>↻ Làm lại</button> <button class="btn primary" id="nop">Nộp bài</button></span></div></div>
+<script>
+/* Hoạt họa minh họa lý thuyết. Mỗi <div class="anim" data-anim="id"> được dựng từ ANIM[id]. */
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const E=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const H=(t,a={},p,html)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(html!==undefined)e.innerHTML=html;if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=E("text",Object.assign({x,y},a),p);t.textContent=s;return t};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+
+/* ---------- khung chung: tab kịch bản + nút điều khiển + chú thích ---------- */
+function shell(el,cfg,build){
+  el.innerHTML="";
+  const tabs=H("div",{class:"an-tabs"},el);
+  const stage=H("div",{class:"an-stage"},el);
+  const cap=H("div",{class:"an-cap"},el);
+  const ctr=H("div",{class:"an-ctr"},el);
+  const bPlay=H("button",{class:"btn"},ctr,"▶ Chạy"),bStep=H("button",{class:"btn"},ctr,"⏭ Bước tiếp"),bReset=H("button",{class:"btn"},ctr,"↺ Làm lại");
+  const prog=H("span",{class:"an-prog"},ctr);
+  let cur=null,si=0,run=0,busy=false;
+  function load(i){si=i;run++;[...tabs.children].forEach((b,k)=>b.classList.toggle("on",k===i));stage.innerHTML="";cur=build(stage,cfg.scen?cfg.scen[i]:cfg,cap);upd()}
+  function upd(){prog.textContent=cur.total?`${cur.k}/${cur.total}`:"";bPlay.textContent=cur.k>=cur.total?"▶ Chạy lại":"▶ Chạy"}
+  async function play(){const id=++run;if(cur.k>=cur.total)load(si),run=id;bPlay.disabled=true;
+    while(busy)await sleep(50);
+    while(run===id&&cur.k<cur.total){busy=true;try{await cur.next()}finally{busy=false}upd();await sleep(cur.delay||1100)}bPlay.disabled=false;upd()}
+  bPlay.onclick=()=>play();
+  bStep.onclick=async()=>{if(busy)return;run++;bPlay.disabled=false;if(cur.k<cur.total){busy=true;try{await cur.next()}finally{busy=false}upd()}};
+  bReset.onclick=()=>load(si);
+  if(cfg.scen&&cfg.scen.length>1)cfg.scen.forEach((s,i)=>{const b=H("button",{class:"an-tab"},tabs,fmt(s.name));b.onclick=()=>load(i)});else tabs.remove();
+  // giữ khung cố định: đo chiều cao lớn nhất của mọi kịch bản trước khi chạy
+  let mh=0;(cfg.scen||[cfg]).forEach(sc=>{stage.innerHTML="";build(stage,sc,cap);mh=Math.max(mh,stage.offsetHeight)});
+  if(mh)stage.style.minHeight=mh+"px";
+  load(0);
+  if(!mh)requestAnimationFrame(()=>{let m=0;(cfg.scen||[cfg]).forEach((sc,i)=>{stage.innerHTML="";build(stage,sc,cap);m=Math.max(m,stage.offsetHeight)});stage.style.minHeight=m+"px";load(si)});
+}
+
+/* ---------- 1. sơ đồ trao đổi thông điệp (sequence diagram) ---------- */
+function seq(stage,sc,cap){
+  const n=sc.actors.length,W=760,x0=70,dx=n>1?(W-2*x0)/(n-1):0,X=i=>x0+i*dx,gap=sc.gap||44;
+  const steps=sc.steps,Hh=90+steps.length*gap;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  const defs=E("defs",{},svg);
+  for(const [id,c] of [["ah","var(--ink)"],["ahA","var(--accent)"],["ahB","var(--accent2)"],["ahX","var(--bad)"]]){const m=E("marker",{id:id+uid,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);E("path",{d:"M0,0L10,5L0,10z",fill:c},m)}
+  sc.actors.forEach((a,i)=>{E("line",{x1:X(i),y1:44,x2:X(i),y2:Hh-6,class:"an-life"},svg);
+    const bw=Math.min(124,n>1?dx-8:124);E("rect",{x:X(i)-bw/2,y:8,width:bw,height:32,rx:9,class:"an-actor"},svg);txt(svg,X(i),29,a,{class:"an-at","text-anchor":"middle"})});
+  const idx=name=>sc.actors.indexOf(name);
+  const items=steps.map((s,i)=>{
+    const y=66+i*gap,g=E("g",{class:"an-it"},svg);
+    if(s.at!==undefined){const w=Math.max(60,s.l.length*7.4+18),x=Math.min(W-w/2-4,Math.max(w/2+4,X(idx(s.at))));
+      E("rect",{x:x-w/2,y:y-4,width:w,height:24,rx:12,class:"an-state "+(s.c||"")},g);txt(g,x,y+12,s.l,{"text-anchor":"middle",class:"an-st"});return {g,s}}
+    const f=X(idx(s.f)),t=X(idx(s.t)),y2=y+(s.flat?0:24),col=s.c==="b"?"B":s.c==="x"?"X":s.c==="a"?"A":"";
+    const ex=s.lost?f+(t-f)*0.55:t-(t>f?2:-2),ey=s.lost?y+(y2-y)*0.55:y2;
+    const ln=E("line",{x1:f,y1:y,x2:ex,y2:ey,class:"an-msg "+(s.c||"")+(s.dash?" dash":""),"marker-end":s.lost?"":`url(#ah${col}${uid})`},g);
+    if(s.lost){const k=E("text",{x:ex,y:ey+6,"text-anchor":"middle",class:"an-lost"},g);k.textContent="✕"}
+    const mx=(f+(s.lost?ex:t))/2;txt(g,mx,(y+(s.lost?ey:y2))/2-6,s.l,{"text-anchor":"middle",class:"an-ml "+(s.c||"")});
+    const L=Math.hypot(ex-f,ey-y);if(!s.dash){ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L}
+    return {g,s,ln}});
+  const ctl={k:0,total:items.length,delay:sc.delay,async next(){const it=items[ctl.k++];it.g.classList.add("on");
+    if(it.ln&&!it.s.dash){it.ln.getBoundingClientRect();it.ln.style.transition="stroke-dashoffset .6s ease";it.ln.style.strokeDashoffset=0}
+    cap.innerHTML=`<b>Bước ${ctl.k}.</b> ${fmt(it.s.n||it.s.l)}`;await sleep(350)}};
+  cap.innerHTML=fmt(sc.intro||"Bấm ▶ Chạy để xem từng bước, hoặc ⏭ để đi từng bước một.");
+  return ctl;
+}
+
+/* ---------- 2. biểu đồ thời gian (gantt) ---------- */
+function gantt(stage,sc,cap){
+  const W=760,L=150,R=20,rh=30,rows=sc.rows,Hh=40+rows.length*rh,T=sc.T,sx=(W-L-R)/T;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  rows.forEach((r,i)=>{txt(svg,L-10,30+i*rh+15,r,{"text-anchor":"end",class:"an-rl"});E("line",{x1:L,y1:30+i*rh+rh,x2:W-R,y2:30+i*rh+rh,class:"an-grid"},svg)});
+  for(let t=0;t<=T;t+=sc.tick||1){E("line",{x1:L+t*sx,y1:24,x2:L+t*sx,y2:Hh-6,class:"an-grid"},svg);txt(svg,L+t*sx,18,t+(sc.unit||""),{"text-anchor":"middle",class:"an-tk"})}
+  const bars=sc.bars.map(b=>{const g=E("g",{},svg),y=30+b.r*rh+5;
+    const r=E("rect",{x:L+b.s*sx,y,width:0,height:rh-10,rx:5,class:"an-bar "+b.c},g);
+    const t=txt(g,L+b.s*sx+5,y+14,b.l||"",{class:"an-bl",opacity:0});return {b,r,t}});
+  const head=E("line",{x1:L,y1:24,x2:L,y2:Hh-6,class:"an-head"},svg);
+  const ctl={k:0,total:1,delay:200,async next(){const t0=performance.now(),dur=sc.ms||4200;
+    await new Promise(res=>{const f=now=>{const t=Math.min(T,(now-t0)/dur*T);head.setAttribute("x1",L+t*sx);head.setAttribute("x2",L+t*sx);
+      bars.forEach(o=>{const w=Math.max(0,Math.min(o.b.d,t-o.b.s));o.r.setAttribute("width",w*sx);o.t.setAttribute("opacity",w>=o.b.d*0.6?1:0)});
+      if(t<T)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});ctl.k=1;cap.innerHTML=fmt(sc.done||sc.intro)}};
+  cap.innerHTML=fmt(sc.intro);
+  if(sc.legend){const lg=H("div",{class:"an-leg"},stage);sc.legend.forEach(([c,l])=>H("span",{},lg,`<i class="an-bar ${c}"></i>${l}`))}
+  return ctl;
+}
+
+/* ---------- 3. cửa sổ tắc nghẽn TCP ---------- */
+function cwnd(stage,sc,cap){
+  const W=760,Hh=340,L=50,B=290,R=20,top=20,N=sc.N,maxY=sc.maxY,sx=(W-L-R)/N,sy=(B-top)/maxY,P=(i,v)=>[L+i*sx,B-v*sy];
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  for(let v=0;v<=maxY;v+=4){E("line",{x1:L,y1:B-v*sy,x2:W-R,y2:B-v*sy,class:"an-grid"},svg);txt(svg,L-8,B-v*sy+4,v,{"text-anchor":"end",class:"an-tk"})}
+  for(let i=0;i<=N;i+=2)txt(svg,L+i*sx,B+18,i,{"text-anchor":"middle",class:"an-tk"});
+  txt(svg,W-R,B+34,"RTT →",{"text-anchor":"end",class:"an-tk"});txt(svg,L,top-6,"cwnd (MSS)",{class:"an-tk"});
+  // mô phỏng
+  let c=1,th=sc.th0;const pts=[{i:0,c,th,ph:"ss"}];
+  for(let i=1;i<=N;i++){const prev=pts[i-1];let ev=null;
+    if(sc.lossAt.includes(i)){th=Math.max(2,Math.floor(prev.c/2));c=sc.mode==="tahoe"?1:th;ev=sc.mode==="tahoe"?"timeout":"3 ACK trùng"}
+    else if(prev.c<th)c=Math.min(prev.c*2,th);else c=prev.c+1;
+    pts.push({i,c,th,ph:c<th?"ss":"ca",ev})}
+  const thl=E("polyline",{class:"an-th",points:""},svg),thTxt=txt(svg,0,0,"",{class:"an-thl"});
+  const pl=E("polyline",{class:"an-cw",points:""},svg),dots=E("g",{},svg);
+  const ctl={k:0,total:N,delay:sc.delay||650,async next(){ctl.k++;const sl=pts.slice(0,ctl.k+1);
+    pl.setAttribute("points",sl.map(p=>P(p.i,p.c).join(",")).join(" "));
+    thl.setAttribute("points",sl.map(p=>`${P(p.i,0)[0]},${B-p.th*sy}`).join(" "));
+    const last=sl[sl.length-1];const tx=P(last.i,0)[0];thTxt.setAttribute("x",tx>W-150?tx-6:tx+4);thTxt.setAttribute("text-anchor",tx>W-150?"end":"start");thTxt.setAttribute("y",B-last.th*sy-6);thTxt.textContent=`ssthresh = ${last.th}`;
+    const d=E("circle",{cx:P(last.i,last.c)[0],cy:P(last.i,last.c)[1],r:4.5,class:last.ev?"an-dot ev":"an-dot "+last.ph},dots);
+    if(last.ev)txt(dots,P(last.i,last.c)[0]+8,P(last.i,last.c)[1]+20,"⚡ "+last.ev,{class:"an-evt"});
+    const prev=sl[sl.length-2];
+    cap.innerHTML=last.ev?(sc.mode==="tahoe"?`<b>RTT ${last.i}: timeout!</b> ssthresh = cwnd/2 = ${last.th}, <b>cwnd về 1</b> và slow start lại từ đầu.`:`<b>RTT ${last.i}: nhận 3 ACK trùng.</b> Fast retransmit gói mất; ssthresh = cwnd/2 = ${last.th}, <b>cwnd = ssthresh = ${last.c}</b> rồi tăng cộng tiếp (fast recovery).`)
+      :last.ph==="ss"||prev.c*2===last.c?`<b>RTT ${last.i}: slow start</b>, cwnd ${prev.c} → <b>${last.c}</b> (gấp đôi mỗi RTT, tăng theo 2^n) cho tới khi chạm ssthresh = ${last.th}.`
+      :`<b>RTT ${last.i}: congestion avoidance (AIMD)</b>, cwnd ${prev.c} → <b>${last.c}</b> (cộng thêm 1 MSS mỗi RTT).`;
+  }};
+  cap.innerHTML=fmt(sc.intro);
+  const lg=H("div",{class:"an-leg"},stage);lg.innerHTML=`<span><i class="an-dot-l ss"></i>slow start</span><span><i class="an-dot-l ca"></i>congestion avoidance</span><span><i class="an-dot-l ev"></i>mất gói</span><span><i class="an-th-l"></i>ssthresh</span>`;
+  return ctl;
+}
+
+/* ---------- 4. Dijkstra ---------- */
+function dijkstra(stage,sc,cap){
+  const W=760,Hh=310,svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage);
+  const N=sc.nodes,ids=Object.keys(N),adj={};ids.forEach(i=>adj[i]=[]);
+  const eEl={};sc.edges.forEach(([a,b,w])=>{adj[a].push([b,w]);adj[b].push([a,w]);
+    const l=E("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:"an-edge"},svg);eEl[a+b]=eEl[b+a]=l;
+    const mx=(N[a][0]+N[b][0])/2,my=(N[a][1]+N[b][1])/2;E("circle",{cx:mx,cy:my,r:11,class:"an-wbg"},svg);txt(svg,mx,my+4,w,{"text-anchor":"middle",class:"an-w"})});
+  const nEl={},lab={};ids.forEach(i=>{const g=E("g",{},svg);nEl[i]=E("circle",{cx:N[i][0],cy:N[i][1],r:20,class:"an-node"},g);
+    txt(g,N[i][0],N[i][1]+5,i,{"text-anchor":"middle",class:"an-nl"});lab[i]=txt(g,N[i][0],N[i][1]>(sc.mid||150)?N[i][1]+40:N[i][1]-27,"",{"text-anchor":"middle",class:"an-dl"})});
+  const tbl=H("div",{class:"tw"},stage);
+  // chạy trước để có các bước
+  const d={},pv={},perm=new Set(),steps=[];ids.forEach(i=>d[i]=Infinity);d[sc.src]=0;
+  while(perm.size<ids.length){let u=null;ids.forEach(i=>{if(!perm.has(i)&&(u===null||d[i]<d[u]))u=i});perm.add(u);const upd=[];
+    adj[u].forEach(([v,w])=>{if(!perm.has(v)&&d[u]+w<d[v]){d[v]=d[u]+w;pv[v]=u;upd.push(v)}});
+    steps.push({u,d:{...d},pv:{...pv},perm:new Set(perm),upd})}
+  const show=s=>{ids.forEach(i=>{nEl[i].setAttribute("class","an-node"+(s&&s.perm.has(i)?" perm":"")+(s&&s.u===i?" cur":""));
+      const v=s?s.d[i]:(i===sc.src?0:Infinity);lab[i].textContent=v===Infinity?"∞":v+(s&&s.pv[i]?`(${s.pv[i]})`:"");lab[i].setAttribute("class","an-dl"+(s&&s.upd.includes(i)?" upd":""))});
+    Object.values(eEl).forEach(l=>l.setAttribute("class","an-edge"));
+    if(s)ids.forEach(i=>{if(s.pv[i]&&s.perm.has(i))eEl[i+s.pv[i]].setAttribute("class","an-edge tree");else if(s.pv[i])eEl[i+s.pv[i]].setAttribute("class","an-edge tent")});
+    const k0=ctl.k;tbl.innerHTML=`<table class="an-t"><tr><th>Bước</th><th>Chốt</th>${ids.filter(i=>i!==sc.src).map(i=>`<th>${i}</th>`).join("")}</tr>${steps.map((r,k)=>`<tr class="${k<k0?"":"an-pend"}"><td>${k+1}</td><td><b>${r.u}</b></td>${ids.filter(i=>i!==sc.src).map(i=>{const prm=steps.slice(0,k).some(x=>x.u===i);return `<td class="${r.u===i?"hl":""}">${prm?"✓":r.d[i]===Infinity?"∞":r.d[i]+"("+r.pv[i]+")"}</td>`}).join("")}</tr>`).join("")}</table>`};
+  const ctl={k:0,total:steps.length,delay:1500,async next(){const s=steps[ctl.k++];show(s);
+    cap.innerHTML=`<b>Bước ${ctl.k}:</b> chốt <b>${s.u}</b> (khoảng cách nhỏ nhất trong các nút tạm thời = ${s.d[s.u]}).`+(s.upd.length?` Cập nhật hàng xóm: ${s.upd.map(v=>`${v} = ${s.d[v]} qua ${s.u}`).join(", ")}.`:" Không hàng xóm nào được cải thiện.")+(ctl.k===steps.length?" <b>Xong:</b> các cạnh đậm tạo thành cây đường đi ngắn nhất từ "+sc.src+".":"")}};
+  show(null);cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 5. gói tin chạy trên mạng (datagram / mạch ảo) ---------- */
+function net(stage,sc,cap){
+  const W=760,Hh=260,svg=E("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"an-svg"},stage),N=sc.nodes;
+  sc.edges.forEach(([a,b])=>E("line",{x1:N[a][0],y1:N[a][1],x2:N[b][0],y2:N[b][1],class:"an-edge"},svg));
+  Object.keys(N).forEach(i=>{const h=i.startsWith("H");E(h?"rect":"circle",h?{x:N[i][0]-22,y:N[i][1]-16,width:44,height:32,rx:7,class:"an-node perm"}:{cx:N[i][0],cy:N[i][1],r:18,class:"an-node"},svg);txt(svg,N[i][0],N[i][1]+5,i,{"text-anchor":"middle",class:"an-nl"})});
+  const pk=E("g",{},svg);
+  const ctl={k:0,total:sc.flows.length,delay:300,async next(){const f=sc.flows[ctl.k++];cap.innerHTML=fmt(f.n);
+    const g=E("g",{},pk),c=E("circle",{r:11,class:"an-pk "+(f.c||"")},g),t=txt(g,0,4,f.l,{"text-anchor":"middle",class:"an-pkl"});
+    const path=f.p.map(i=>N[i]);for(let s=0;s<path.length-1;s++){const [a,b]=[path[s],path[s+1]],t0=performance.now();
+      await new Promise(res=>{const fr=now=>{const u=Math.min(1,(now-t0)/520),x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;c.setAttribute("cx",x);c.setAttribute("cy",y);t.setAttribute("x",x);t.setAttribute("y",y+4);u<1?requestAnimationFrame(fr):res()};requestAnimationFrame(fr)});
+      if(f.tags&&f.tags[s])txt(pk,(a[0]+b[0])/2,(a[1]+b[1])/2-14,f.tags[s],{"text-anchor":"middle",class:"an-tag"})}
+    g.setAttribute("opacity",.35)}};
+  cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 6. bảng hiện từng dòng ---------- */
+function steps(stage,sc,cap){
+  const tw=H("div",{class:"tw"},stage),t=H("table",{class:"an-t"},tw);
+  t.innerHTML=`<tr>${sc.cols.map(c=>`<th>${fmt(c)}</th>`).join("")}</tr>`;
+  const trs=sc.rows.map(r=>H("tr",{class:"an-pend"},t,r.cells.map(c=>`<td>${fmt(c)}</td>`).join("")));
+  const ctl={k:0,total:sc.rows.length,delay:1300,async next(){const r=sc.rows[ctl.k];trs[ctl.k++].className="an-new";cap.innerHTML=fmt(r.n)}};
+  cap.innerHTML=fmt(sc.intro);return ctl;
+}
+
+/* ---------- 7. máy tính chia mạng con (tương tác) ---------- */
+function subnet(el){
+  el.innerHTML=`<div class="an-sub"><label>Địa chỉ IP <input class="an-in" value="172.16.45.200" size="16"></label><label>Prefix / <input class="an-in" type="number" min="0" max="32" value="20" style="width:64px"></label></div><div class="an-bits"></div><div class="tw"><table class="an-t an-res"></table></div><div class="an-cap">Gõ địa chỉ và độ dài prefix khác để thử. Phần <b class="nb">mạng</b> giữ nguyên, phần <b class="hb">host</b> bằng 0 cho địa chỉ mạng và bằng 1 cho broadcast.</div>`;
+  const [ip,pf]=el.querySelectorAll("input"),bits=el.querySelector(".an-bits"),res=el.querySelector(".an-res");
+  const toN=s=>{const a=s.trim().split(".").map(Number);if(a.length!==4||a.some(x=>!(x>=0&&x<=255)||!Number.isInteger(x)))return null;return ((a[0]<<24)>>>0)+(a[1]<<16)+(a[2]<<8)+a[3]};
+  const toS=n=>[24,16,8,0].map(s=>(n>>>s)&255).join(".");
+  const row=(n,p,lbl,force)=>{let h=`<div class="an-br"><span class="an-bl2">${lbl}</span>`;for(let i=31;i>=0;i--){const b=force===undefined||31-i<p?(n>>>i)&1:force;h+=`<i class="${31-i<p?"nb":"hb"}">${b}</i>${i%8===0&&i?'<em>.</em>':""}`}return h+`<span class="an-dec">${toS(force===undefined?n:(force?(n|(~(p?(0xFFFFFFFF<<(32-p))>>>0:0))>>>0):(n&(p?(0xFFFFFFFF<<(32-p))>>>0:0))>>>0))}</span></div>`};
+  function upd(){const n=toN(ip.value),p=+pf.value;if(n===null||!(p>=0&&p<=32)){bits.innerHTML="<i>Địa chỉ hoặc prefix không hợp lệ.</i>";res.innerHTML="";return}
+    const m=p?(0xFFFFFFFF<<(32-p))>>>0:0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,cnt=2**(32-p);
+    bits.innerHTML=row(n,p,"IP")+row(m,32,"Mask")+row(n,p,"Mạng",0)+row(n,p,"Broadcast",1);
+    const o=24-8*Math.floor((p-1)/8);const blk=p%8?256-((m>>>(24-8*Math.floor(p/8)))&255):null;
+    res.innerHTML=`<tr><th>Mask</th><td>${toS(m)}</td><th>Số địa chỉ</th><td>2^${32-p} = ${cnt.toLocaleString("vi-VN")}</td></tr><tr><th>Địa chỉ mạng</th><td>${toS(net)}/${p}</td><th>Host dùng được</th><td>${p>=31?"(đặc biệt /31, /32)":(cnt-2).toLocaleString("vi-VN")}</td></tr><tr><th>Broadcast</th><td>${toS(bc)}</td><th>Dải host</th><td>${p>=31?"–":toS(net+1)+" → "+toS(bc-1)}</td></tr>`+(blk?`<tr><th>Nhẩm nhanh</th><td colspan="3">octet thứ ${Math.floor(p/8)+1} của mask = ${256-blk} → block = 256 − ${256-blk} = <b>${blk}</b></td></tr>`:"")}
+  ip.oninput=pf.oninput=upd;upd();
+}
+
+let uid=0;
+window.ANIM_INIT=function(DEF){document.querySelectorAll(".anim[data-anim]").forEach(el=>{uid++;const id=el.dataset.anim,cfg=DEF[id];const box=H("div",{class:"an-body"},el);
+  if(!cfg){box.textContent="(thiếu hoạt họa "+id+")";return}
+  if(cfg.type==="subnet")return subnet(box);
+  shell(box,cfg,{seq,gantt,cwnd,dijkstra,net,steps}[cfg.type])})};
+})();
+
+/* Dữ liệu các hoạt họa. type: seq | gantt | cwnd | dijkstra | net | steps | subnet */
+const ANIMS={
+/* ======================= TẦNG MẠNG ======================= */
+"datagram-vc":{type:"net",scen:[
+ {name:"Mạng datagram",intro:"Mỗi gói mang **địa chỉ đích đầy đủ** và được định tuyến **độc lập**. Bấm ▶ để gửi 4 gói từ H1 tới H2.",
+  nodes:{H1:[50,130],A:[170,130],B:[310,50],C:[310,210],D:[460,50],E:[460,210],F:[600,130],H2:[715,130]},
+  edges:[["H1","A"],["A","B"],["A","C"],["B","D"],["C","E"],["D","F"],["E","F"],["B","E"],["F","H2"]],
+  flows:[{l:"1",p:["H1","A","B","D","F","H2"],n:"Gói 1: A tra bảng **đích H2 → B**, đi qua B, D, F."},
+   {l:"2",p:["H1","A","B","D","F","H2"],n:"Gói 2 đi cùng đường vì bảng của A chưa đổi."},
+   {l:"3",p:["H1","A","B","D","F","H2"],n:"Gói 3 cũng vậy."},
+   {l:"4",c:"b",p:["H1","A","C","E","F","H2"],n:"Trước gói 4, thuật toán định tuyến cập nhật bảng của A thành **H2 → C**. Gói 4 đi đường khác, có thể đến **sai thứ tự**. Router không lưu gì về \"kết nối\"."}]},
+ {name:"Mạng mạch ảo",intro:"Trước khi gửi, lập **mạch ảo** H1 → A → C → E → F → H2. Mỗi gói chỉ mang **số VC ngắn**, router tra (cổng vào, VC vào) → (cổng ra, VC ra).",
+  nodes:{H1:[50,130],A:[170,130],B:[310,50],C:[310,210],D:[460,50],E:[460,210],F:[600,130],H2:[715,130]},
+  edges:[["H1","A"],["A","B"],["A","C"],["B","D"],["C","E"],["D","F"],["E","F"],["B","E"],["F","H2"]],
+  flows:[{l:"⚙",c:"b",p:["H1","A","C","E","F","H2"],tags:["VC 1","VC 1","VC 2","VC 2","VC 1"],n:"Pha **thiết lập**: mỗi router ghi một mục cho mạch này. Nhãn chỉ có nghĩa trên từng link nên có thể **đổi nhãn** (C đổi VC 1 thành VC 2 vì link C–E đã có mạch khác dùng VC 1)."},
+   {l:"1",p:["H1","A","C","E","F","H2"],n:"Gói 1 đi đúng đường đã lập."},
+   {l:"2",p:["H1","A","C","E","F","H2"],n:"Gói 2 cũng vậy: mọi gói đi cùng một đường nên **đến đúng thứ tự**."},
+   {l:"3",p:["H1","A","C","E","F","H2"],n:"Nếu router C hỏng, **mọi mạch ảo qua C bị hủy** và phải lập lại. Mạng datagram chỉ mất các gói đang nằm ở C."}]}]},
+
+"dijkstra":{type:"dijkstra",src:"A",intro:"Đồ thị trong ví dụ. Nhãn trên mỗi nút là **khoảng cách (nút trước)**; nút viền đậm là đã **chốt**. Bấm ▶ để chạy Dijkstra từ A.",
+ nodes:{A:[90,150],B:[280,60],C:[480,60],D:[280,240],E:[480,240],F:[670,150]},
+ edges:[["A","B",2],["A","C",5],["A","D",1],["B","C",3],["B","D",2],["C","D",3],["C","E",1],["C","F",5],["D","E",1],["E","F",2]]},
+
+"count-inf":{type:"steps",intro:"Chuỗi A–B–C–D–E, mỗi cạnh trễ 1. Bảng là khoảng cách tới **A** mà B, C, D, E đang giữ. Bấm ▶ rồi xem chuyện gì xảy ra khi A sập.",
+ cols:["Lần trao đổi","B","C","D","E"],rows:[
+ {cells:["Ban đầu (A sống)","1","2","3","4"],n:"Mọi router đã hội tụ: khoảng cách tới A là 1, 2, 3, 4."},
+ {cells:["A sập","**?**","2","3","4"],n:"B không còn nghe A. Nhưng C đang quảng bá \"tôi tới A mất 2\", nên B nghĩ đi qua C được."},
+ {cells:["Sau lần 1","**3**","2","3","4"],n:"B chọn 2 + 1 = 3 qua C. B **không biết** đường của C lại đi qua chính B!"},
+ {cells:["Sau lần 2","3","**4**","3","4"],n:"C thấy hai hàng xóm B, D đều báo 3, nên chọn 3 + 1 = 4."},
+ {cells:["Sau lần 3","**5**","4","**5**","4"],n:"B và D thấy C báo 4 nên lên 5."},
+ {cells:["Sau lần 4","5","**6**","5","**6**"],n:"Tin xấu lan rất chậm: mỗi lần trao đổi chỉ tăng thêm 1."},
+ {cells:["…","∞","∞","∞","∞"],n:"Cứ thế tới khi chạm giá trị \"vô cùng\" quy ước. Đó là **count-to-infinity**. Link state không bị vì mọi router thấy toàn bộ topo."}]},
+
+"subnet":{type:"subnet"},
+
+"fragment":{type:"gantt",rows:["Gói gốc","Mảnh 1","Mảnh 2","Mảnh 3"],T:4000,tick:500,unit:"",ms:3500,
+ intro:"Gói 4000 byte (20 header + 3980 dữ liệu) đi qua link MTU 1500. Trục ngang là **vị trí byte trong phần dữ liệu**. Mỗi mảnh mang tối đa 1480 byte (bội của 8).",
+ done:"Offset ghi theo **đơn vị 8 byte**: 0, 1480/8 = **185**, 2960/8 = **370**. MF = 1 ở mảnh 1 và 2, MF = 0 ở mảnh cuối. Ba mảnh có **cùng Identification** và được ghép ở **máy đích**.",
+ bars:[{r:0,s:0,d:3980,c:"req",l:"3980 B dữ liệu"},{r:1,s:0,d:1480,c:"tcp",l:"offset 0 · MF=1"},{r:2,s:1480,d:1480,c:"tls",l:"offset 185 · MF=1"},{r:3,s:2960,d:1020,c:"resp",l:"offset 370 · MF=0"}]},
+
+"arp":{type:"seq",scen:[
+ {name:"Cùng mạng",actors:["H1 (192.168.1.10)","Switch","H2 (192.168.1.20)"],intro:"H1 muốn gửi gói IP tới H2 cùng subnet, ARP cache rỗng.",
+  steps:[{f:"H1 (192.168.1.10)",t:"Switch",l:"ARP Request (broadcast)",c:"b",n:"H1 hỏi \"**Ai có 192.168.1.20?**\". MAC đích ff:ff:ff:ff:ff:ff vì chưa biết ai giữ IP này."},
+   {f:"Switch",t:"H2 (192.168.1.20)",l:"flood tới mọi cổng",c:"b",n:"Switch flood khung broadcast ra mọi cổng; mọi máy trong LAN đều nhận."},
+   {f:"H2 (192.168.1.20)",t:"H1 (192.168.1.10)",l:"ARP Reply (unicast): MAC = 22:22…",c:"a",n:"Chỉ H2 trả lời, gửi **unicast** về H1 kèm MAC của mình."},
+   {at:"H1 (192.168.1.10)",l:"lưu ARP cache",n:"H1 lưu ánh xạ 192.168.1.20 ↔ 22:22… vào cache (có thời hạn)."},
+   {f:"H1 (192.168.1.10)",t:"H2 (192.168.1.20)",l:"Khung: MAC đích 22:22…, IP đích .20",n:"Giờ H1 đóng khung Ethernet với MAC đích của H2 và gửi gói IP."}]},
+ {name:"Khác mạng",actors:["H1","Router (gateway)","Máy đích 8.8.8.8"],intro:"H1 (192.168.1.10/24) gửi tới 8.8.8.8, nằm ngoài subnet.",
+  steps:[{at:"H1",l:"8.8.8.8 khác subnet",n:"H1 AND địa chỉ đích với mask: khác NetID, nên phải gửi qua **default gateway** 192.168.1.1."},
+   {f:"H1",t:"Router (gateway)",l:"ARP: ai có 192.168.1.1?",c:"b",n:"ARP hỏi **MAC của gateway**, không hỏi MAC của 8.8.8.8 (ARP chỉ dùng trong LAN)."},
+   {f:"Router (gateway)",t:"H1",l:"ARP Reply: MAC router",c:"a",n:"Router trả MAC của cổng LAN."},
+   {f:"H1",t:"Router (gateway)",l:"MAC đích = router, IP đích = 8.8.8.8",n:"🔑 **IP đích là máy đích, nhưng MAC đích ở hop đầu là router.**"},
+   {f:"Router (gateway)",t:"Máy đích 8.8.8.8",l:"khung mới: MAC đổi, IP giữ nguyên",n:"Router bỏ khung cũ, đóng khung mới cho link tiếp theo. MAC đổi ở **mỗi hop**, IP nguồn và đích **giữ nguyên**."}]}]},
+
+"dhcp":{type:"seq",actors:["Máy mới (chưa có IP)","DHCP server"],intro:"Máy vừa cắm mạng, chưa có IP. Bốn bước **DORA**.",
+ steps:[{f:"Máy mới (chưa có IP)",t:"DHCP server",l:"DISCOVER (broadcast, IP nguồn 0.0.0.0)",c:"b",n:"**Discover**: máy chưa có IP nên dùng 0.0.0.0 làm nguồn, gửi broadcast 255.255.255.255."},
+  {f:"DHCP server",t:"Máy mới (chưa có IP)",l:"OFFER: 192.168.1.57, lease 24h",c:"a",n:"**Offer**: server đề nghị một IP kèm mask, gateway, DNS, thời hạn lease."},
+  {f:"Máy mới (chưa có IP)",t:"DHCP server",l:"REQUEST: xin 192.168.1.57",c:"b",n:"**Request**: máy chọn offer (có thể nhận nhiều offer từ nhiều server) và xin chính thức."},
+  {f:"DHCP server",t:"Máy mới (chưa có IP)",l:"ACK: đồng ý",c:"a",n:"**ACK**: server xác nhận. Máy dùng IP này tới khi hết lease, trước đó phải **gia hạn**."}]},
+
+"traceroute":{type:"seq",actors:["Máy nguồn","R1","R2","Đích"],intro:"traceroute gửi gói với TTL tăng dần. Mỗi router giảm TTL đi 1; về 0 thì bỏ gói và báo **ICMP Time Exceeded**.",
+ steps:[{f:"Máy nguồn",t:"R1",l:"TTL = 1",n:"Gói đầu có TTL = 1."},{f:"R1",t:"Máy nguồn",l:"ICMP Time Exceeded",c:"b",n:"R1 giảm TTL về 0, bỏ gói, gửi Time Exceeded. Máy nguồn biết **hop 1 = R1** và RTT tới đó."},
+  {f:"Máy nguồn",t:"R2",l:"TTL = 2 (qua R1)",n:"Gói thứ hai TTL = 2: qua R1 còn 1, tới R2 thì về 0."},{f:"R2",t:"Máy nguồn",l:"ICMP Time Exceeded",c:"b",n:"Biết **hop 2 = R2**."},
+  {f:"Máy nguồn",t:"Đích",l:"TTL = 3",n:"TTL = 3 đủ để tới đích."},{f:"Đích",t:"Máy nguồn",l:"trả lời (Echo Reply / Port Unreachable)",c:"a",n:"Đích trả lời, traceroute dừng. Đã lần ra toàn bộ đường đi."}]},
+
+/* ======================= TẦNG VẬN CHUYỂN ======================= */
+"socket":{type:"seq",actors:["Client","Server"],intro:"Thứ tự lời gọi Berkeley socket cho một kết nối TCP.",
+ steps:[{at:"Server",l:"SOCKET → BIND(:8080)",n:"Server tạo socket và gắn địa chỉ cục bộ, port 8080."},{at:"Server",l:"LISTEN",n:"LISTEN chỉ báo sẵn sàng và tạo hàng đợi, **không chặn**."},
+  {at:"Server",l:"ACCEPT (chặn chờ)",c:"b",n:"ACCEPT mới **chặn chờ** tới khi có kết nối đến."},{at:"Client",l:"SOCKET",n:"Client tạo socket; thường **không cần BIND**, hệ điều hành tự gán port tạm."},
+  {f:"Client",t:"Server",l:"CONNECT (bắt tay 3 bước)",c:"a",n:"CONNECT chủ động thiết lập kết nối. ACCEPT ở server trả về một socket mới cho kết nối này."},
+  {f:"Client",t:"Server",l:"SEND \"report.pdf\"",n:"Hai bên SEND / RECEIVE."},{f:"Server",t:"Client",l:"SEND nội dung file",n:"Server đọc file và gửi."},
+  {f:"Client",t:"Server",l:"CLOSE",c:"b",n:"Đóng kết nối. Server quay lại ACCEPT chờ client khác."}]},
+
+"handshake-cases":{type:"seq",scen:[
+ {name:"(a) Bình thường",actors:["Host 1 (A)","Host 2 (B)"],intro:"Bắt tay ba bước tổng quát (chưa phải TCP).",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR (seq = x)",c:"a",n:"A gửi CONNECTION REQUEST với số thứ tự x."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B xác nhận x và **đề xuất số y của riêng nó**."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"DATA (seq = x, ack = y)",c:"a",n:"A xác nhận y, chứng tỏ A đã nhận được phản hồi **hiện tại** của B."},{at:"Host 2 (B)",l:"✔ thiết lập",c:"ok",n:"B thấy ack = y đúng với số nó vừa chọn: kết nối được thiết lập."}]},
+ {name:"(b) CR cũ xuất hiện",actors:["Host 1 (A)","Host 2 (B)"],intro:"Một CONNECTION REQUEST cũ (từ kết nối đã kết thúc) bỗng đến B.",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR cũ (seq = x)",c:"x",dash:true,n:"CR cũ bị kẹt trong mạng, giờ mới tới B. B không thể tự biết nó cũ."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B vẫn phản hồi bình thường và đề xuất y."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"REJECT (ack = y)",c:"x",n:"A **không hề** yêu cầu kết nối nào, nên từ chối."},{at:"Host 2 (B)",l:"✘ không thiết lập",c:"bad",n:"B biết mình bị lừa bởi gói cũ và hủy. Không có giao dịch trùng."}]},
+ {name:"(c) CR cũ và ACK cũ",actors:["Host 1 (A)","Host 2 (B)"],intro:"Cả CR cũ lẫn một ACK cũ đều xuất hiện.",
+  steps:[{f:"Host 1 (A)",t:"Host 2 (B)",l:"CR cũ (seq = x)",c:"x",dash:true,n:"CR cũ tới B."},
+   {f:"Host 2 (B)",t:"Host 1 (A)",l:"ACK (seq = y, ack = x)",c:"b",n:"B đề xuất số **mới** y."},
+   {f:"Host 1 (A)",t:"Host 2 (B)",l:"DATA cũ (seq = x, ack = z)",c:"x",dash:true,n:"Một DATA/ACK cũ đến, nhưng nó xác nhận **z**, không phải y."},
+   {at:"Host 2 (B)",l:"✘ z ≠ y: bỏ",c:"bad",n:"🔑 Thông điệp cũ **không thể biết trước** số y mới do B chọn. B phát hiện và không thiết lập."}]}]},
+
+"release":{type:"seq",scen:[
+ {name:"(a) Bình thường",actors:["Host 1","Host 2"],intro:"Giải phóng kết nối bằng DR và timer.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR + bật timer",c:"b",n:"Host 1 gửi Disconnection Request và bật timer."},{f:"Host 2",t:"Host 1",l:"DR + bật timer",c:"b",n:"Host 2 gửi DR phản hồi và bật timer."},
+   {f:"Host 1",t:"Host 2",l:"ACK",c:"a",n:"Host 1 gửi ACK rồi **giải phóng**."},{at:"Host 2",l:"giải phóng",c:"ok",n:"Host 2 nhận ACK và giải phóng."}]},
+ {name:"(b) Mất ACK cuối",actors:["Host 1","Host 2"],intro:"ACK cuối bị mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR",c:"b",n:"Host 1 gửi DR."},{f:"Host 2",t:"Host 1",l:"DR + bật timer",c:"b",n:"Host 2 trả DR, bật timer."},
+   {f:"Host 1",t:"Host 2",l:"ACK",c:"a",lost:true,n:"Host 1 gửi ACK và giải phóng, nhưng ACK **bị mất**."},{at:"Host 2",l:"⏱ timeout → tự giải phóng",c:"ok",n:"Timer của Host 2 hết hạn nên nó **tự giải phóng**."}]},
+ {name:"(c) Mất DR phản hồi",actors:["Host 1","Host 2"],intro:"DR phản hồi của Host 2 bị mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR + bật timer",c:"b",n:"Host 1 gửi DR."},{f:"Host 2",t:"Host 1",l:"DR",c:"b",lost:true,n:"DR phản hồi **bị mất**. Host 1 chưa thể hoàn tất."},
+   {at:"Host 1",l:"⏱ timeout → gửi lại DR",n:"Timer của **Host 1** hết hạn nên Host 1 gửi lại DR."},{f:"Host 1",t:"Host 2",l:"DR (gửi lại)",c:"b",n:"Lần này..."},
+   {f:"Host 2",t:"Host 1",l:"DR",c:"b",n:"...DR phản hồi tới nơi."},{f:"Host 1",t:"Host 2",l:"ACK",c:"a",n:"Hoàn tất như trường hợp bình thường."}]},
+ {name:"(d) Kết nối nửa mở",actors:["Host 1","Host 2"],intro:"Mọi DR gửi lại đều mất.",
+  steps:[{f:"Host 1",t:"Host 2",l:"DR",c:"b",lost:true,n:"DR mất."},{f:"Host 1",t:"Host 2",l:"DR (lần 2)",c:"b",lost:true,n:"Gửi lại, lại mất."},{f:"Host 1",t:"Host 2",l:"DR (lần N)",c:"b",lost:true,n:"Sau N lần..."},
+   {at:"Host 1",l:"bỏ cuộc, giải phóng",c:"ok",n:"Host 1 bỏ cuộc và giải phóng."},{at:"Host 2",l:"vẫn tưởng còn kết nối",c:"bad",n:"Host 2 không biết gì: **half-open connection**. Cách chữa: tự ngắt nếu lâu không nhận segment nào."}]}]},
+
+"cum-ack":{type:"seq",scen:[
+ {name:"ACK tích lũy",actors:["Bên gửi","Bên nhận"],gap:40,intro:"4 segment 100 byte, bắt đầu SEQ = 1000. Segment thứ 2 bị mất.",
+  steps:[{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1000 (1000–1099)",c:"a",n:"Segment 1 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100",c:"b",n:"ACK là **byte tiếp theo mong đợi** = 1100, không phải 1099."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1100 (1100–1199)",c:"a",lost:true,n:"Segment 2 **bị mất**."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1200",c:"a",n:"Segment 3 tới, nhưng còn thiếu 1100–1199."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100 (trùng)",c:"b",n:"ACK **không vượt qua chỗ mất**: vẫn 1100."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1300",c:"a",n:"Segment 4 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100 (trùng)",c:"b",n:"Vẫn 1100. Bên gửi chỉ biết 1100 bị thiếu, **không biết** 1200–1399 đã tới."},
+   {f:"Bên gửi",t:"Bên nhận",l:"gửi lại SEQ 1100",c:"a",n:"Truyền lại segment 2."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1400",c:"b",n:"Giờ đã đủ 1000–1399 liên tục nên ACK nhảy lên **1400**."}]},
+ {name:"Có SACK",actors:["Bên gửi","Bên nhận"],gap:40,intro:"Cùng tình huống nhưng hai bên thương lượng dùng option **SACK**.",
+  steps:[{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1000",c:"a",n:"Segment 1 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100",c:"b",n:"ACK = 1100."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1100",c:"a",lost:true,n:"Segment 2 mất."},{f:"Bên gửi",t:"Bên nhận",l:"SEQ 1200",c:"a",n:"Segment 3 tới."},
+   {f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100, SACK [1200,1300)",c:"b",n:"ACK tích lũy vẫn 1100, nhưng SACK báo thêm **đã có 1200–1299**."},
+   {f:"Bên gửi",t:"Bên nhận",l:"SEQ 1300",c:"a",n:"Segment 4 tới."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1100, SACK [1200,1400)",c:"b",n:"Bên gửi biết chính xác chỉ thiếu 1100–1199."},
+   {f:"Bên gửi",t:"Bên nhận",l:"chỉ gửi lại SEQ 1100",c:"a",n:"**Truyền lại có chọn lọc**, không gửi lại 1200–1399, tiết kiệm băng thông."},{f:"Bên nhận",t:"Bên gửi",l:"ACK = 1400",c:"b",n:"Xong."}]}]},
+
+"rpc":{type:"seq",actors:["Client","Client stub","Server stub","Server"],intro:"Gọi `ip = get_IP_address(\"www.google.com\")` như hàm cục bộ, nhưng thực ra chạy ở máy khác.",
+ steps:[{f:"Client",t:"Client stub",l:"gọi hàm như thường",flat:true,n:"Client gọi client stub, giống gọi một hàm cục bộ."},
+  {at:"Client stub",l:"marshaling",c:"b",n:"Stub **đóng gói tham số** thành thông điệp (marshaling)."},
+  {f:"Client stub",t:"Server stub",l:"thông điệp qua mạng (UDP/TCP)",c:"a",n:"Hệ điều hành gửi thông điệp qua mạng. Trên UDP, RPC tự lo **timeout, gửi lại, request ID**."},
+  {at:"Server stub",l:"unmarshaling",c:"b",n:"Server stub **giải đóng gói** tham số."},
+  {f:"Server stub",t:"Server",l:"gọi thủ tục thật",flat:true,n:"Server stub gọi thủ tục thật trên server."},
+  {f:"Server",t:"Server stub",l:"kết quả",flat:true,n:"Thủ tục trả kết quả."},{f:"Server stub",t:"Client stub",l:"thông điệp kết quả",c:"a",n:"Kết quả được đóng gói và gửi ngược lại."},
+  {f:"Client stub",t:"Client",l:"return ip",flat:true,n:"Client nhận kết quả như một lời gọi hàm bình thường. Lưu ý: **con trỏ, biến toàn cục** không truyền được theo cách này."}]},
+
+"tcp-handshake":{type:"seq",actors:["Client","Server"],intro:"Bắt tay ba bước của TCP. Client chọn ISN = 1000, server chọn ISN = 5000.",
+ steps:[{at:"Server",l:"LISTEN",n:"Server đã LISTEN và ACCEPT, chờ kết nối."},{at:"Client",l:"CLOSED → SYN_SENT",n:"Client gọi CONNECT."},
+  {f:"Client",t:"Server",l:"SYN, seq = 1000",c:"a",n:"**SYN = 1, ACK = 0**: yêu cầu kết nối. seq = ISN của client."},
+  {at:"Server",l:"SYN_RCVD",c:"b",n:"Server ghi nhận yêu cầu (đây là chỗ SYN flood khai thác: giữ trạng thái nửa vời)."},
+  {f:"Server",t:"Client",l:"SYN+ACK, seq = 5000, ack = 1001",c:"b",n:"**SYN = 1, ACK = 1**: chấp nhận. ack = 1000 + 1 vì **SYN tiêu thụ 1 số thứ tự**. Server cũng gửi ISN riêng 5000."},
+  {at:"Client",l:"ESTABLISHED",c:"ok",n:"Client nhận SYN+ACK hợp lệ."},
+  {f:"Client",t:"Server",l:"ACK, seq = 1001, ack = 5001",c:"a",n:"Client xác nhận SYN của server: ack = 5000 + 1. Gói này có thể **kèm dữ liệu** luôn."},
+  {at:"Server",l:"ESTABLISHED",c:"ok",n:"Kết nối thiết lập. Byte dữ liệu đầu tiên của client có số **1001**."},
+  {f:"Client",t:"Server",l:"DATA seq = 1001 (100 byte)",c:"a",n:"Client gửi 100 byte: 1001–1100."},{f:"Server",t:"Client",l:"ACK = 1101",c:"b",n:"Server báo đã nhận tới 1100, mong byte **1101**."}]},
+
+"tcp-close":{type:"seq",actors:["Client","Server"],intro:"Đóng kết nối TCP: mỗi chiều đóng riêng bằng FIN (half-close).",
+ steps:[{f:"Client",t:"Server",l:"FIN, seq = u",c:"b",n:"Client hết dữ liệu để gửi: gửi **FIN**. Client sang FIN_WAIT_1."},
+  {f:"Server",t:"Client",l:"ACK, ack = u+1",c:"a",n:"Server xác nhận (FIN cũng **tiêu thụ 1 số thứ tự**). Client sang FIN_WAIT_2, server sang CLOSE_WAIT."},
+  {f:"Server",t:"Client",l:"DATA (vẫn gửi tiếp được)",n:"🔑 **Half-close**: chiều client → server đã đóng, nhưng server **vẫn gửi** dữ liệu còn lại cho client."},
+  {f:"Server",t:"Client",l:"FIN, seq = v",c:"b",n:"Server gửi xong thì gửi FIN của mình, sang LAST_ACK."},
+  {f:"Client",t:"Server",l:"ACK, ack = v+1",c:"a",n:"Client xác nhận, sang **TIME_WAIT**."},
+  {at:"Client",l:"TIME_WAIT (chờ 2×MSL)",n:"Chờ đủ lâu để gói cũ biến mất và kịp gửi lại ACK nếu ACK cuối bị mất."},{at:"Server",l:"CLOSED",c:"ok",n:"Server đóng. Tổng cộng **4 segment**; nếu server gộp ACK + FIN thì còn 3."}]},
+
+"cwnd":{type:"cwnd",scen:[
+ {name:"Timeout (Tahoe)",mode:"tahoe",N:20,maxY:24,th0:16,lossAt:[9],intro:"cwnd bắt đầu 1 MSS, ssthresh = 16. Mất gói (timeout) xảy ra ở RTT 9. Bấm ▶."},
+ {name:"3 ACK trùng (Reno)",mode:"reno",N:20,maxY:24,th0:16,lossAt:[9,16],intro:"Cùng điều kiện, nhưng mất gói được phát hiện qua **3 ACK trùng** ở RTT 9 và RTT 16. Bấm ▶."}]},
+
+/* ======================= TẦNG ỨNG DỤNG ======================= */
+"dns-resolve":{type:"seq",scen:[
+ {name:"Cache trống",actors:["flits (stub)","Local resolver","Root","edu server","uchicago NS","cs.uchicago NS"],gap:38,delay:950,
+  intro:"Máy flits.cs.vu.nl tra **noise.cs.uchicago.edu**, cache của local resolver trống.",
+  steps:[{f:"flits (stub)",t:"Local resolver",l:"1. noise.cs.uchicago.edu?",c:"a",n:"**Đệ quy**: stub hỏi rồi chờ câu trả lời cuối cùng."},
+   {f:"Local resolver",t:"Root",l:"2. hỏi",c:"b",n:"Từ đây là **truy vấn lặp**: local resolver tự đi hỏi từng cấp."},{f:"Root",t:"Local resolver",l:"3. hỏi edu",n:"Root chỉ chỉ đường: \"hỏi server của .edu\"."},
+   {f:"Local resolver",t:"edu server",l:"4. hỏi",c:"b",n:"Hỏi server của TLD edu."},{f:"edu server",t:"Local resolver",l:"5. hỏi uchicago",n:"\"Hỏi name server của uchicago.edu\"."},
+   {f:"Local resolver",t:"uchicago NS",l:"6. hỏi",c:"b",n:"Hỏi name server của uchicago.edu."},{f:"uchicago NS",t:"Local resolver",l:"7. hỏi cs",n:"cs.uchicago.edu là **vùng riêng** nên phải hỏi tiếp. (Nếu là eng.uchicago.edu thì có đáp án ngay ở bước này.)"},
+   {f:"Local resolver",t:"cs.uchicago NS",l:"8. hỏi",c:"b",n:"Hỏi authoritative server của cs.uchicago.edu."},{f:"cs.uchicago NS",t:"Local resolver",l:"9. A = IP của noise",c:"a",n:"Câu trả lời **có thẩm quyền**."},
+   {f:"Local resolver",t:"flits (stub)",l:"10. IP của noise",c:"a",n:"Trả về cho stub. **Mọi câu trả lời ở các bước trên đều được cache** (theo TTL)."}]},
+ {name:"Đã có cache",actors:["flits (stub)","Local resolver","Root","edu server","uchicago NS","cs.uchicago NS"],gap:38,
+  intro:"Một lúc sau, máy khác ở cs.vu.nl tra **robot.cs.uchicago.edu**. Local resolver đã cache NS của cs.uchicago.edu.",
+  steps:[{f:"flits (stub)",t:"Local resolver",l:"robot.cs.uchicago.edu?",c:"a",n:"Stub hỏi như cũ."},
+   {at:"Local resolver",l:"cache: NS của cs.uchicago.edu",c:"ok",n:"Đã có NS của vùng cs.uchicago.edu trong cache (câu trả lời một phần cũng được cache)."},
+   {f:"Local resolver",t:"cs.uchicago NS",l:"hỏi thẳng",c:"b",n:"Bỏ qua root, edu, uchicago: **hỏi thẳng bước 8**."},{f:"cs.uchicago NS",t:"Local resolver",l:"A = IP của robot",c:"a",n:"Trả lời."},
+   {f:"Local resolver",t:"flits (stub)",l:"IP của robot",c:"a",n:"Chỉ 4 thông điệp thay vì 10. Root và TLD đỡ tải. Đi từ root chỉ là trường hợp xấu nhất."}]}]},
+
+"page-load":{type:"gantt",rows:["DNS","TCP","TLS","HTTP: index.html","ảnh logo.png","script (server khác)","Render"],T:10,unit:"",tick:1,ms:5000,
+ intro:"Click `https://fcc.gov/` lần đầu. Trục ngang là thời gian (đơn vị tương đối). Bấm ▶.",
+ done:"Thứ tự: **DNS → TCP (port 443) → TLS → HTTP request/response**. HTML tham chiếu thêm object nên browser **lặp lại quy trình** (object ở server khác cần DNS + TCP + TLS riêng). Fetch và render **xen kẽ**: trang bắt đầu hiện trước khi tải xong mọi thứ.",
+ legend:[["dns","DNS"],["tcp","TCP"],["tls","TLS"],["req","request / chờ"],["resp","tải nội dung"],["rend","render"]],
+ bars:[{r:0,s:0,d:1,c:"dns",l:"tra IP"},{r:1,s:1,d:1,c:"tcp",l:"SYN…"},{r:2,s:2,d:1.4,c:"tls",l:"bắt tay"},{r:3,s:3.4,d:0.8,c:"req",l:"GET /"},{r:3,s:4.2,d:1,c:"resp",l:"HTML"},
+  {r:4,s:5.2,d:0.6,c:"req",l:"GET"},{r:4,s:5.8,d:1.6,c:"resp",l:"tải ảnh"},{r:5,s:5.2,d:0.7,c:"dns"},{r:5,s:5.9,d:0.7,c:"tcp"},{r:5,s:6.6,d:1,c:"tls"},{r:5,s:7.6,d:0.6,c:"req"},{r:5,s:8.2,d:1,c:"resp",l:"JS"},
+  {r:6,s:4.6,d:5.4,c:"rend",l:"render dần (xen kẽ với tải)"}]},
+
+"http-cache":{type:"seq",scen:[
+ {name:"1. Bản cache còn fresh",actors:["Browser","Cache của browser","Server"],intro:"logo.png đã có trong cache, nhận lúc trước với `Cache-Control: max-age=3600`.",
+  steps:[{f:"Browser",t:"Cache của browser",l:"cần logo.png",flat:true,n:"Trang cần logo.png."},{at:"Cache của browser",l:"còn hạn (max-age)",c:"ok",n:"Bản cache chưa quá 3600 giây nên vẫn **fresh**."},
+   {f:"Cache của browser",t:"Browser",l:"dùng ngay",flat:true,c:"a",n:"**Không liên lạc server.** Nhanh nhất."}]},
+ {name:"2. Conditional GET → 304",actors:["Browser","Cache của browser","Server"],intro:"Bản cache đã hết hạn, nhưng có thể nội dung chưa đổi. Bản cũ có `ETag: \"v7\"`.",
+  steps:[{at:"Cache của browser",l:"hết hạn, không chắc còn đúng",c:"bad",n:"Không biết còn hợp lệ không."},
+   {f:"Browser",t:"Server",l:"GET logo.png, If-None-Match: \"v7\"",c:"a",n:"Hỏi có điều kiện (cũng có thể dùng If-Modified-Since với Last-Modified)."},
+   {f:"Server",t:"Browser",l:"304 Not Modified (không có body)",c:"b",n:"Chưa đổi: server trả **304, không gửi lại nội dung**."},{at:"Browser",l:"dùng bản cache, gia hạn",c:"ok",n:"Tiết kiệm băng thông, chỉ tốn một vòng hỏi đáp."}]},
+ {name:"3. Đã đổi → 200",actors:["Browser","Cache của browser","Server"],intro:"Logo vừa được thiết kế lại, ETag mới là \"v8\".",
+  steps:[{f:"Browser",t:"Server",l:"GET logo.png, If-None-Match: \"v7\"",c:"a",n:"Hỏi có điều kiện như trên."},
+   {f:"Server",t:"Browser",l:"200 OK, ETag \"v8\" + nội dung mới",c:"b",n:"ETag khác nên server trả **200 kèm nội dung mới**."},{f:"Browser",t:"Cache của browser",l:"cập nhật cache",flat:true,n:"Browser lưu bản mới vào cache."}]}]},
+
+"http-versions":{type:"gantt",scen:[
+ {name:"HTTP/1.0",rows:["Kết nối 1","Kết nối 2","Kết nối 3"],T:12,tick:1,ms:5000,intro:"Tải 3 object. HTTP/1.0: **mỗi request một kết nối TCP**, mở rồi đóng.",
+  done:"Mỗi object tốn thêm một lần bắt tay TCP và lại bắt đầu **slow start** từ đầu. Tổng ≈ 12 đơn vị.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"],["lost","mất gói / chờ"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:1,c:"req",l:"GET 1"},{r:0,s:2,d:2,c:"resp",l:"obj 1"},{r:1,s:4,d:1,c:"tcp",l:"TCP"},{r:1,s:5,d:1,c:"req",l:"GET 2"},{r:1,s:6,d:2,c:"resp",l:"obj 2"},{r:2,s:8,d:1,c:"tcp",l:"TCP"},{r:2,s:9,d:1,c:"req",l:"GET 3"},{r:2,s:10,d:2,c:"resp",l:"obj 3"}]},
+ {name:"HTTP/1.1 persistent",rows:["Kết nối 1"],T:12,tick:1,ms:5000,intro:"HTTP/1.1: **một kết nối TCP dùng lại** cho nhiều request (persistent connection).",
+  done:"Chỉ bắt tay một lần, không lặp lại slow start. Nhưng các request vẫn **lần lượt**: request sau chờ response trước. Tổng ≈ 10 đơn vị.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:1,c:"req",l:"GET 1"},{r:0,s:2,d:2,c:"resp",l:"obj 1"},{r:0,s:4,d:1,c:"req",l:"GET 2"},{r:0,s:5,d:2,c:"resp",l:"obj 2"},{r:0,s:7,d:1,c:"req",l:"GET 3"},{r:0,s:8,d:2,c:"resp",l:"obj 3"}]},
+ {name:"1.1 pipelining (HOL)",rows:["Gửi request","Nhận response"],T:12,tick:1,ms:5000,intro:"Pipelining: gửi liền 3 request không chờ. Nhưng response **phải đúng thứ tự**, và obj 1 xử lý rất chậm.",
+  done:"obj 2 và obj 3 đã sẵn sàng nhưng phải **chờ obj 1**: **head-of-line blocking ở tầng HTTP**.",
+  legend:[["tcp","bắt tay TCP"],["req","request"],["resp","response"],["lost","bị chặn chờ"]],
+  bars:[{r:0,s:0,d:1,c:"tcp",l:"TCP"},{r:0,s:1,d:0.6,c:"req",l:"1"},{r:0,s:1.6,d:0.6,c:"req",l:"2"},{r:0,s:2.2,d:0.6,c:"req",l:"3"},{r:1,s:2,d:5,c:"resp",l:"obj 1 (chậm)"},{r:1,s:7,d:1,c:"resp",l:"obj 2"},{r:1,s:8,d:1,c:"resp",l:"obj 3"},{r:0,s:3,d:4,c:"lost",l:"2, 3 sẵn sàng nhưng chờ"}]},
+ {name:"HTTP/2 multiplexing",rows:["Stream 1","Stream 3","Stream 5","TCP (một luồng byte)"],T:12,tick:1,ms:5000,intro:"HTTP/2: nhiều **stream** trên **một** kết nối TCP, các **binary frame** xen kẽ nhau. Ở giây 4 một segment TCP bị mất.",
+  done:"Frame xen kẽ nên obj 2, 3 không phải chờ obj 1 chậm. Nhưng khi **một segment TCP mất** (giây 4–6), TCP giữ lại mọi byte phía sau cho tới khi truyền lại xong: **mọi stream đều đứng** (HOL ở tầng TCP).",
+  legend:[["tcp","bắt tay"],["resp","frame dữ liệu"],["lost","mất gói, mọi stream chờ"]],
+  bars:[{r:3,s:0,d:1.4,c:"tcp",l:"TCP+TLS"},{r:0,s:1.4,d:2.6,c:"resp",l:"obj 1"},{r:1,s:1.6,d:2.4,c:"resp",l:"obj 2"},{r:2,s:1.8,d:2.2,c:"resp",l:"obj 3"},{r:3,s:4,d:2,c:"lost",l:"mất 1 segment"},{r:0,s:4,d:2,c:"lost"},{r:1,s:4,d:2,c:"lost"},{r:2,s:4,d:2,c:"lost"},{r:0,s:6,d:3,c:"resp",l:"obj 1"},{r:1,s:6,d:1.5,c:"resp",l:"obj 2"},{r:2,s:6,d:1,c:"resp",l:"obj 3"}]},
+ {name:"HTTP/3 (QUIC/UDP)",rows:["Stream 1","Stream 3","Stream 5","QUIC trên UDP"],T:12,tick:1,ms:5000,intro:"HTTP/3 chạy trên **QUIC trên UDP**. Cùng tình huống mất gói, nhưng gói mất chỉ thuộc **stream 1**.",
+  done:"QUIC làm tin cậy và flow control **theo từng stream**, nên chỉ stream 1 chờ truyền lại; stream 3 và 5 chạy tiếp. Bắt tay QUIC tích hợp TLS 1.3 nên cũng nhanh hơn.",
+  legend:[["tls","bắt tay QUIC + TLS 1.3"],["resp","frame dữ liệu"],["lost","chỉ stream bị mất gói chờ"]],
+  bars:[{r:3,s:0,d:1,c:"tls",l:"QUIC+TLS"},{r:0,s:1,d:3,c:"resp",l:"obj 1"},{r:1,s:1.2,d:2.8,c:"resp",l:"obj 2"},{r:2,s:1.4,d:2.6,c:"resp",l:"obj 3"},{r:0,s:4,d:2,c:"lost",l:"chờ gửi lại"},{r:1,s:4,d:2,c:"resp",l:"obj 2"},{r:2,s:4,d:1.5,c:"resp",l:"obj 3 xong"},{r:0,s:6,d:3,c:"resp",l:"obj 1"}]}]},
+
+"tracking":{type:"seq",actors:["Browser","site-a.vn","site-b.vn","Tracker X (ads)"],intro:"site-a.vn và site-b.vn cùng nhúng script quảng cáo của X. Bạn chưa từng đăng nhập ở X.",
+ steps:[{f:"Browser",t:"site-a.vn",l:"GET trang A",c:"a",n:"Bạn vào site A."},{f:"site-a.vn",t:"Browser",l:"HTML có <script src=X>",n:"Trang A nhúng tài nguyên của X."},
+  {f:"Browser",t:"Tracker X (ads)",l:"GET ads.js (Referer: site-a.vn)",c:"a",n:"Browser tự tải script từ X; header **Referer** cho X biết bạn đang ở A."},
+  {f:"Tracker X (ads)",t:"Browser",l:"Set-Cookie: uid=777",c:"b",n:"X đặt cookie định danh. Đây là **cookie bên thứ ba** (khác domain với trang bạn đang xem)."},
+  {f:"Browser",t:"site-b.vn",l:"GET trang B",c:"a",n:"Hôm sau bạn vào site B."},{f:"site-b.vn",t:"Browser",l:"HTML có <script src=X>",n:"B cũng nhúng X."},
+  {f:"Browser",t:"Tracker X (ads)",l:"Cookie: uid=777 (Referer: site-b.vn)",c:"a",n:"Browser gửi lại **cookie của chính X** cho X. Same-origin policy **cho phép** việc này."},
+  {at:"Tracker X (ads)",l:"uid 777 đã vào A và B",c:"bad",n:"X nối được hai lượt truy cập thành hồ sơ của **cùng một người**. Đó là **cross-site tracking**."}]},
+};
+
+try{ANIM_INIT(ANIMS)}catch(e){console.error(e)}
+</script>
+<script>
+const SLUG="tang-mang",LESSON="Bài 1 · Tầng mạng",QUIZ=[{"id": "M-01", "topic": "Datagram và mạch ảo", "q": "Những phát biểu nào ĐÚNG về mạng datagram và mạng mạch ảo (VC)?", "o": [{"t": "Trong mạng VC, mỗi gói chỉ cần mang số hiệu VC ngắn thay vì địa chỉ đích đầy đủ", "ok": true, "why": "Đường đã lập từ trước, router chỉ cần nhãn VC để tra bảng."}, {"t": "Trong mạng datagram, hai gói liên tiếp cùng nguồn–đích có thể đi hai đường khác nhau", "ok": true, "why": "Mỗi gói định tuyến độc lập và bảng có thể đổi giữa chừng."}, {"t": "Mạng VC đảm bảo truyền tin cậy vì là dịch vụ hướng kết nối", "ok": false, "why": "Bẫy: hướng kết nối chỉ cố định đường đi; mất gói vẫn có thể xảy ra, độ tin cậy do tầng trên lo."}, {"t": "Khi một router hỏng, mạng VC mất mọi mạch ảo đi qua router đó", "ok": true, "why": "Trạng thái VC nằm ở router; router chết thì các VC qua nó bị hủy."}, {"t": "Nhãn VC là duy nhất trên toàn mạng nên router không bao giờ đổi nhãn", "ok": false, "why": "Sai: nhãn chỉ có nghĩa cục bộ trên từng link, router đổi nhãn khi trùng."}, {"t": "Router trong mạng datagram phải lưu một mục cho mỗi kết nối đang hoạt động", "ok": false, "why": "Đó là mạng VC. Router datagram chỉ lưu đích → đường ra."}, {"t": "Internet chọn mô hình datagram cho lõi mạng", "ok": true, "why": "Vì linh hoạt và bền với sự cố; tin cậy để máy đầu cuối lo (end-to-end)."}, {"t": "Datagram dễ đảm bảo QoS hơn VC vì không phải thiết lập trước", "ok": false, "why": "Ngược lại: VC dễ đảm bảo QoS vì có thể dành trước tài nguyên khi lập mạch."}]}, {"id": "M-02", "topic": "Forwarding và routing", "q": "Những phát biểu nào ĐÚNG về forwarding (chuyển tiếp) và routing (định tuyến)?", "o": [{"t": "Forwarding là việc tra bảng và chọn cổng ra cho từng gói vừa đến", "ok": true, "why": "Đây là việc làm cho từng gói, phải rất nhanh."}, {"t": "Routing là quá trình chạy thuật toán để tạo và cập nhật bảng định tuyến", "ok": true, "why": "Routing chạy nền, kết quả là bảng mà forwarding dùng."}, {"t": "Forwarding và routing là hai tên gọi của cùng một việc", "ok": false, "why": "Bẫy kinh điển: chúng là hai việc khác nhau, một dùng bảng, một tạo bảng."}, {"t": "Switch tầng 2 chuyển tiếp khung theo địa chỉ IP đích", "ok": false, "why": "Switch chuyển theo MAC; router mới chuyển theo IP."}, {"t": "Trong định tuyến tĩnh, bảng được tính trước và không tự thay đổi khi có sự cố", "ok": true, "why": "Định tuyến tĩnh (non-adaptive) không phản ứng với thay đổi topo."}, {"t": "Tầng mạng là tầng thấp nhất chỉ truyền dữ liệu trên một link", "ok": false, "why": "Đó là tầng liên kết; tầng mạng là tầng thấp nhất lo truyền end-to-end."}, {"t": "Một trong các mục tiêu dịch vụ của tầng mạng là đánh địa chỉ thống nhất xuyên qua LAN và WAN", "ok": true, "why": "Đúng với 3 mục tiêu trong slide."}, {"t": "Router chuyển tiếp gói dựa vào số port TCP/UDP đích", "ok": false, "why": "Router thông thường chỉ xem IP đích. Chỉ NAT hay firewall mới đọc port."}]}, {"id": "M-03", "topic": "Dijkstra", "q": "Đồ thị vô hướng: A–B 4, A–C 1, C–B 2, B–D 1, C–D 5, D–E 3, C–E 8. Chạy Dijkstra từ A. Những phát biểu nào ĐÚNG?", "o": [{"t": "Khoảng cách ngắn nhất A→B là 3", "ok": true, "why": "A–C–B = 1 + 2 = 3, nhỏ hơn cạnh trực tiếp A–B = 4."}, {"t": "Khoảng cách ngắn nhất A→B là 4 vì có cạnh nối trực tiếp", "ok": false, "why": "Bẫy: cạnh trực tiếp chưa chắc ngắn nhất; A–C–B = 3."}, {"t": "Khoảng cách ngắn nhất A→E là 7 theo A–C–B–D–E", "ok": true, "why": "1 + 2 + 1 + 3 = 7, nhỏ hơn A–C–E = 9."}, {"t": "Khoảng cách ngắn nhất A→E là 9 theo A–C–E", "ok": false, "why": "Chỉ có 2 cạnh nhưng tổng 9 > 7. Dijkstra so tổng trọng số, không đếm số hop."}, {"t": "Nút được chốt (permanent) đầu tiên sau A là C", "ok": true, "why": "C có khoảng cách tạm 1 là nhỏ nhất trong các hàng xóm của A."}, {"t": "Khoảng cách ngắn nhất A→D là 4", "ok": true, "why": "A–C–B–D = 1 + 2 + 1 = 4, nhỏ hơn A–C–D = 6."}, {"t": "Dijkstra vẫn cho kết quả đúng nếu đồ thị có cạnh trọng số âm", "ok": false, "why": "Dijkstra yêu cầu trọng số không âm."}, {"t": "Để chạy Dijkstra, mỗi router chỉ cần biết khoảng cách tới các hàng xóm của nó", "ok": false, "why": "Dijkstra cần toàn bộ topo, đó là lý do link state phải flood gói link-state."}]}, {"id": "M-04", "topic": "Distance vector", "q": "Router J có hàng xóm A, B, C với trễ đo được lần lượt 3, 7, 2. Vector nhận được báo khoảng cách tới X: A báo 10, B báo 4, C báo 12; tới Y: A báo 2, B báo 9, C báo 8. Những phát biểu nào ĐÚNG?", "o": [{"t": "D_J(X) = 11, đi qua B", "ok": true, "why": "min(3+10, 7+4, 2+12) = min(13, 11, 14) = 11 qua B."}, {"t": "D_J(X) = 4, đi qua B", "ok": false, "why": "Bẫy: 4 là khoảng cách B báo, chưa cộng trễ J→B = 7."}, {"t": "D_J(Y) = 5, đi qua A", "ok": true, "why": "min(3+2, 7+9, 2+8) = min(5, 16, 10) = 5 qua A."}, {"t": "D_J(X) = 13, đi qua A vì A là hàng xóm gửi vector đầu tiên", "ok": false, "why": "Thứ tự nhận vector không quan trọng, chọn min."}, {"t": "J đi tới X qua C vì C là hàng xóm gần J nhất", "ok": false, "why": "Bẫy: hàng xóm gần nhất chưa chắc cho tổng nhỏ nhất (2+12 = 14)."}, {"t": "Khi tính bảng mới, J không dùng bảng cũ của chính nó", "ok": true, "why": "Bảng mới tính hoàn toàn từ trễ tới hàng xóm + vector hàng xóm gửi."}, {"t": "Distance vector có thể gặp count-to-infinity khi một liên kết bị hỏng", "ok": true, "why": "Tin xấu lan chậm, khoảng cách tăng dần qua mỗi lần trao đổi."}, {"t": "Split horizon loại bỏ hoàn toàn count-to-infinity trong mọi topo", "ok": false, "why": "Split horizon chỉ giảm, không giải quyết triệt để (vẫn lỗi với vòng 3 router)."}]}, {"id": "M-05", "topic": "Link state và so sánh", "q": "Những phát biểu nào ĐÚNG về link state routing?", "o": [{"t": "Mỗi router flood gói link-state chứa thông tin về các hàng xóm của nó tới mọi router", "ok": true, "why": "\"Kể cho cả thế giới nghe về hàng xóm\"."}, {"t": "Mỗi router gửi toàn bộ bảng khoảng cách của nó cho hàng xóm", "ok": false, "why": "Đó là distance vector (\"kể cho hàng xóm nghe về cả thế giới\")."}, {"t": "Sau khi có đủ gói link-state, mỗi router tự chạy Dijkstra", "ok": true, "why": "Mỗi router có toàn bộ topo nên tự tính được sink tree."}, {"t": "OSPF và IS-IS là các giao thức link state dùng thực tế", "ok": true, "why": "Đúng theo slide."}, {"t": "Link state bị count-to-infinity nặng hơn distance vector", "ok": false, "why": "Link state không bị count-to-infinity vì mọi router thấy toàn bộ topo."}, {"t": "Gói HELLO được dùng để phát hiện hàng xóm", "ok": true, "why": "Bước 1 của link state."}, {"t": "Link state tốn ít bộ nhớ hơn distance vector vì chỉ lưu thông tin hàng xóm", "ok": false, "why": "Ngược lại: phải lưu toàn bộ topo, bộ nhớ tỷ lệ với số router và liên kết."}, {"t": "RIP là giao thức link state phổ biến nhất trong AS lớn", "ok": false, "why": "RIP là distance vector."}]}, {"id": "M-06", "topic": "Định tuyến phân cấp, broadcast, multicast", "q": "Những phát biểu nào ĐÚNG?", "o": [{"t": "Mạng 600 router chia thành 20 vùng × 30 router, định tuyến 2 cấp thì mỗi router cần 30 + 19 = 49 mục", "ok": true, "why": "m + (k − 1) = 30 + 19 = 49."}, {"t": "Mạng 600 router chia 20 vùng × 30 router thì mỗi router cần 20 × 30 = 600 mục", "ok": false, "why": "Đó là định tuyến phẳng; phân cấp giảm còn 49."}, {"t": "Định tuyến phân cấp có thể làm đường đi không còn ngắn nhất toàn cục", "ok": true, "why": "Vùng khác bị gộp thành một mục nên mất chi tiết."}, {"t": "Reverse path forwarding chỉ chuyển tiếp gói broadcast nếu nó đến từ link mà router dùng để đi về nguồn", "ok": true, "why": "Đây là cách giảm bản sao so với flooding."}, {"t": "Flooding không bao giờ tìm ra đường ngắn nhất", "ok": false, "why": "Flooding thử mọi đường nên bản sao đầu tiên đến đích luôn đi đường ngắn nhất."}, {"t": "Anycast gửi gói tới mọi thành viên của nhóm", "ok": false, "why": "Anycast gửi tới thành viên gần nhất; gửi tới cả nhóm là multicast."}, {"t": "Multicast với nhóm thưa thường dùng core-based tree", "ok": true, "why": "Nhóm dày dùng pruning cây broadcast, nhóm thưa dùng core-based tree."}, {"t": "Định tuyến phân cấp là một thuật toán tìm đường mới thay thế Dijkstra", "ok": false, "why": "Đây là kỹ thuật tổ chức, bên trong mỗi cấp vẫn dùng thuật toán như DV hoặc LS."}]}, {"id": "M-07", "topic": "QoS và tắc nghẽn", "q": "Những phát biểu nào ĐÚNG về QoS và tắc nghẽn ở tầng mạng?", "o": [{"t": "Jitter là độ biến thiên của độ trễ giữa các gói", "ok": true, "why": "Quan trọng với thoại và video thời gian thực."}, {"t": "Jitter là tỷ lệ mất gói trên đường truyền", "ok": false, "why": "Đó là packet loss, một thông số QoS khác."}, {"t": "IntServ đảm bảo QoS theo từng flow, dùng RSVP, nhưng khó mở rộng", "ok": true, "why": "Router phải giữ trạng thái cho từng flow."}, {"t": "DiffServ phân loại theo lớp dịch vụ đánh dấu trong IP header nên dễ mở rộng hơn", "ok": true, "why": "Không cần trạng thái cho từng flow."}, {"t": "DiffServ phải giữ trạng thái cho từng flow tại mọi router", "ok": false, "why": "Đó là IntServ."}, {"t": "Admission control và load shedding là các cách xử lý tắc nghẽn ở tầng mạng", "ok": true, "why": "Từ chối luồng mới hoặc bỏ bớt gói khi quá tải."}, {"t": "Tăng TTL của gói là cách giảm tắc nghẽn", "ok": false, "why": "TTL chỉ giới hạn số hop, không giảm tải."}, {"t": "QoS chỉ có một thông số là băng thông", "ok": false, "why": "Có bốn thông số: bandwidth, delay, jitter, loss."}]}, {"id": "M-08", "topic": "IPv4 header", "q": "Những phát biểu nào ĐÚNG về header IPv4?", "o": [{"t": "Header checksum phải tính lại tại mỗi router vì TTL thay đổi", "ok": true, "why": "TTL giảm 1 mỗi hop, nên header đổi và checksum đổi theo."}, {"t": "Header checksum của IPv4 kiểm tra cả header lẫn dữ liệu", "ok": false, "why": "Bẫy: chỉ phủ header; dữ liệu do TCP/UDP checksum lo."}, {"t": "IHL = 5 nghĩa là header dài 20 byte", "ok": true, "why": "IHL đếm theo từ 32 bit: 5 × 4 = 20 byte."}, {"t": "IHL = 5 nghĩa là header dài 5 byte", "ok": false, "why": "IHL tính theo đơn vị 4 byte."}, {"t": "Fragment offset được tính theo đơn vị 8 byte", "ok": true, "why": "Vì vậy kích thước dữ liệu mỗi mảnh (trừ mảnh cuối) phải chia hết cho 8."}, {"t": "Total length chỉ là độ dài phần dữ liệu, không tính header", "ok": false, "why": "Total length gồm cả header và dữ liệu."}, {"t": "Khi TTL giảm về 0, router bỏ gói và có thể gửi ICMP Time Exceeded về nguồn", "ok": true, "why": "Đây là cơ chế traceroute tận dụng."}, {"t": "Trường Protocol cho biết phiên bản IP đang dùng (4 hay 6)", "ok": false, "why": "Đó là trường Version. Protocol cho biết tầng trên (6 = TCP, 17 = UDP)."}]}, {"id": "M-09", "topic": "Phân mảnh", "q": "Gói IPv4 tổng 2400 byte (header 20 byte, không có option) đi qua link có MTU 1000 byte. Những phát biểu nào ĐÚNG?", "o": [{"t": "Mỗi mảnh (trừ mảnh cuối) mang tối đa 976 byte dữ liệu", "ok": true, "why": "1000 − 20 = 980 nhưng phải là bội của 8, nên lấy 976."}, {"t": "Mỗi mảnh mang 980 byte dữ liệu vì 1000 − 20 = 980", "ok": false, "why": "Bẫy: 980 không chia hết cho 8, offset sẽ không biểu diễn được."}, {"t": "Có tổng cộng 3 mảnh", "ok": true, "why": "Dữ liệu 2380 = 976 + 976 + 428."}, {"t": "Fragment offset của mảnh thứ hai là 122", "ok": true, "why": "976 / 8 = 122."}, {"t": "Fragment offset của mảnh thứ hai là 976", "ok": false, "why": "Offset ghi theo đơn vị 8 byte, không phải byte."}, {"t": "Mảnh cuối có MF = 0, các mảnh trước có MF = 1", "ok": true, "why": "MF = More Fragments."}, {"t": "Các mảnh được ghép lại tại router ngay sau link có MTU nhỏ", "ok": false, "why": "IP phân mảnh không trong suốt: ghép tại máy đích."}, {"t": "Mỗi mảnh có Identification khác nhau để phân biệt", "ok": false, "why": "Các mảnh cùng gói có cùng Identification để máy đích ghép lại."}]}, {"id": "M-10", "topic": "CIDR, mạng và broadcast", "q": "Máy có địa chỉ 10.20.37.130/21. Những phát biểu nào ĐÚNG?", "o": [{"t": "Mask là 255.255.248.0", "ok": true, "why": "/21: octet 3 có 5 bit 1 → 248."}, {"t": "Địa chỉ mạng là 10.20.32.0", "ok": true, "why": "Block = 256 − 248 = 8; 37 ∈ [32, 39]."}, {"t": "Địa chỉ broadcast là 10.20.39.255", "ok": true, "why": "32 + 8 − 1 = 39, octet cuối toàn 1."}, {"t": "Địa chỉ broadcast là 10.20.37.255", "ok": false, "why": "Bẫy: quên rằng block nằm ở octet 3, mạng trải từ .32.0 tới .39.255."}, {"t": "Số host dùng được là 2046", "ok": true, "why": "2^11 − 2 = 2046."}, {"t": "Số host dùng được là 2048", "ok": false, "why": "Phải trừ địa chỉ mạng và địa chỉ broadcast."}, {"t": "10.20.40.1 cùng mạng với máy này", "ok": false, "why": "40 nằm ở khối kế tiếp [40, 47]."}, {"t": "Địa chỉ này thuộc dải IP công cộng nên định tuyến được trên Internet", "ok": false, "why": "10.0.0.0/8 là private."}]}, {"id": "M-11", "topic": "Chia mạng con và VLSM", "q": "Cấp phát từ khối 192.168.50.0/24 cho các mạng cần 60, 28 và 12 host, theo VLSM (cấp khối lớn trước, từ đầu khối). Những phát biểu nào ĐÚNG?", "o": [{"t": "Mạng 60 host nhận 192.168.50.0/26", "ok": true, "why": "/26 có 62 host ≥ 60."}, {"t": "Mạng 60 host nhận /27 vì 2^5 = 32 đủ dùng", "ok": false, "why": "32 < 60. Cần /26 (64 địa chỉ, 62 host)."}, {"t": "Mạng 28 host nhận 192.168.50.64/27", "ok": true, "why": "/27 có 30 host ≥ 28, bắt đầu ngay sau khối /26 đầu tiên."}, {"t": "Mạng 12 host nhận 192.168.50.96/28", "ok": true, "why": "/28 có 14 host ≥ 12, tiếp theo sau .64/27."}, {"t": "Mạng 28 host có thể nhận /28", "ok": false, "why": "/28 chỉ có 14 host."}, {"t": "Sau khi cấp xong vẫn còn trống từ 192.168.50.112 đến 192.168.50.255", "ok": true, "why": "Đã dùng .0–.111."}, {"t": "192.168.50.72/27 là một khối /27 hợp lệ", "ok": false, "why": "72 không chia hết cho 32, địa chỉ đầu khối phải có bit host bằng 0."}, {"t": "Đổi cách chia mạng con bên trong phải đăng ký lại với ICANN", "ok": false, "why": "Chia mạng con là việc nội bộ, bên ngoài vẫn thấy một khối."}]}, {"id": "M-12", "topic": "Tổng hợp tuyến và longest prefix match", "q": "Bảng định tuyến: 135.46.56.0/22 → giao diện 0; 135.46.60.0/22 → giao diện 1; 135.46.56.0/21 → giao diện 2; 0.0.0.0/0 → router R. Những phát biểu nào ĐÚNG?", "o": [{"t": "Gói tới 135.46.57.14 đi ra giao diện 0", "ok": true, "why": "Khớp cả /22 (56–59) và /21; chọn prefix dài nhất là /22."}, {"t": "Gói tới 135.46.57.14 đi ra giao diện 2 vì /21 bao trùm nhiều địa chỉ hơn", "ok": false, "why": "Bẫy: longest prefix match chọn prefix dài nhất, không phải khối lớn nhất."}, {"t": "Gói tới 135.46.63.10 đi ra giao diện 1", "ok": true, "why": "63 ∈ [60, 63] của 135.46.60.0/22."}, {"t": "Gói tới 135.46.52.2 đi tới router R", "ok": true, "why": "52 không thuộc [56, 63]; chỉ khớp default route."}, {"t": "Gói tới 135.46.52.2 bị bỏ vì không khớp mục cụ thể nào", "ok": false, "why": "Còn default route 0.0.0.0/0 khớp mọi địa chỉ."}, {"t": "Hai khối 135.46.56.0/22 và 135.46.60.0/22 gộp lại được thành 135.46.56.0/21", "ok": true, "why": "56–63 = 00111xxx, phần chung dài 21 bit."}, {"t": "Gộp 135.46.56.0/22 và 135.46.60.0/22 được 135.46.56.0/23", "ok": false, "why": "/23 chỉ chứa 56–57, không bao được 60–63."}, {"t": "Default route 0.0.0.0/0 được ưu tiên cao nhất vì khớp mọi địa chỉ", "ok": false, "why": "Prefix độ dài 0 là ngắn nhất, chỉ dùng khi không còn mục nào khớp."}]}, {"id": "M-13", "topic": "Địa chỉ đặc biệt và private", "q": "Những địa chỉ nào sau đây là địa chỉ PRIVATE (RFC 1918)?", "o": [{"t": "172.31.255.1", "ok": true, "why": "Thuộc 172.16.0.0/12 (172.16.0.0 – 172.31.255.255)."}, {"t": "172.32.0.1", "ok": false, "why": "Bẫy: 172.16.0.0/12 dừng ở 172.31; 172.32 là công cộng."}, {"t": "10.255.0.9", "ok": true, "why": "Thuộc 10.0.0.0/8."}, {"t": "192.169.1.1", "ok": false, "why": "Private là 192.168.0.0/16; 192.169 là công cộng."}, {"t": "192.168.200.200", "ok": true, "why": "Thuộc 192.168.0.0/16."}, {"t": "127.0.0.1", "ok": false, "why": "Đây là loopback, không phải dải private."}, {"t": "169.254.1.1", "ok": false, "why": "Đây là link-local (tự gán khi không có DHCP), không thuộc 3 dải private."}, {"t": "172.20.5.5", "ok": true, "why": "20 ∈ [16, 31]."}]}, {"id": "M-14", "topic": "NAT", "q": "Máy 192.168.1.5:5000 gửi gói ra Internet qua router NAT có IP công cộng 203.0.113.7. Những phát biểu nào ĐÚNG?", "o": [{"t": "Gói đi ra có IP nguồn là 203.0.113.7", "ok": true, "why": "NAT thay IP riêng bằng IP công cộng."}, {"t": "NAT có thể đổi port nguồn 5000 thành một port khác, ví dụ 40001", "ok": true, "why": "Port mới giúp phân biệt nhiều máy trong mạng nội bộ."}, {"t": "Router NAT lưu ánh xạ (192.168.1.5:5000 ↔ 203.0.113.7:40001) để chuyển gói trả về", "ok": true, "why": "Gói về được tra bảng để gửi đúng máy."}, {"t": "Máy chủ ngoài Internet nhìn thấy IP nguồn là 192.168.1.5", "ok": false, "why": "Nó chỉ thấy IP công cộng của NAT."}, {"t": "NAT chỉ đọc header IP, không cần quan tâm tới tầng vận chuyển", "ok": false, "why": "NAT phải đọc và sửa port TCP/UDP, vi phạm nguyên tắc phân tầng."}, {"t": "Một máy ngoài Internet khó chủ động mở kết nối tới 192.168.1.5 nếu chưa có ánh xạ", "ok": true, "why": "Không có mục trong bảng NAT thì gói vào không biết chuyển đi đâu."}, {"t": "NAT làm tăng tổng số địa chỉ IPv4 có trên thế giới", "ok": false, "why": "NAT chỉ giúp nhiều máy dùng chung một IP; tổng số địa chỉ 32 bit không đổi."}, {"t": "Gói trả về từ máy chủ có IP đích là 192.168.1.5 khi còn ở ngoài Internet", "ok": false, "why": "Trên Internet, IP đích là 203.0.113.7; NAT đổi lại khi gói vào trong."}]}, {"id": "M-15", "topic": "IPv6", "q": "Những phát biểu nào ĐÚNG về IPv6?", "o": [{"t": "Header IPv6 cố định 40 byte", "ok": true, "why": "Các tùy chọn đưa vào extension header qua trường Next Header."}, {"t": "Header IPv6 dài 20–60 byte giống IPv4", "ok": false, "why": "Đó là IPv4."}, {"t": "IPv6 bỏ header checksum", "ok": true, "why": "Giảm xử lý ở router; tầng liên kết và vận chuyển đã kiểm tra lỗi."}, {"t": "Router IPv6 không phân mảnh gói; chỉ máy nguồn được phân mảnh", "ok": true, "why": "Nguồn dùng Path MTU Discovery."}, {"t": "`2001:db8::1::5` là cách viết gọn hợp lệ", "ok": false, "why": "`::` chỉ được dùng một lần, nếu không sẽ không biết mỗi chỗ có mấy nhóm 0."}, {"t": "`2001:0db8:0000:0000:0000:0000:0000:0001` viết gọn là `2001:db8::1`", "ok": true, "why": "Bỏ 0 đầu nhóm và gộp chuỗi nhóm 0 dài nhất."}, {"t": "Trường Hop Limit của IPv6 có vai trò như Total Length của IPv4", "ok": false, "why": "Hop Limit tương đương TTL."}, {"t": "IPv6 dùng 64 bit cho mỗi địa chỉ", "ok": false, "why": "IPv6 dùng 128 bit."}]}, {"id": "M-16", "topic": "ARP", "q": "Máy H1 (192.168.1.10/24, gateway 192.168.1.1) gửi gói tới 8.8.8.8 lần đầu, ARP cache rỗng. Những phát biểu nào ĐÚNG?", "o": [{"t": "H1 gửi ARP Request hỏi MAC của 192.168.1.1", "ok": true, "why": "Đích khác mạng nên H1 cần MAC của default gateway."}, {"t": "H1 gửi ARP Request hỏi MAC của 8.8.8.8", "ok": false, "why": "Bẫy: ARP chỉ dùng trong mạng cục bộ; 8.8.8.8 nằm ngoài mạng của H1."}, {"t": "ARP Request được gửi broadcast trên LAN", "ok": true, "why": "MAC đích ff:ff:ff:ff:ff:ff vì chưa biết ai giữ IP đó."}, {"t": "ARP Reply cũng được gửi broadcast tới mọi máy", "ok": false, "why": "ARP Reply gửi unicast về máy hỏi."}, {"t": "Khung gửi đi có MAC đích là MAC của router, còn IP đích là 8.8.8.8", "ok": true, "why": "IP đích là đích cuối, MAC đích là hop kế tiếp."}, {"t": "Khung gửi đi có MAC đích là MAC của máy 8.8.8.8", "ok": false, "why": "H1 không thể biết MAC của máy ở mạng khác."}, {"t": "Kết quả ARP được lưu vào cache có thời hạn", "ok": true, "why": "Lần sau gửi tiếp không cần hỏi lại."}, {"t": "Router giữ nguyên MAC nguồn và MAC đích khi chuyển khung sang mạng tiếp theo", "ok": false, "why": "MAC được viết lại ở mỗi hop; chỉ IP được giữ nguyên."}]}, {"id": "M-17", "topic": "ICMP và DHCP", "q": "Những phát biểu nào ĐÚNG về ICMP và DHCP?", "o": [{"t": "ping dùng ICMP Echo Request và Echo Reply", "ok": true, "why": "Kiểm tra có liên lạc được với đích."}, {"t": "traceroute dựa vào thông điệp ICMP Time Exceeded khi TTL hết", "ok": true, "why": "Gửi TTL = 1, 2, 3… để lần ra từng router."}, {"t": "ICMP là giao thức tầng vận chuyển chạy trên TCP", "ok": false, "why": "ICMP thuộc tầng mạng, được đóng gói trực tiếp trong gói IP."}, {"t": "Thứ tự 4 bước DHCP là Discover, Offer, Request, ACK", "ok": true, "why": "Viết tắt DORA."}, {"t": "Thứ tự DHCP là Request, Offer, Discover, ACK", "ok": false, "why": "Sai thứ tự; máy mới phải Discover trước."}, {"t": "Địa chỉ cấp bằng DHCP có thời hạn (lease) và phải gia hạn", "ok": true, "why": "Hết lease mà không gia hạn thì địa chỉ được thu hồi."}, {"t": "DHCP chỉ cấp địa chỉ IP, không cấp gateway hay DNS", "ok": false, "why": "DHCP cấp cả mask, default gateway, DNS server."}, {"t": "ARP viết đầy đủ là Address Routing Protocol", "ok": false, "why": "Là Address Resolution Protocol."}]}, {"id": "M-18", "topic": "🔸 OSPF và BGP (đọc thêm)", "q": "Những phát biểu nào ĐÚNG? (phần đọc thêm ngoài slide)", "o": [{"t": "BGP được dùng để định tuyến giữa các hệ tự trị (AS)", "ok": true, "why": "BGP là giao thức inter-domain."}, {"t": "BGP chọn đường chủ yếu theo chính sách giữa các AS, không nhất thiết ngắn nhất", "ok": true, "why": "Ví dụ không cho lưu lượng của đối thủ đi qua mạng mình."}, {"t": "OSPF là giao thức distance vector chạy giữa các AS", "ok": false, "why": "OSPF là link state chạy bên trong một AS."}, {"t": "BGP là path vector: quảng bá cả danh sách AS trên đường đi, nhờ đó phát hiện vòng lặp", "ok": true, "why": "Thấy AS của mình trong đường thì bỏ đường đó."}, {"t": "BGP chạy trực tiếp trên IP, không dùng giao thức vận chuyển", "ok": false, "why": "BGP chạy trên TCP port 179."}, {"t": "OSPF chia AS thành nhiều area, có backbone area 0", "ok": true, "why": "Đây là định tuyến phân cấp trong thực tế."}, {"t": "IPv6 vẫn dùng ARP broadcast để tìm MAC", "ok": false, "why": "IPv6 dùng Neighbor Discovery của ICMPv6, dựa trên multicast."}, {"t": "Dual stack nghĩa là bọc gói IPv6 bên trong gói IPv4", "ok": false, "why": "Đó là tunneling; dual stack là chạy song song cả hai giao thức."}]}];
+const KEY="mmt-final-"+SLUG,L="ABCDEFGH";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let S;
+function fresh(){return{ord:QUIZ.map(q=>shuffle(q.o.length)),sel:QUIZ.map(()=>[]),graded:false,start:Date.now()}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY));if(!S||!S.ord||S.ord.length!==QUIZ.length||S.ord.some((o,i)=>o.length!==QUIZ[i].o.length))S=fresh()}catch(e){S=fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function grade(i){const q=QUIZ[i],sel=new Set(S.sel[i]);let sc=0;const st=q.o.map((o,j)=>{const s=sel.has(j);if(s===o.ok)sc++;return o.ok?(s?"tp":"fn"):(s?"fp":"tn")});return{sc,ok:sc===8,st}}
+const TAG={tp:"✔ chọn đúng",fp:"✘ chọn nhầm",fn:"! bỏ sót",tn:"· bỏ qua đúng"};
+function render(){
+  const box=$("quiz");
+  box.innerHTML=QUIZ.map((q,i)=>{
+    const g=S.graded?grade(i):null;
+    const opts=S.ord[i].map((j,k)=>{const o=q.o[j],on=S.sel[i].includes(j);
+      return `<label class="opt ${on?"sel":""} ${g?g.st[j]:""}"><input type="checkbox" data-i="${i}" data-j="${j}" ${on?"checked":""} ${S.graded?"disabled":""}><span class="L">${L[k]}.</span><span>${fmt(o.t)}<span class="why">${g?`<span class="tag">${TAG[g.st[j]]}</span>`:""}${fmt(o.why)}</span></span></label>`}).join("");
+    const badge=g?(g.ok?`<span class="badge g">Đúng hoàn toàn · 8/8</span>`:`<span class="badge b">Sai · ${g.sc}/8 lựa chọn</span>`):"";
+    return `<div class="q" id="cau-${i+1}"><div class="qh"><span><span class="qn">Câu ${i+1}</span> <span class="tp">· ${esc(q.id)} · ${esc(q.topic)}</span></span>${badge}</div><div class="qt">${fmt(q.q)}</div><div class="opts ${S.graded?"graded":""}">${opts}</div></div>`}).join("");
+  box.classList.toggle("graded",S.graded);
+  status();
+}
+function status(msg){
+  const done=S.sel.filter(s=>s.length).length;
+  $("st").innerHTML=msg||(S.graded?`Đã nộp. Bấm “Làm lại” để làm lượt mới (lựa chọn được xáo lại).`:`Đã trả lời ${done}/${QUIZ.length} câu`);
+  $("nop").hidden=S.graded;$("redo").hidden=!S.graded;
+}
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||S.graded)return;
+  const i=+t.dataset.i,j=+t.dataset.j,a=S.sel[i];
+  if(t.checked){if(!a.includes(j))a.push(j)}else S.sel[i]=a.filter(x=>x!==j);
+  t.closest(".opt").classList.toggle("sel",t.checked);armed=false;save();status()});
+let armed=false;
+$("nop").onclick=()=>{
+  const empty=S.sel.map((s,i)=>s.length?0:i+1).filter(Boolean);
+  if(empty.length&&!armed){armed=true;status(`<span class="warn">Còn ${empty.length} câu chưa chọn (${empty.join(", ")}). Bấm Nộp bài lần nữa nếu vẫn muốn nộp.</span>`);return}
+  submit()};
+$("redo").onclick=()=>{S=fresh();save();$("ketqua").style.display="none";render();$("bai-tap").scrollIntoView()};
+function payload(){
+  return{lesson:LESSON,slug:SLUG,n:QUIZ.length,answered:S.sel.filter(s=>s.length).length,minutes:Math.max(1,Math.round((Date.now()-S.start)/60000)),
+    questions:QUIZ.map((q,i)=>{const g=grade(i),sel=new Set(S.sel[i]);
+      return{i:i+1,id:q.id,topic:q.topic,q:q.q,ok:g.ok,score:g.sc,status:g.ok?"dung":(sel.size?"sai":"bo-trong"),
+        correct:q.o.filter(o=>o.ok).map(o=>o.t),
+        chosen:q.o.filter((o,j)=>sel.has(j)).map(o=>o.t),
+        picked_wrong:q.o.filter((o,j)=>sel.has(j)&&!o.ok).map(o=>[o.t,o.why]),
+        missed:q.o.filter((o,j)=>!sel.has(j)&&o.ok).map(o=>[o.t,o.why])}})}
+}
+function toMd(p,at){
+  const w=p.questions.filter(q=>!q.ok),r=p.questions.filter(q=>q.ok),pct=100*p.questions.reduce((a,q)=>a+q.score,0)/(8*p.questions.length);
+  let s=`### ${at} · ${p.lesson}\n\n- **Đúng hoàn toàn:** ${r.length}/${p.questions.length} câu\n- **Điểm từng phần:** ${pct.toFixed(1)}% (${(pct/10).toFixed(1)}/10) · thời gian làm: ${p.minutes} phút\n\n#### ❌ Câu sai (${w.length})\n\n`;
+  for(const q of w){s+=`**${q.id} · ${q.topic}** · ${q.status==="bo-trong"?"bỏ trống":"sai"} · ${q.score}/8\n\n> ${q.q}\n\n`;
+    q.picked_wrong.forEach(([t,y])=>s+=`- ❗ Chọn nhầm: *${t}*. ${y}\n`);q.missed.forEach(([t,y])=>s+=`- ⚠️ Bỏ sót: *${t}*. ${y}\n`);s+="\n"}
+  s+=`#### ✅ Câu đúng (${r.length}): ${r.map(q=>q.id).join(", ")||"(không)"}\n`;return s}
+function download(p){const d=new Date(),pad=x=>String(x).padStart(2,"0"),at=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const b=new Blob([toMd(p,at)],{type:"text/markdown;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=`ket-qua-${SLUG}-${at.replace(/[: ]/g,"-")}.md`;document.body.appendChild(a);a.click();a.remove()}
+async function submit(){
+  S.graded=true;save();render();
+  const p=payload(),n=QUIZ.length,full=p.questions.filter(q=>q.ok).length,pct=100*p.questions.reduce((a,q)=>a+q.score,0)/(8*n);
+  const wrong=p.questions.filter(q=>!q.ok);
+  const k=$("ketqua");k.style.display="block";
+  k.innerHTML=`<b>Kết quả lần này</b><div class="big"><div><b>${full}/${n}</b>câu đúng hoàn toàn</div><div><b>${pct.toFixed(1)}%</b>điểm từng phần</div><div><b>${(pct/10).toFixed(1)}</b>thang 10</div><div><b>${p.minutes}′</b>thời gian</div></div>`+
+    (wrong.length?`<div class="wl">Câu sai: ${wrong.map(q=>`<a href="#cau-${q.i}">${q.i} (${q.score}/8)</a>`).join("")}</div>`:`<div>Không sai câu nào. 🎉</div>`)+`<div id="luu">Đang ghi kết quả…</div>`;
+  k.scrollIntoView({block:"start"});
+  try{const h=JSON.parse(localStorage.getItem("mmt-final-hist")||"[]");h.push({slug:SLUG,at:Date.now(),full,n,pct:+pct.toFixed(1),trial:p.minutes<3||p.answered<n/2});localStorage.setItem("mmt-final-hist",JSON.stringify(h.slice(-300)))}catch(e){}
+  let ok=false;
+  if(location.protocol.startsWith("http")){try{const r=await fetch("/api/nop-bai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});const j=await r.json();ok=j.ok;if(ok)$("luu").innerHTML=`✔ Đã ghi vào <code>PROGRESS.md</code> lúc ${esc(j.at)}${j.trial?" (tính là <b>lần thử</b> vì nộp dưới 3 phút hoặc trả lời dưới một nửa số câu, không vào thống kê)":""}.`}catch(e){}}
+  if(!ok){download(p);$("luu").innerHTML=`⚠️ Không kết nối được <code>serve.py</code> nên chưa ghi được vào <code>PROGRESS.md</code>. Trang đã tải về một file kết quả .md để bạn chép vào. Lần sau hãy chạy <code>python serve.py</code> trong thư mục bài và mở trang qua <code>localhost</code>.`}
+}
+// mục lục: tô mục đang đọc
+const links=[...document.querySelectorAll("nav.toc a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-20% 0px -70% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+load();render();
+if(S.graded){$("ketqua").style.display="none"}
+</script>
+</body></html>

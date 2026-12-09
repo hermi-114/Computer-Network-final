@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MMT – Ôn tập cuối kỳ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+tr.trial td{color:var(--muted);font-style:italic}.note{color:var(--muted);font-size:.85em;margin:.5em 0 0}
+
+:root{--bg:#f7f6f2;--paper:#fff;--ink:#1d2330;--muted:#5f6878;--line:#e3e0d8;--accent:#1f6f5c;--accent2:#b5562a;--soft:#eef3f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b}}
+:root[data-theme=dark]{--bg:#14171c;--paper:#1b1f26;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2c323c;--accent:#5cc4a6;--accent2:#e59266;--soft:#20302b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 10% -10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),radial-gradient(900px 500px at 110% 10%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent),var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:48px 20px 64px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:14px 0 10px;font-weight:800}
+.lead{color:var(--muted);max-width:640px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
+.card h2{font-size:19px;margin:6px 0 0}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .go{margin-top:auto;padding-top:10px;font-weight:600;color:var(--accent);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.chip.b{background:color-mix(in srgb,var(--accent2) 16%,transparent);color:var(--accent2)}
+.best{font-size:13px;color:var(--muted)} .best b{color:var(--accent)}
+h2.sec{font-size:20px;margin:34px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px} h2.sec span{font-size:13.5px;font-weight:500;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.panel ol{margin:6px 0;padding-left:22px}.panel li{margin:4px 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 6px;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}th{color:var(--muted);font-weight:600}
+.srv{font-size:13.5px;margin-top:8px}.srv.ok{color:var(--accent)}.srv.no{color:var(--accent2)}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style><script>
+function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('mmt-theme',r.dataset.theme)}catch(e){}}
+try{const t=localStorage.getItem('mmt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script></head><body><div class="wrap">
+<div class="top"><span class="eyebrow">Mạng máy tính · Ôn cuối kỳ · Tuần 6–12</span><span><a class="btn" href="../slides/index.html">Ôn tập tuần 1–7</a> <button class="btn" onclick="toggleTheme()">◐ Giao diện</button></span></div>
+<h1>Mạng máy tính – Ôn tập cuối kỳ</h1>
+<p class="lead">Ba bài theo ba tầng: lý thuyết tóm tắt từ slide (kèm phần đọc thêm 🔸), sau đó là bài tập trắc nghiệm nhiều đáp án. Mỗi câu có 8 lựa chọn và nhiều bẫy. Bấm Nộp bài để chấm, kết quả tự ghi vào PROGRESS.md.</p>
+<div class="grid" id="grid"></div>
+<h2 class="sec">Kết quả gần đây <span id="src"></span></h2>
+<div class="panel" id="hist">Chưa có lần làm nào.</div>
+<h2 class="sec">Cách dùng</h2>
+<div class="panel"><ol>
+<li>Mở cửa sổ lệnh trong thư mục này rồi chạy <code>run.bat</code> (hoặc <code>python serve.py</code>). Trình duyệt tự mở <code>http://localhost:8765</code>.</li>
+<li>Chọn bài, đọc lý thuyết, làm phần <b>Bài tập vận dụng</b> rồi bấm <b>Nộp bài</b>.</li>
+<li>Kết quả được ghi vào <a href="PROGRESS.md">PROGRESS.md</a>: đầu file là tóm tắt tiến độ, câu sai lặp lại, chủ đề yếu; tiếp theo là bảng các lần làm và chi tiết câu sai (theo mã câu như <code>M-07</code>). Dữ liệu gốc nằm ở <code>progress-data.json</code>, đừng xóa.</li>
+<li>Nếu mở file .html trực tiếp mà không chạy server, trang vẫn chấm điểm nhưng sẽ tải về một file kết quả .md thay vì ghi vào PROGRESS.md.</li>
+</ol><div class="srv" id="srv"></div></div>
+<footer>Tài liệu tự ôn tập · Mạng máy tính</footer></div>
+<script>
+const LS=[{"slug": "tang-mang", "no": "Bài 1", "name": "Tầng mạng", "weeks": "Tuần 6–7", "icon": "🌐", "n": 18, "questions": [{"id": "M-01", "topic": "Datagram và mạch ảo"}, {"id": "M-02", "topic": "Forwarding và routing"}, {"id": "M-03", "topic": "Dijkstra"}, {"id": "M-04", "topic": "Distance vector"}, {"id": "M-05", "topic": "Link state và so sánh"}, {"id": "M-06", "topic": "Định tuyến phân cấp, broadcast, multicast"}, {"id": "M-07", "topic": "QoS và tắc nghẽn"}, {"id": "M-08", "topic": "IPv4 header"}, {"id": "M-09", "topic": "Phân mảnh"}, {"id": "M-10", "topic": "CIDR, mạng và broadcast"}, {"id": "M-11", "topic": "Chia mạng con và VLSM"}, {"id": "M-12", "topic": "Tổng hợp tuyến và longest prefix match"}, {"id": "M-13", "topic": "Địa chỉ đặc biệt và private"}, {"id": "M-14", "topic": "NAT"}, {"id": "M-15", "topic": "IPv6"}, {"id": "M-16", "topic": "ARP"}, {"id": "M-17", "topic": "ICMP và DHCP"}, {"id": "M-18", "topic": "🔸 OSPF và BGP (đọc thêm)"}], "sections": ["Nhiệm vụ tầng mạng", "Datagram và mạch ảo", "Thuật toán định tuyến", "Liên mạng và IPv4 header", "Địa chỉ IPv4, CIDR và chia mạng con", "Địa chỉ đặc biệt, NAT và IPv6", "ICMP, ARP, DHCP", "🔸 Đọc thêm: OSPF, BGP và chuyển đổi sang IPv6"]}, {"slug": "tang-van-chuyen", "no": "Bài 2", "name": "Tầng vận chuyển", "weeks": "Tuần 9–10", "icon": "🚚", "n": 18, "questions": [{"id": "V-01", "topic": "Vai trò tầng vận chuyển"}, {"id": "V-02", "topic": "Socket API"}, {"id": "V-03", "topic": "TSAP, NSAP, port"}, {"id": "V-04", "topic": "Bắt tay ba bước"}, {"id": "V-05", "topic": "Giải phóng kết nối"}, {"id": "V-06", "topic": "Lỗi, luồng, ghép kênh, sự cố"}, {"id": "V-07", "topic": "Tắc nghẽn"}, {"id": "V-08", "topic": "UDP"}, {"id": "V-09", "topic": "Ứng dụng của UDP: DNS, RPC, RTP"}, {"id": "V-10", "topic": "Dịch vụ TCP"}, {"id": "V-11", "topic": "MTU, MSS, header"}, {"id": "V-12", "topic": "Sequence và Acknowledgement number"}, {"id": "V-13", "topic": "Cờ TCP"}, {"id": "V-14", "topic": "Window, window scale, thông lượng"}, {"id": "V-15", "topic": "Thiết lập kết nối TCP"}, {"id": "V-16", "topic": "Giải phóng kết nối TCP"}, {"id": "V-17", "topic": "Chọn TCP hay UDP"}, {"id": "V-18", "topic": "🔸 Timer và điều khiển tắc nghẽn TCP (đọc thêm)"}], "sections": ["Vai trò của tầng vận chuyển", "Primitive và Socket API", "Định địa chỉ: TSAP và NSAP", "Thiết lập kết nối", "Giải phóng kết nối", "Điều khiển lỗi, luồng, ghép kênh, phục hồi sự cố", "Điều khiển tắc nghẽn", "UDP", "TCP: dịch vụ và header", "TCP: thiết lập và giải phóng kết nối", "So sánh UDP và TCP", "🔸 Đọc thêm: máy trạng thái, timer và điều khiển tắc nghẽn TCP"]}, {"slug": "tang-ung-dung", "no": "Bài 3", "name": "Tầng ứng dụng", "weeks": "Tuần 11–12", "icon": "🧭", "n": 19, "questions": [{"id": "U-01", "topic": "DNS: vì sao và lịch sử"}, {"id": "U-02", "topic": "Cấu trúc tên miền"}, {"id": "U-03", "topic": "Đệ quy và lặp"}, {"id": "U-04", "topic": "Cache và TTL"}, {"id": "U-05", "topic": "Bản ghi DNS"}, {"id": "U-06", "topic": "Miền, vùng, root server"}, {"id": "U-07", "topic": "Bảo mật DNS"}, {"id": "U-08", "topic": "Quyền riêng tư DNS"}, {"id": "U-09", "topic": "DNSBL"}, {"id": "U-10", "topic": "Kiến trúc Web"}, {"id": "U-11", "topic": "Quá trình tải trang"}, {"id": "U-12", "topic": "Server, nội dung tĩnh và động"}, {"id": "U-13", "topic": "HTTP method"}, {"id": "U-14", "topic": "Status code và header"}, {"id": "U-15", "topic": "HTTP caching"}, {"id": "U-16", "topic": "Các phiên bản HTTP"}, {"id": "U-17", "topic": "Cookie và same-origin"}, {"id": "U-18", "topic": "Tracking nâng cao"}, {"id": "U-19", "topic": "🔸 Thư điện tử và port (đọc thêm)"}], "sections": ["DNS: tổng quan và cấu trúc tên miền", "Phân giải tên: đệ quy, lặp, cache", "Bản ghi, vùng và mở rộng của truy vấn", "Bảo mật và quyền riêng tư DNS", "Web: kiến trúc và quá trình tải trang", "Phía server và nội dung tĩnh, động", "HTTP: request, response, method, status, header", "HTTP caching và các phiên bản HTTP", "Quyền riêng tư trên Web", "🔸 Đọc thêm: thư điện tử và port quen thuộc"]}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let H=[];try{H=JSON.parse(localStorage.getItem("mmt-final-hist")||"[]")}catch(e){}
+function card(l,all){
+  const rows=all.filter(r=>!r.trial),tr=all.length-rows.length;
+  const best=rows.length?Math.max(...rows.map(r=>r.pct)):null,last=rows[rows.length-1];
+  const info=rows.length?`Lần gần nhất: <b>${last.full}/${last.n}</b> · ${last.pct}% · Cao nhất: <b>${best}%</b> · ${rows.length} lần làm${tr?` (+${tr} lần thử)`:""}`:(tr?`Mới có ${tr} lần làm thử`:"Chưa làm lần nào");
+  return `<a class="card" href="${l.slug}.html"><div class="ic">${l.icon}</div><div class="meta"><span class="chip">${l.no}</span><span class="chip">${l.weeks}</span><span class="chip b">${l.n} câu</span></div><h2>${esc(l.name)}</h2><p>${l.sections.map(esc).join(" · ")}</p>`+
+  `<div class="best">${info}</div><span class="go">Vào bài →</span></a>`}
+function draw(rows,src){
+  document.getElementById("grid").innerHTML=LS.map(l=>card(l,rows.filter(r=>r.slug===l.slug))).join("");
+  document.getElementById("src").textContent=src;
+  const t=[...rows].reverse().slice(0,10);
+  if(t.length)document.getElementById("hist").innerHTML=`<table><tr><th>Thời gian</th><th>Bài</th><th>Loại</th><th>Đúng hoàn toàn</th><th>Điểm từng phần</th></tr>${t.map(r=>`<tr${r.trial?' class="trial"':""}><td>${esc(r.at)}</td><td>${esc(r.lesson)}</td><td>${r.trial?"thử":"thật"}</td><td>${r.full}/${r.n}</td><td>${r.pct}%</td></tr>`).join("")}</table><p class="note">Lần thử = nộp dưới 3 phút hoặc trả lời dưới một nửa số câu; không tính vào điểm cao nhất.</p>`}
+const nm=s=>{const l=LS.find(x=>x.slug===s)||{};return `${l.no||""} · ${l.name||s}`};
+const local=H.map(h=>{const d=new Date(h.at),p=x=>String(x).padStart(2,"0");
+  return{slug:h.slug,lesson:nm(h.slug),at:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,full:h.full,n:h.n,pct:h.pct,trial:!!h.trial}});
+draw(local,local.length?"(trình duyệt này)":"");
+const srv=document.getElementById("srv");
+if(location.protocol.startsWith("http")){
+  fetch("/api/tong-hop").then(r=>r.json()).then(rows=>{srv.className="srv ok";srv.textContent="✔ serve.py đang chạy: kết quả sẽ tự ghi vào PROGRESS.md.";
+    const m=rows.map(r=>({...r,lesson:nm(r.slug)}));
+    if(m.length)draw(m,"(từ PROGRESS.md)")}).catch(()=>{srv.className="srv no";srv.textContent="⚠️ Không thấy serve.py: kết quả sẽ được tải về thay vì ghi vào PROGRESS.md."})
+}else{srv.className="srv no";srv.textContent="⚠️ Đang mở file trực tiếp. Chạy python serve.py để kết quả tự ghi vào PROGRESS.md."}
+</script></body></html>

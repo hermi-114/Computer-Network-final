@@ -1,0 +1,288 @@
+[
+ {
+  "slug": "tang-mang",
+  "no": "Bài 1",
+  "name": "Tầng mạng",
+  "weeks": "Tuần 6–7",
+  "icon": "🌐",
+  "n": 18,
+  "questions": [
+   {
+    "id": "M-01",
+    "topic": "Datagram và mạch ảo"
+   },
+   {
+    "id": "M-02",
+    "topic": "Forwarding và routing"
+   },
+   {
+    "id": "M-03",
+    "topic": "Dijkstra"
+   },
+   {
+    "id": "M-04",
+    "topic": "Distance vector"
+   },
+   {
+    "id": "M-05",
+    "topic": "Link state và so sánh"
+   },
+   {
+    "id": "M-06",
+    "topic": "Định tuyến phân cấp, broadcast, multicast"
+   },
+   {
+    "id": "M-07",
+    "topic": "QoS và tắc nghẽn"
+   },
+   {
+    "id": "M-08",
+    "topic": "IPv4 header"
+   },
+   {
+    "id": "M-09",
+    "topic": "Phân mảnh"
+   },
+   {
+    "id": "M-10",
+    "topic": "CIDR, mạng và broadcast"
+   },
+   {
+    "id": "M-11",
+    "topic": "Chia mạng con và VLSM"
+   },
+   {
+    "id": "M-12",
+    "topic": "Tổng hợp tuyến và longest prefix match"
+   },
+   {
+    "id": "M-13",
+    "topic": "Địa chỉ đặc biệt và private"
+   },
+   {
+    "id": "M-14",
+    "topic": "NAT"
+   },
+   {
+    "id": "M-15",
+    "topic": "IPv6"
+   },
+   {
+    "id": "M-16",
+    "topic": "ARP"
+   },
+   {
+    "id": "M-17",
+    "topic": "ICMP và DHCP"
+   },
+   {
+    "id": "M-18",
+    "topic": "🔸 OSPF và BGP (đọc thêm)"
+   }
+  ],
+  "sections": [
+   "Nhiệm vụ tầng mạng",
+   "Datagram và mạch ảo",
+   "Thuật toán định tuyến",
+   "Liên mạng và IPv4 header",
+   "Địa chỉ IPv4, CIDR và chia mạng con",
+   "Địa chỉ đặc biệt, NAT và IPv6",
+   "ICMP, ARP, DHCP",
+   "🔸 Đọc thêm: OSPF, BGP và chuyển đổi sang IPv6"
+  ]
+ },
+ {
+  "slug": "tang-van-chuyen",
+  "no": "Bài 2",
+  "name": "Tầng vận chuyển",
+  "weeks": "Tuần 9–10",
+  "icon": "🚚",
+  "n": 18,
+  "questions": [
+   {
+    "id": "V-01",
+    "topic": "Vai trò tầng vận chuyển"
+   },
+   {
+    "id": "V-02",
+    "topic": "Socket API"
+   },
+   {
+    "id": "V-03",
+    "topic": "TSAP, NSAP, port"
+   },
+   {
+    "id": "V-04",
+    "topic": "Bắt tay ba bước"
+   },
+   {
+    "id": "V-05",
+    "topic": "Giải phóng kết nối"
+   },
+   {
+    "id": "V-06",
+    "topic": "Lỗi, luồng, ghép kênh, sự cố"
+   },
+   {
+    "id": "V-07",
+    "topic": "Tắc nghẽn"
+   },
+   {
+    "id": "V-08",
+    "topic": "UDP"
+   },
+   {
+    "id": "V-09",
+    "topic": "Ứng dụng của UDP: DNS, RPC, RTP"
+   },
+   {
+    "id": "V-10",
+    "topic": "Dịch vụ TCP"
+   },
+   {
+    "id": "V-11",
+    "topic": "MTU, MSS, header"
+   },
+   {
+    "id": "V-12",
+    "topic": "Sequence và Acknowledgement number"
+   },
+   {
+    "id": "V-13",
+    "topic": "Cờ TCP"
+   },
+   {
+    "id": "V-14",
+    "topic": "Window, window scale, thông lượng"
+   },
+   {
+    "id": "V-15",
+    "topic": "Thiết lập kết nối TCP"
+   },
+   {
+    "id": "V-16",
+    "topic": "Giải phóng kết nối TCP"
+   },
+   {
+    "id": "V-17",
+    "topic": "Chọn TCP hay UDP"
+   },
+   {
+    "id": "V-18",
+    "topic": "🔸 Timer và điều khiển tắc nghẽn TCP (đọc thêm)"
+   }
+  ],
+  "sections": [
+   "Vai trò của tầng vận chuyển",
+   "Primitive và Socket API",
+   "Định địa chỉ: TSAP và NSAP",
+   "Thiết lập kết nối",
+   "Giải phóng kết nối",
+   "Điều khiển lỗi, luồng, ghép kênh, phục hồi sự cố",
+   "Điều khiển tắc nghẽn",
+   "UDP",
+   "TCP: dịch vụ và header",
+   "TCP: thiết lập và giải phóng kết nối",
+   "So sánh UDP và TCP",
+   "🔸 Đọc thêm: máy trạng thái, timer và điều khiển tắc nghẽn TCP"
+  ]
+ },
+ {
+  "slug": "tang-ung-dung",
+  "no": "Bài 3",
+  "name": "Tầng ứng dụng",
+  "weeks": "Tuần 11–12",
+  "icon": "🧭",
+  "n": 19,
+  "questions": [
+   {
+    "id": "U-01",
+    "topic": "DNS: vì sao và lịch sử"
+   },
+   {
+    "id": "U-02",
+    "topic": "Cấu trúc tên miền"
+   },
+   {
+    "id": "U-03",
+    "topic": "Đệ quy và lặp"
+   },
+   {
+    "id": "U-04",
+    "topic": "Cache và TTL"
+   },
+   {
+    "id": "U-05",
+    "topic": "Bản ghi DNS"
+   },
+   {
+    "id": "U-06",
+    "topic": "Miền, vùng, root server"
+   },
+   {
+    "id": "U-07",
+    "topic": "Bảo mật DNS"
+   },
+   {
+    "id": "U-08",
+    "topic": "Quyền riêng tư DNS"
+   },
+   {
+    "id": "U-09",
+    "topic": "DNSBL"
+   },
+   {
+    "id": "U-10",
+    "topic": "Kiến trúc Web"
+   },
+   {
+    "id": "U-11",
+    "topic": "Quá trình tải trang"
+   },
+   {
+    "id": "U-12",
+    "topic": "Server, nội dung tĩnh và động"
+   },
+   {
+    "id": "U-13",
+    "topic": "HTTP method"
+   },
+   {
+    "id": "U-14",
+    "topic": "Status code và header"
+   },
+   {
+    "id": "U-15",
+    "topic": "HTTP caching"
+   },
+   {
+    "id": "U-16",
+    "topic": "Các phiên bản HTTP"
+   },
+   {
+    "id": "U-17",
+    "topic": "Cookie và same-origin"
+   },
+   {
+    "id": "U-18",
+    "topic": "Tracking nâng cao"
+   },
+   {
+    "id": "U-19",
+    "topic": "🔸 Thư điện tử và port (đọc thêm)"
+   }
+  ],
+  "sections": [
+   "DNS: tổng quan và cấu trúc tên miền",
+   "Phân giải tên: đệ quy, lặp, cache",
+   "Bản ghi, vùng và mở rộng của truy vấn",
+   "Bảo mật và quyền riêng tư DNS",
+   "Web: kiến trúc và quá trình tải trang",
+   "Phía server và nội dung tĩnh, động",
+   "HTTP: request, response, method, status, header",
+   "HTTP caching và các phiên bản HTTP",
+   "Quyền riêng tư trên Web",
+   "🔸 Đọc thêm: thư điện tử và port quen thuộc"
+  ]
+ }
+]
